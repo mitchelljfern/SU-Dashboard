@@ -354,6 +354,8 @@
     .su-fold-head:hover{background:var(--gray-100)}
     .su-linkbtn{background:none;border:none;color:var(--blue);font-size:13px;font-weight:600;cursor:pointer;padding:0;white-space:nowrap;font-family:var(--font-body)}
     .su-linkbtn:hover{color:var(--green)}
+    .su-secbtn{display:inline-flex;align-items:center;gap:4px;background:var(--surface-card);border:1px solid var(--border-card);color:var(--navy);font-family:var(--font-display);font-size:12px;font-weight:600;line-height:1;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px rgba(15,22,51,.05);transition:background .15s,border-color .15s,color .15s}
+    .su-secbtn:hover{background:var(--navy);border-color:var(--navy);color:#fff}
     /* The request composer: one line until you start typing. */
     .su-rq{background:var(--surface-card);border:1px solid var(--border-card);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:10px}
     .su-rq:focus-within{border-color:var(--navy);box-shadow:0 4px 16px rgba(15,22,51,.08)}
@@ -623,6 +625,13 @@
           <span style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#D68F2E;color:#fff;padding:3px 9px;border-radius:999px;white-space:nowrap">Preview</span>
           <span style="flex:1;min-width:200px">{{ previewBanner }}</span>
           <button onClick="{{ exitPreview }}" style="background:var(--navy);color:#fff;border:none;border-radius:12px;padding:8px 16px;font-family:var(--font-display);font-weight:600;font-size:12.5px;cursor:pointer;white-space:nowrap" style-hover="opacity:.9">Exit preview</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ undoOpen }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:95;background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px 12px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 12px 32px rgba(15,22,51,.3);max-width:min(560px,92vw);font-size:13.5px">
+          <span style="flex:1;min-width:0">{{ undoText }}</span>
+          <button onClick="{{ undoRun }}" style="background:#fff;color:var(--navy);border:none;border-radius:10px;padding:7px 14px;font-family:var(--font-display);font-weight:700;font-size:12.5px;cursor:pointer;white-space:nowrap">Undo</button>
+          <button onClick="{{ undoClose }}" aria-label="Dismiss" style="background:none;border:none;color:rgba(255,255,255,.7);font-size:16px;cursor:pointer;padding:0 2px;line-height:1">×</button>
         </div>
       </sc-if>
       <sc-if value="{{ flash }}" hint-placeholder-val="{{ false }}">
@@ -1050,7 +1059,11 @@
 
             <sc-if value="{{ hasDetailFiles }}" hint-placeholder-val="{{ false }}">
               <div style="display:flex;flex-direction:column;gap:6px">
-                <div style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Attachments</div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                  <div style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Attachments</div>
+                  <span style="flex:1"></span>
+                  <sc-if value="{{ canCover }}" hint-placeholder-val="{{ false }}"><button onClick="{{ toggleCover }}" class="su-secbtn" style="padding:5px 11px;font-size:11.5px">{{ coverToggleLabel }}</button></sc-if>
+                </div>
                 <sc-for list="{{ detailFiles }}" as="f" hint-placeholder-count="0">
                   <div style="display:flex;align-items:center;gap:10px;background:var(--gray-100);padding:8px 12px;border-radius:12px;flex-wrap:wrap">
                     <sc-if value="{{ f.hasThumb }}" hint-placeholder-val="{{ false }}">
@@ -1067,6 +1080,9 @@
                       <span style="font-size:12px;color:var(--text-muted);white-space:nowrap">{{ f.removeWarning }}</span>
                       <button onClick="{{ f.doRemove }}" style="background:#D8564E;color:#fff;border:none;border-radius:12px;padding:6px 14px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap" style-hover="filter:brightness(1.08)">Delete</button>
                       <button onClick="{{ f.cancelRemove }}" style="background:var(--surface-card);border:1px solid var(--gray-200);border-radius:12px;padding:6px 14px;font-size:12.5px;font-weight:500;color:var(--navy);cursor:pointer;white-space:nowrap" style-hover="border-color:var(--navy)">Cancel</button>
+                    </sc-if>
+                    <sc-if value="{{ f.isCoverable }}" hint-placeholder-val="{{ false }}">
+                      <button onClick="{{ f.setCover }}" style="{{ f.coverStyle }}" title="Use this image on the front of the card">{{ f.coverLabel }}</button>
                     </sc-if>
                     <sc-if value="{{ f.canPreview }}" hint-placeholder-val="{{ true }}">
                       <button onClick="{{ f.open }}" style="background:var(--surface-card);border:1px solid var(--gray-200);border-radius:12px;padding:6px 14px;font-size:12.5px;font-weight:500;color:var(--navy);cursor:pointer;white-space:nowrap" style-hover="border-color:var(--navy)">Preview</button>
@@ -1093,30 +1109,35 @@
                 <button onClick="{{ addDetailLink }}" style="background:transparent;border:1px solid var(--ink-40);border-radius:12px;color:var(--navy);padding:9px 16px;font-size:13px;font-weight:500;cursor:pointer" style-hover="background:rgba(15,22,51,.06)">Add link</button>
               </div>
             </sc-if>
-          <div style="padding:4px 0 0;border-top:1px solid var(--border-hairline);margin-top:4px;display:flex;flex-direction:column;gap:4px">
-            <h4 style="font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--navy);margin:0 0 6px">Comments</h4>
-            <sc-for list="{{ detailComments }}" as="c" hint-placeholder-count="2">
-              <div style="padding:10px 0;border-bottom:1px solid var(--border-hairline);display:flex;flex-direction:column;gap:4px;min-width:0">
-                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-                  <span style="font-size:11px;font-weight:600;color:var(--text-muted)">{{ c.who }} · {{ c.when }}</span>
-                  <span style="flex:1"></span>
-                  <sc-if value="{{ c.acked }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;color:var(--green)">👍 Seen, on it</span></sc-if>
-                  <sc-if value="{{ c.showAck }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.ack }}" style="background:var(--surface-card);border:1px solid var(--gray-200);border-radius:12px;padding:3px 12px;font-size:12px;cursor:pointer" style-hover="border-color:var(--green)">👍</button></sc-if>
-                  <sc-if value="{{ c.canDelete }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.askDelete }}" title="Delete this comment" style="background:var(--surface-card);border:1px solid var(--gray-200);border-radius:12px;width:22px;height:22px;min-width:22px;padding:0;color:var(--text-muted);font-size:14px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="border-color:var(--danger-fg);color:var(--danger-fg);background:#FDECEA">×</button></sc-if>
-                  <sc-if value="{{ c.confirming }}" hint-placeholder-val="{{ false }}">
-                    <span style="font-size:11.5px;color:var(--danger-fg);font-weight:600">Delete this comment?</span>
-                    <button onClick="{{ c.doDelete }}" style="background:var(--surface-card);border:1px solid var(--danger-line);color:var(--danger-fg);border-radius:12px;padding:3px 12px;font-size:12px;font-weight:600;cursor:pointer" style-hover="background:#FDECEA">Delete</button>
-                    <button onClick="{{ c.cancelDelete }}" style="background:var(--surface-card);border:1px solid var(--gray-200);border-radius:12px;padding:3px 12px;font-size:12px;cursor:pointer;color:var(--text-body)" style-hover="border-color:var(--navy)">Keep</button>
-                  </sc-if>
-                </div>
-                <div style="font-size:14px;color:var(--text-body);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0">{{ c.text }}</div>
-              </div>
-            </sc-for>
-            <sc-if value="{{ noDetailComments }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:var(--text-muted);padding:4px 0">No comments yet.</div></sc-if>
-            <div style="display:flex;gap:8px;margin-top:10px;align-items:flex-end;flex-wrap:wrap">
+          <div style="padding:4px 0 0;border-top:1px solid var(--border-hairline);margin-top:4px;display:flex;flex-direction:column;gap:10px">
+            <h4 style="font-family:var(--font-display);font-weight:700;font-size:12px;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--navy);margin:8px 0 0">Comments</h4>
+            <div style="display:flex;gap:8px;margin-bottom:2px;align-items:flex-end;flex-wrap:wrap">
               <textarea value="{{ dComment }}" onChange="{{ onComment }}" onKeyDown="{{ onCommentKey }}" placeholder="Add a comment. Enter for a new line" rows="2" style="flex:1;min-width:160px;border:1px solid var(--gray-200);border-radius:12px;padding:10px 12px;font-size:14px;resize:vertical;font-family:var(--font-body);line-height:1.5"></textarea>
               <button onClick="{{ sendComment }}" style="background:var(--cta-bg);color:#fff;border:none;border-radius:12px;padding:10px 20px;font-family:var(--font-display);font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap" style-hover="background:#000">Send</button>
             </div>
+            <sc-for list="{{ detailComments }}" as="c" hint-placeholder-count="2">
+              <div style="{{ c.cardStyle }}">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                  <span style="{{ c.avStyle }}">{{ c.initials }}</span>
+                  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px">
+                    <span style="font-size:13px;font-weight:600;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.who }}</span>
+                    <span style="font-size:11.5px;color:var(--text-muted)">{{ c.when }}</span>
+                  </div>
+                  <sc-if value="{{ c.canDelete }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.askDelete }}" title="Delete this comment" aria-label="Delete this comment" style="background:transparent;border:1px solid transparent;border-radius:8px;width:26px;height:26px;min-width:26px;padding:0;color:var(--text-muted);font-size:15px;line-height:1;cursor:pointer" style-hover="border-color:var(--gray-200);color:var(--danger-fg)">×</button></sc-if>
+                </div>
+                <sc-if value="{{ c.confirming }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                    <span style="font-size:12px;color:var(--danger-fg);font-weight:600">Delete this comment?</span>
+                    <button onClick="{{ c.doDelete }}" style="background:var(--surface-card);border:1px solid var(--danger-line);color:var(--danger-fg);border-radius:10px;padding:3px 12px;font-size:12px;font-weight:600;cursor:pointer" style-hover="background:#FDECEA">Delete</button>
+                    <button onClick="{{ c.cancelDelete }}" style="background:var(--surface-card);border:1px solid var(--gray-200);border-radius:10px;padding:3px 12px;font-size:12px;cursor:pointer;color:var(--text-body)" style-hover="border-color:var(--navy)">Keep</button>
+                  </div>
+                </sc-if>
+                <div style="{{ c.textStyle }}">{{ c.text }}</div>
+                <sc-if value="{{ c.isLong }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.toggle }}" class="su-secbtn" style="align-self:flex-start;padding:5px 11px;font-size:11.5px">{{ c.toggleLabel }}</button></sc-if>
+              </div>
+            </sc-for>
+            <sc-if value="{{ noDetailComments }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:var(--text-muted);padding:4px 0">No comments yet.</div></sc-if>
+
           </div>
             </div>
             <sc-if value="{{ dSide }}" hint-placeholder-val="{{ true }}">
@@ -1547,6 +1568,39 @@
             <sc-if value="{{ previewNone }}" hint-placeholder-val="{{ false }}">
               <div style="font-size:13px;color:var(--text-muted);text-align:center;line-height:1.6">No preview for this kind of file.<br>Download it to open it.</div>
             </sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ noteOpen }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ closeNote }}" style="position:fixed;inset:0;background:rgba(15,22,51,.6);z-index:90"></div>
+        <div style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(760px,94vw);max-height:88vh;background:var(--surface-card);z-index:91;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.3)">
+          <div style="display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--border-hairline)">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+              <div style="font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy)">{{ noteTitle }}</div>
+              <div style="font-size:12px;color:var(--text-muted)">{{ noteSub }}</div>
+            </div>
+            <button onClick="{{ closeNote }}" aria-label="Close" style="background:none;border:none;font-size:18px;color:var(--text-muted);cursor:pointer;padding:0 2px;line-height:1">✕</button>
+          </div>
+          <div style="overflow:auto;padding:18px 22px 22px;display:flex;flex-direction:column;gap:16px;background:var(--gray-100)">
+            <sc-for list="{{ noteSections }}" as="ns" hint-placeholder-count="2">
+              <div style="background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+                <sc-if value="{{ ns.hasTitle }}" hint-placeholder-val="{{ true }}"><div style="font-family:var(--font-display);font-weight:700;font-size:12.5px;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--navy)">{{ ns.title }}</div></sc-if>
+                <sc-if value="{{ ns.hasText }}" hint-placeholder-val="{{ false }}"><div style="font-size:13.5px;color:var(--text-body);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere">{{ ns.text }}</div></sc-if>
+                <sc-for list="{{ ns.items }}" as="ni" hint-placeholder-count="2">
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--border-hairline);padding-top:8px">
+                    <div style="flex:0 0 150px;font-size:12px;font-weight:600;color:var(--text-muted)">{{ ni.label }}</div>
+                    <div style="flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:2px">
+                      <sc-if value="{{ ni.isUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ ni.url }}" target="_blank" rel="noopener noreferrer" style="font-size:13.5px;font-weight:500;overflow-wrap:anywhere">{{ ni.display }}</a></sc-if>
+                      <sc-if value="{{ ni.isPlain }}" hint-placeholder-val="{{ true }}"><span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--navy);overflow-wrap:anywhere">{{ ni.display }}</span></sc-if>
+                      <sc-if value="{{ ni.hasNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:var(--text-muted)">{{ ni.note }}</span></sc-if>
+                    </div>
+                    <sc-if value="{{ ni.isSecret }}" hint-placeholder-val="{{ false }}"><button onClick="{{ ni.toggle }}" class="su-secbtn" style="padding:5px 11px;font-size:11.5px">{{ ni.toggleLabel }}</button></sc-if>
+                    <button onClick="{{ ni.copy }}" class="su-secbtn" style="padding:5px 11px;font-size:11.5px">Copy</button>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-for>
           </div>
         </div>
       </sc-if>
@@ -2936,7 +2990,7 @@
         </div>
         <div class="su-rq">
           <div class="su-rq-top">
-            <span style="{{ rqPlus }}">+</span>
+            <button type="button" onClick="{{ rqToggle }}" style="{{ rqPlus }}" title="{{ rqToggleLabel }}" aria-label="{{ rqToggleLabel }}" aria-expanded="{{ rqOpen }}">{{ rqSign }}</button>
             <input class="su-rq-title" value="{{ dReqTitle }}" onChange="{{ onReqTitle }}" onFocus="{{ rqFocus }}" placeholder="Request something new. What should we work on?" aria-label="What should we work on?">
             
           </div>
@@ -2972,7 +3026,7 @@
           <h3 style="font-family:var(--font-display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--navy);margin:0">Your board</h3>
           <span class="su-tl-n" style="background:var(--surface-card)">{{ myOpenN }}</span>
           <span style="flex:1"></span>
-          <button onClick="{{ goRequests }}" class="su-linkbtn">Open the full board →</button>
+          <button onClick="{{ goRequests }}" class="su-secbtn">Open the full board →</button>
         </div>
         <div class="su-tboard">
           <sc-for list="{{ homeLists }}" as="tl" hint-placeholder-count="4">
@@ -3007,7 +3061,7 @@
             <div style="background:var(--surface-card);border:1px solid var(--border-card);padding:20px 22px;display:flex;flex-direction:column;gap:6px;border-radius:12px">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
                 <h3 style="font-family:var(--font-display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--navy);margin:0">{{ todosTitle }}</h3>
-                <button onClick="{{ goTodos }}" style="background:none;border:none;color:var(--blue);font-size:13px;font-weight:500;cursor:pointer;padding:0" style-hover="color:var(--green)">All →</button>
+                <button onClick="{{ goTodos }}" class="su-secbtn">All →</button>
               </div>
               <sc-for list="{{ homeTodos }}" as="t" hint-placeholder-count="2">
                 <div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border-hairline)">
@@ -3020,7 +3074,7 @@
             <div style="background:var(--surface-card);border:1px solid var(--border-card);padding:20px 22px;display:flex;flex-direction:column;gap:6px;border-radius:12px">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
                 <h3 style="font-family:var(--font-display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--navy);margin:0">Latest messages</h3>
-                <button onClick="{{ goMessages }}" style="background:none;border:none;color:var(--blue);font-size:13px;font-weight:500;cursor:pointer;padding:0" style-hover="color:var(--green)">Open board →</button>
+                <button onClick="{{ goMessages }}" class="su-secbtn">All messages →</button>
               </div>
               <sc-for list="{{ homeMsgs }}" as="m" hint-placeholder-count="3">
                 <div style="padding:8px 0;border-bottom:1px solid var(--border-hairline);display:flex;flex-direction:column;gap:1px">
@@ -3035,7 +3089,7 @@
         <div style="background:var(--surface-card);border:1px solid var(--border-card);padding:20px 22px;display:flex;flex-direction:column;gap:12px;border-radius:12px">
           <div style="display:flex;align-items:center;justify-content:space-between">
             <h3 style="font-family:var(--font-display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--navy);margin:0">Brand files</h3>
-            <button onClick="{{ goFiles }}" style="background:none;border:none;color:var(--blue);font-size:13px;font-weight:500;cursor:pointer;padding:0" style-hover="color:var(--green)">View all files →</button>
+            <button onClick="{{ goFiles }}" class="su-secbtn">View all files →</button>
           </div>
           <div style="display:flex;gap:12px;flex-wrap:wrap">
             <sc-for list="{{ brandFiles }}" as="f" hint-placeholder-count="3">
@@ -3058,7 +3112,7 @@
               <h3 style="font-family:var(--font-display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--navy);margin:0">Meet with Social Upgrades</h3>
               <div style="font-size:12.5px;color:var(--text-muted)">Something easier said than typed? Grab a time.</div>
             </div>
-            <button onClick="{{ goSchedule }}" style="background:none;border:none;color:var(--blue);font-size:13px;font-weight:500;cursor:pointer;padding:0" style-hover="color:var(--green)">Full page →</button>
+            <button onClick="{{ goSchedule }}" class="su-secbtn">Full page →</button>
           </div>
           <sc-if value="{{ calClosed }}" hint-placeholder-val="{{ true }}">
             <button onClick="{{ openCal }}" style="margin:22px 24px 24px;align-self:flex-start;background:var(--cta-bg);color:var(--cta-fg);border:none;border-radius:12px;padding:10px 22px;font-family:var(--font-display);font-weight:600;font-size:13px;cursor:pointer" style-hover="filter:brightness(1.08)">Pick a time</button>
@@ -4704,7 +4758,7 @@
       <sc-if value="{{ pRequests }}" hint-placeholder-val="{{ false }}">
         <div class="su-rq">
           <div class="su-rq-top">
-            <span style="{{ rqPlus }}">+</span>
+            <button type="button" onClick="{{ rqToggle }}" style="{{ rqPlus }}" title="{{ rqToggleLabel }}" aria-label="{{ rqToggleLabel }}" aria-expanded="{{ rqOpen }}">{{ rqSign }}</button>
             <input class="su-rq-title" value="{{ dReqTitle }}" onChange="{{ onReqTitle }}" onFocus="{{ rqFocus }}" placeholder="Request something new. What should we work on?" aria-label="What should we work on?">
             
           </div>
@@ -4771,31 +4825,33 @@
             </div>
           </sc-for>
         </div>
-        <div style="background:var(--surface-card);border:1px solid var(--border-card);padding:16px;display:flex;flex-direction:column;gap:4px;border-radius:16px">
-          <h3 style="font-family:var(--font-display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--navy);margin:0 0 8px">Completed</h3>
-          <div class="su-tgrid">
-            <sc-for list="{{ myDoneRequests }}" as="r" hint-placeholder-count="3">
-              <div onClick="{{ r.open }}" class="su-tc">
-                <sc-if value="{{ r.hasCover }}" hint-placeholder-val="{{ false }}"><div class="su-tc-cover"><img sc-camel-src="{{ r.cover }}" alt="" loading="lazy"></div></sc-if>
-                <div class="su-tc-body">
-                  <sc-if value="{{ r.hasLabels }}" hint-placeholder-val="{{ false }}"><div class="su-tc-labels"><sc-for list="{{ r.labels }}" as="lb" hint-placeholder-count="1"><span style="{{ lb.style }}">{{ lb.text }}</span></sc-for></div></sc-if>
-                  <div class="su-tc-title">{{ r.title }}</div>
-                  <div class="su-tc-meta">
-                    <sc-if value="{{ r.hasClient }}" hint-placeholder-val="{{ false }}"><span class="su-tc-client"><span style="{{ r.dot }}"></span><span>{{ r.clientName }}</span></span></sc-if>
-                    <sc-for list="{{ r.meta }}" as="mt" hint-placeholder-count="2"><span style="{{ mt.style }}"><span style="{{ mt.icon }}"></span>{{ mt.text }}</span></sc-for>
-                    </div>
-                  <span class="su-tc-ords"><sc-if value="{{ r.canUp }}" hint-placeholder-val="{{ false }}"><button class="su-tc-ord" onClick="{{ r.moveUp }}" aria-label="Move up" title="Move up">↑</button></sc-if><sc-if value="{{ r.canDown }}" hint-placeholder-val="{{ false }}"><button class="su-tc-ord" onClick="{{ r.moveDown }}" aria-label="Move down" title="Move down">↓</button></sc-if></span>
-                  <sc-if value="{{ r.hasActs }}" hint-placeholder-val="{{ false }}"><div class="su-tc-acts">
-                    <sc-if value="{{ r.canBack }}" hint-placeholder-val="{{ false }}"><button class="su-tc-back" onClick="{{ r.back }}" title="Move back a stage" aria-label="Move back a stage">◂</button></sc-if>
-                    <sc-for list="{{ r.acts }}" as="ac" hint-placeholder-count="1"><button onClick="{{ ac.run }}" style="{{ ac.style }}" style-hover="filter:brightness(1.07)">{{ ac.label }}</button></sc-for>
-                  </div></sc-if>
-                </div>
-              </div>
-            </sc-for>
-            <sc-if value="{{ noMyDoneRequests }}" hint-placeholder-val="{{ false }}">
-              <div style="font-size:13px;color:var(--text-muted)">Nothing finished yet.</div>
-            </sc-if>
+        <div style="background:var(--surface-card);border:1px solid var(--border-card);padding:24px;display:flex;flex-direction:column;gap:10px;border-radius:12px">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <div style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:200px">
+              <h3 style="font-family:var(--font-display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--navy);margin:0">Completed work</h3>
+              <div style="font-size:12px;color:var(--text-muted)">Everything we have finished, newest first. Open any item for its details, comments and files.</div>
+            </div>
+            <button onClick="{{ exportCompleted }}" title="Download as CSV \u2014 imports into Asana, Trello and Jira" style="background:var(--surface-card);border:1px solid var(--gray-200);border-radius:12px;padding:6px 14px;font-size:12.5px;font-weight:500;color:var(--navy);cursor:pointer;white-space:nowrap" style-hover="border-color:var(--navy)">Export CSV</button>
           </div>
+          <sc-if value="{{ noCompletedWork }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:13.5px;color:var(--text-muted)">Nothing completed yet.</div>
+          </sc-if>
+          <sc-for list="{{ completedWork }}" as="cw" hint-placeholder-count="4">
+            <div onClick="{{ cw.open }}" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 6px;border-bottom:1px solid var(--border-hairline);cursor:pointer" style-hover="background:var(--gray-100)">
+              <div style="flex:1;min-width:190px;display:flex;flex-direction:column;gap:2px">
+                <div style="font-size:14px;font-weight:500;color:var(--navy)">{{ cw.title }}</div>
+                <div style="font-size:12px;color:var(--text-muted)">Completed {{ cw.completed }}<sc-if value="{{ cw.hasAgo }}" hint-placeholder-val="{{ false }}"> · {{ cw.ago }}</sc-if><sc-if value="{{ cw.hasCo }}" hint-placeholder-val="{{ false }}"> · {{ cw.co }}</sc-if></div>
+              </div>
+              <sc-if value="{{ cw.hasCat }}" hint-placeholder-val="{{ true }}">
+                <span style="background:var(--gray-100);color:var(--text-body);border-radius:12px;font-size:11px;font-weight:600;padding:3px 10px">{{ cw.cat }}</span>
+              </sc-if>
+              <sc-if value="{{ cw.hasFiles }}" hint-placeholder-val="{{ false }}">
+                <span style="font-size:12px;color:var(--text-muted)">{{ cw.fileCount }} file(s)</span>
+              </sc-if>
+              <span style="font-size:12px;color:var(--blue);font-weight:500">{{ cw.commentsLabel }}</span>
+              <sc-if value="{{ cw.canReopen }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cw.reopen }}" class="su-secbtn" title="Move back to In progress on the board" style="padding:5px 11px;font-size:11.5px">Back to board</button></sc-if>
+            </div>
+          </sc-for>
         </div>
       </sc-if>
 
@@ -4873,6 +4929,9 @@
                 <span style="font-size:12px;color:var(--text-muted);white-space:nowrap">{{ f.removeWarning }}</span>
                 <button onClick="{{ f.doRemove }}" style="background:#D8564E;color:#fff;border:none;border-radius:12px;padding:6px 14px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap" style-hover="filter:brightness(1.08)">Delete</button>
                 <button onClick="{{ f.cancelRemove }}" style="background:var(--surface-card);border:1px solid var(--gray-200);border-radius:12px;padding:6px 14px;font-size:12.5px;font-weight:500;color:var(--navy);cursor:pointer;white-space:nowrap" style-hover="border-color:var(--navy)">Cancel</button>
+              </sc-if>
+              <sc-if value="{{ f.isLink }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ f.openLink }}" style="background:var(--surface-card);border:1px solid var(--gray-200);border-radius:12px;padding:6px 14px;font-size:12.5px;font-weight:500;color:var(--navy);cursor:pointer;white-space:nowrap" style-hover="border-color:var(--navy)">{{ f.linkLabel }}</button>
               </sc-if>
               <sc-if value="{{ f.canPreview }}" hint-placeholder-val="{{ true }}">
                 <button onClick="{{ f.open }}" style="background:var(--surface-card);border:1px solid var(--gray-200);border-radius:12px;padding:6px 14px;font-size:12.5px;font-weight:500;color:var(--navy);cursor:pointer;white-space:nowrap" style-hover="border-color:var(--navy)">Preview</button>
@@ -8325,6 +8384,25 @@ class Component extends DCLogic {
     // One attachment, as every list in the app renders it. Pass a mutator to
     // make the row removable; leave it out and the row is read-only.
     const fileRow=(f, dropRecord)=>{
+      // 11/16: a library row can be a link (Google Doc, Drive folder) or a
+      // group that opens the Files tab on its own type, instead of a stored file.
+      if(!f.path && (f.url || f.openType || Array.isArray(f.sections))){
+        const u=String(f.url||'');
+        const ext = f.ext || (/docs\.google\.com\/document/.test(u)?'DOC':/docs\.google\.com\/spreadsheets/.test(u)?'SHEET':/drive\.google\.com\/drive\/folders/.test(u)?'DIR':/drive\.google\.com/.test(u)?'DRIVE':Array.isArray(f.sections)?(f.secretive?'KEYS':'NOTE'):f.openType?'SET':'LINK');
+        const openIt = e=>{ if(e&&e.stopPropagation) e.stopPropagation();
+          if(Array.isArray(f.sections)) this.setState({noteFile:f.id});
+          else if(f.openType) this.setState({section:'files',fileFilter:f.openType,moreOpen:false});
+          else if(/^https?:/.test(u)) window.open(u,'_blank','noopener'); };
+        return {name:f.name||'Link', ext, size:'', meta:f.meta||(Array.isArray(f.sections)?'Note':f.openType?'Group of files':'Link'),
+          thumb:'', hasThumb:false, showExt:true, canDownload:false, canPreview:false,
+          isLink:true, linkLabel:f.openType?'View files':'Open', openLink:openIt,
+          canRemove:!!dropRecord && canRemoveFiles && S.delFile!==(f.id||f.name), confirming:!!dropRecord && canRemoveFiles && S.delFile===(f.id||f.name),
+          removeWarning:'Remove this link?',
+          askRemove:e=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.setState({delFile:f.id||f.name}); },
+          cancelRemove:e=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.setState({delFile:null}); },
+          doRemove:e=>{ if(e&&e.stopPropagation) e.stopPropagation(); removeFile(f, dropRecord); },
+          open:openIt, download:openIt};
+      }
       const kind=fileKind(f), stored=!!f.path;
       const thumb=(stored&&kind==='image')? this.sigUrl(f.path) : null;
       const size=niceSize(f.size);
@@ -8480,6 +8558,25 @@ class Component extends DCLogic {
         previewDownload:downloadFile(p),
         closePreview:()=>this.setState({preview:null})};
     }
+    // 11/16 Mitchell: note files (logins, reference lists) open in a viewer.
+    // Secret values stay masked until revealed, and every value can be copied.
+    let nv={noteOpen:false};
+    const nf=S.noteFile && (D.files||[]).find(f=>f.id===S.noteFile);
+    if(nf){
+      const shown=S.noteShow||{};
+      const copy=v=>()=>{ try{ navigator.clipboard.writeText(String(v)); this.setState({flash:'Copied.'}); }catch(e){ this.setState({flash:'Copy failed. Select the text instead.'}); } };
+      nv={noteOpen:true, noteTitle:nf.name||'Note', noteSub:nf.meta||'',
+        closeNote:()=>this.setState({noteFile:null,noteShow:{}}),
+        noteSections:(nf.sections||[]).map((sec,si)=>({title:sec.title||'', hasTitle:!!sec.title,
+          text:sec.text||'', hasText:!!sec.text,
+          hasItems:(sec.items||[]).length>0,
+          items:(sec.items||[]).map((it,ii)=>{ const k=si+'-'+ii, on=!!shown[k], v=String(it.value==null?'':it.value);
+            const isUrl=/^https?:\/\//.test(v);
+            return {label:it.label||'', value:v, display: it.secret&&!on? '\u2022'.repeat(Math.min(12,Math.max(6,v.length))) : v,
+              isSecret:!!it.secret, toggleLabel:on?'Hide':'Show',
+              toggle:()=>this.setState(s2=>({noteShow:Object.assign({}, s2.noteShow||{}, {[k]:!on})})),
+              copy:copy(v), isUrl, isPlain:!isUrl, url:isUrl? v : '', hasNote:!!it.note, note:it.note||''}; })}))};
+    }
     // An approved request becomes a work item; look it up so the client sees
     // the projected finish date the team set, without leaving their own view.
     const workForReq=id=>liveWork.find(w=>w.requestId===id);
@@ -8564,7 +8661,7 @@ class Component extends DCLogic {
       ['home','Dashboard'],
       // Slipstream runs its screenings from here: launch shows, emails, guests.
       ...(client && client.id==='vs' ? [['shows','Shows']] : []),
-      ['g-work','Work',[['updates','Updates'],['requests','Requests'],['todos','To-Dos']]],
+      ['g-work','Work',[['requests','Requests'],['todos','To-Dos']]],
       ['messages','Messages'],
       ['g-growth','Growth',[['strategy','Content Map'],['reports','Reports']]],
       // Shown to every client: unlocked with the ai_chatbot badge, otherwise a
@@ -8963,8 +9060,12 @@ class Component extends DCLogic {
       canBack:false,back:()=>{},canUp:false,canDown:false,moveUp:()=>{},moveDown:()=>{}};
     const tcFill=o=>{ const c=Object.assign({},tcBlank,o); c.hasCover=!!c.cover; c.hasLabels=c.labels.length>0; c.hasClient=!!c.clientName;
       c.hasActs=c.acts.length>0||c.canBack; return c; };
+    // 11/16 Mitchell: the team picks a card's cover (any image attachment) or hides it.
+    // it.noCover hides it; it.coverPath picks one; otherwise the first image, as before.
+    const coverOf=it=>{ if(!it||it.noCover) return null; const imgs=(it.files||[]).filter(f=>f&&f.path&&fileKind(f)==='image');
+      return (it.coverPath && imgs.find(f=>f.path===it.coverPath)) || imgs[0] || null; };
     const tcard=(it,o)=>{ o=o||{};
-      const files=it.files||[]; const img=files.find(f=>f&&f.path&&fileKind(f)==='image');
+      const files=it.files||[]; const img=coverOf(it);
       const nC=(it.comments||[]).length, nF=files.length+(it.links||[]).length, done=it.status==='done';
       const labels=[];
       if(it.urgency==='Urgent') labels.push(tcLab('Urgent',TC_TONE.red[0],TC_TONE.red[1]));
@@ -9084,7 +9185,7 @@ class Component extends DCLogic {
       if(l) bits.push(l===1?'1 link':l+' links');
       return bits.join(' \u00b7 ');
     };
-    const reqBadge=st=> st==='new'? [this.badge('amber'),'Pending review'] : st==='approved'? [this.badge('green'),'In queue'] : st==='done'? [this.badge('blue'),'Complete'] : [this.badge('gray'),'Declined'];
+    const reqBadge=st=> st==='new'? [this.badge('amber'),'Pending'] : st==='approved'? [this.badge('green'),'Approved'] : st==='done'? [this.badge('blue'),'Complete'] : [this.badge('gray'),'Declined'];
     const newRequests=liveReqs.filter(r=>r.status==='new').sort((a,b)=>b.ts-a.ts).map(r=>({title:r.title,
       desc:r.desc||'', hasDesc:!!r.desc,
       clientName:orgLabel(r),dot:clientDot(r.clientId),when:this.fmt(r.ts),
@@ -9116,8 +9217,12 @@ class Component extends DCLogic {
     const reqCard = (r, withClient) => {
       const [badgeStyle,statusLabel]=reqBadge(r.status);
       const w=workForReq(r.id);
-      return Object.assign(tcard(r,{open:openDetail('request',r.id), client:withClient? orgLabel(r) : '', dot:clientDot(r.clientId),
-          projected:w&&w.projectedFinish, labels:[tcLab(statusLabel)], meta:[tcMeta('clock',this.fmt(r.ts),'')]}),
+      // 11/16 Mitchell: once a request became work, the card opens that work item,
+      // which is where its comments, files and history live.
+      const doneAt = w && w.status==='done' && w.completedAt;
+      return Object.assign(tcard(w||r,{open: w? openDetail('work',w.id) : openDetail('request',r.id), client:withClient? orgLabel(r) : '', dot:clientDot(r.clientId),
+          projected:w&&w.projectedFinish, labels:[tcLab(statusLabel)],
+          meta:[tcMeta('clock', doneAt? 'Done '+new Date(doneAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : this.fmt(r.ts),'')]}),
         {when:this.fmt(r.ts),badgeStyle,statusLabel,
         cat:r.category||'General',
         showClient:!!withClient,
@@ -9130,7 +9235,16 @@ class Component extends DCLogic {
     const teamDoneReqs=liveReqs.filter(reqClosed).sort(byNewest).map(r=>reqCard(r,true));
     const myReqAll=liveReqs.filter(r=>r.clientId===client.id);
     const myRequests=myReqAll.filter(r=>!reqClosed(r)).sort(byNewest).map(r=>reqCard(r,false));
-    const myDoneRequests=myReqAll.filter(reqClosed).sort(byNewest).map(r=>reqCard(r,false));
+    // Finished work with no request behind it (imported or added by the team)
+    // belongs in Completed too, newest finish first.
+    const doneKey = r => { const w=r.kind==='work'? r : workForReq(r.id); return (w&&w.completedAt)||r.ts||0; };
+    const orphanDone = liveWork.filter(w=>w.clientId===client.id && w.status==='done' && !(w.requestId && myReqAll.some(r=>r.id===w.requestId)))
+      .map(w=>Object.assign({kind:'work'}, w));
+    const myDoneRequests=myReqAll.filter(reqClosed).concat(orphanDone).sort((a,b)=>doneKey(b)-doneKey(a))
+      .map(r=> r.kind==='work'
+        ? tcard(r,{open:openDetail('work',r.id), labels:[tcLab('Complete')],
+            meta:[tcMeta('clock','Done '+new Date(r.completedAt||r.ts).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),'')]})
+        : reqCard(r,false));
     // updates (portal)
     const portalUpdates=D.updates.filter(u=>u.clientId===client.id).sort((a,b)=>b.ts-a.ts).map(u=>({
       when:this.fmt(u.ts),text:u.text,feedback:u.feedback,
@@ -9219,6 +9333,7 @@ class Component extends DCLogic {
     });
     // files
     const types=['All','Design','Documents','Content','Assets'];
+    D.files.filter(f=>f.clientId===client.id&&f.type).forEach(f=>{ if(types.indexOf(f.type)<0) types.push(f.type); });
     const myFiles=D.files.filter(f=>f.clientId===client.id);
     const pillStyle = on => ({
       background: on?'var(--pill-bg)':'transparent',
@@ -9731,19 +9846,21 @@ class Component extends DCLogic {
     // The client's board, as lists of the same card the team sees. The
     // dashboard shows the top five of each; the Work page shows them all.
     const coLab=x=> orgOverview? [tcLab(bizNameOf(x))] : [];
-    const myReqCards=homeReq.map(r=>tcard(r,{open:openDetail('request',r.id), labels:coLab(r),
+    // 11/16 Mitchell: one In queue list. New requests are marked Pending, approved (queued) work Approved.
+    const qPend=()=>tcLab('Pending',TC_TONE.amber[0],TC_TONE.amber[1]), qAppr=()=>tcLab('Approved',TC_TONE.green[0],TC_TONE.green[1]);
+    const myReqCards=homeReq.map(r=>tcard(r,{open:openDetail('request',r.id), labels:[qPend()].concat(coLab(r)),
       projected:(workForReq(r.id)||{}).projectedFinish, move:moveBits('requests',homeReqIds,r.id)}));
-    const myQueueCards=homeQueue.map(w=>tcard(w,{open:openDetail('work',w.id), labels:coLab(w), move:moveBits('work',homeQueueIds,w.id)}));
+    const myQueueCards=homeQueue.map(w=>tcard(w,{open:openDetail('work',w.id), labels:[qAppr()].concat(coLab(w)), move:moveBits('work',homeQueueIds,w.id)}));
     const myProgCards=homeProg.map(w=>tcard(w,{open:openDetail('work',w.id), labels:coLab(w), move:moveBits('work',homeProgIds,w.id)}));
     const myApprCards=homeApprovals.map(u=>{ const th=(u.files||[]).find(f=>f.hasThumb);
       return tcFill({open:u.open, title:u.text, cover:th? th.thumb : '', labels:u.hasCo? [tcLab(u.co)] : [],
         meta:[u.hasHoursNote? tcMeta('clock',u.hoursNote,'') : null, (u.files||[]).length? tcMeta('folder',String(u.files.length),'') : null].filter(Boolean),
         acts:[tcBtn('Approve',u.approve,'green'), tcBtn('Feedback',u.openFb,'ghost')]}); });
+    // 11/16 Mitchell: clients read the board left to right, Requested first and Needs your OK last.
     const myLists=cap=>[
-      tlist('Needs your OK','var(--green)',myApprCards,{cap,go:go('requests'),empty:'Nothing waiting on you.'}),
+      tlist('In queue','#8A6FE0',myQueueCards.concat(myReqCards),{cap,go:go('requests'),empty:'Nothing queued up.'}),
       tlist('In progress','var(--blue)',myProgCards,{cap,go:go('requests'),empty:'Nothing in progress right now.'}),
-      tlist('In queue','#8A6FE0',myQueueCards,{cap,go:go('requests'),empty:'Nothing queued up.'}),
-      tlist('Requested','#D68F2E',myReqCards,{cap,go:go('requests'),empty:'Nothing waiting on us to review.'})];
+      tlist('Needs your OK','var(--green)',myApprCards,{cap,go:go('requests'),empty:'Nothing waiting on you.'})];
     const homeLists=myLists(5), workLists=myLists(0);
 
     // Finished work, newest first, for the client's Updates tab.
@@ -9751,7 +9868,17 @@ class Component extends DCLogic {
       .sort((a,b)=>(b.completedAt||0)-(a.completedAt||0))
       .map(w=>({title:w.title,
         completed: w.completedAt? new Date(w.completedAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '-',
-        ago: w.completedAt? this.fmt(w.completedAt) : '',
+        // 11/16 Mitchell: the date already says when; show hours instead of repeating it.
+        ago: Number(w.hours)>0? (Math.round(Number(w.hours)*100)/100)+' hrs' : '', hasAgo: Number(w.hours)>0,
+        co: orgOverview||isStaff? (bizNameOf(w)||'') : '', hasCo: (orgOverview||isStaff) && portalBizs.length>1,
+        canReopen: isStaff, reopen: stopThen(()=>{
+          // 11/16 Mitchell: a 5-second Undo after sending finished work back to the board.
+          const keep={status:w.status, approved:w.approved, approvedAt:w.approvedAt, completedAt:w.completedAt, hoursApproved:w.hoursApproved};
+          setWorkStatus(w.id,'progress');
+          const tok=Date.now();
+          this.setState({undo:{tok, text:'"'+(w.title||'Item')+'" moved back to In progress.',
+            run:()=>{ this.set(x=>{ const it=x.work.find(y=>y.id===w.id); if(it) Object.assign(it,keep); return x; }); this.setState({undo:null}); }}});
+          setTimeout(()=>{ if(this.state.undo && this.state.undo.tok===tok) this.setState({undo:null}); }, 5000); }),
         cat:w.category||'', hasCat:!!w.category,
         commentsLabel:cLabel((w.comments||[]).length),
         fileCount:((w.files||[]).length+(w.links||[]).length),
@@ -10424,6 +10551,13 @@ class Component extends DCLogic {
               this.logEv(x,item.clientId,
                 'Social Upgrades removed '+(f.name||'a file')+' from "'+(it.title||'an item')+'"');
               return x; }));
+        const canCover = isStaff && (ty==='work'||ty==='request') && (item.files||[]).some(f=>f&&f.path&&fileKind(f)==='image');
+        const curCover = canCover? coverOf(item) : null;
+        if(canCover) (item.files||[]).forEach((f,i)=>{ const r=dFiles[i]; if(!r||!f||!f.path||fileKind(f)!=='image') return;
+          const on=!!curCover && curCover.path===f.path;
+          Object.assign(r,{isCoverable:true, isCover:on, coverLabel:on?'Cover':'Make cover',
+            coverStyle:{background:on?'var(--navy)':'var(--surface-card)',color:on?'#fff':'var(--navy)',border:'1px solid '+(on?'var(--navy)':'var(--gray-200)'),borderRadius:12,padding:'6px 12px',fontSize:12,fontWeight:600,cursor:on?'default':'pointer',whiteSpace:'nowrap'},
+            setCover:on? ()=>{} : ()=>this.set(x=>{ const it=findIt(x); if(it){ it.coverPath=f.path; it.noCover=false; } return x; })}); });
         // Only these two kinds are cards in the sense that can be archived.
         // A client may clear a request of their own, and work that has not
         // been approved; approved work carries counted hours, so it stays.
@@ -10537,6 +10671,9 @@ class Component extends DCLogic {
             this.setState(s2=>({d:{...s2.d,detailDesc:undefined}}));
           },
           detailFiles: dFiles, hasDetailFiles: dFiles.length>0,
+          canCover, coverHidden: canCover && !!item.noCover,
+          coverToggleLabel: item.noCover? 'Show cover on card' : 'Hide cover on card',
+          toggleCover:()=>this.set(x=>{ const it=findIt(x); if(it) it.noCover=!it.noCover; return x; }),
           // Shared file links (Dropbox, Drive, ...) travel with the item.
           detailLinks: (item.links||[]).map(l=>({url:l.url,label:l.label||linkLabel(l.url)})),
           hasDetailLinks: (item.links||[]).length>0,
@@ -10669,12 +10806,30 @@ class Component extends DCLogic {
           // same rule is enforced by the trigger on the table, because the
           // whole comment array is client-writable and a rule the browser
           // keeps to itself is not a rule.
+          // 11/16 Mitchell: newest comment first, under the composer.
           detailComments:list.map((c,i)=>{
             const key=c.id||('at-'+i);
             const confirming=S.delComment===key;
-            return {who:c.who||c.name||'Unknown', when:c.ts?this.fmt(c.ts):'', text:c.text, acked:!!c.ack,
-            showAck:isTeam&&c.from!=='team'&&!c.ack&&!confirming,
-            ack:()=>this.set(x=>{ const it=findIt(x); const L=(it[listKey]=it[listKey]||[]); if(L[i]) L[i].ack=true; this.logEv(x,item.clientId,'Team acknowledged a comment'); return x; }),
+            // 11/16 Mitchell: each comment is its own card, long ones fold behind Show all,
+            // dates carry the year and time, and the "Seen, on it" acknowledgement is gone.
+            const who=c.who||c.name||'Unknown';
+            const clean=String(c.text||'')
+              .replace(/!\[([^\]]*)\]\([^)]*\)/g,(m,n2)=>'[image: '+String(n2).replace(/\\_/g,'_')+']')
+              .replace(/\[([^\]]+)\]\(((?:https?|mailto):[^)\s]+)[^)]*\)/g,(m,t,u)=>(t===u||/^mailto:/.test(u))?t:t+' ('+u+')')
+              .replace(/\*\*([^*]+)\*\*/g,'$1').replace(/\\([_*\[\]()#>-])/g,'$1')
+              .replace(/[\u200b\u200c]/g,'').replace(/\n{3,}/g,'\n\n').trim();
+            const isLong=clean.length>420 || clean.split('\n').length>7;
+            const open=!!(S.cOpen&&S.cOpen[key]);
+            const team=c.from==='team';
+            const ini=(who.replace(/ @ .*/,'').replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2)||'?').toUpperCase();
+            return {who, text:clean, initials:ini,
+            when:c.ts? new Date(c.ts).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}) : '',
+            cardStyle:{background:team?'color-mix(in srgb, var(--blue) 4%, var(--surface-card))':'var(--surface-card)',border:'1px solid var(--border-card)',borderRadius:12,padding:'12px 14px',display:'flex',flexDirection:'column',gap:8,minWidth:0,boxShadow:'0 1px 2px rgba(15,22,51,.04)'},
+            avStyle:{width:30,height:30,minWidth:30,borderRadius:'50%',display:'inline-flex',alignItems:'center',justifyContent:'center',fontFamily:'var(--font-display)',fontWeight:700,fontSize:11.5,color:'#fff',background:team?'var(--navy)':'var(--green)'},
+            textStyle:Object.assign({fontSize:14,color:'var(--text-body)',lineHeight:1.55,whiteSpace:'pre-wrap',overflowWrap:'anywhere',minWidth:0},
+              isLong&&!open? {display:'-webkit-box',WebkitLineClamp:6,WebkitBoxOrient:'vertical',overflow:'hidden'} : {}),
+            isLong, toggleLabel: open? 'Show less' : 'Show all',
+            toggle:()=>this.setState(s2=>({cOpen:Object.assign({}, s2.cOpen||{}, {[key]:!open})})),
             canDelete: (isTeam || (!!c.by && c.by===me.id)) && !confirming,
             confirming,
             askDelete:()=>this.setState({delComment:key}),
@@ -10684,7 +10839,7 @@ class Component extends DCLogic {
                 it[listKey]= c.id? L.filter(y=>y.id!==c.id) : L.filter((y,j)=>j!==i);
                 return x; });
               this.setState({delComment:null}); }};
-          }),
+          }).map((r,i)=>Object.assign(r,{_ts:Number((list[i]||{}).ts)||0, _i:i})).sort((a,b)=>(b._ts-a._ts)||(b._i-a._i)),
           noDetailComments:list.length===0,
           onCommentKey:e=>{ if(e.key==='Enter' && (e.metaKey||e.ctrlKey)){ e.preventDefault(); dv.sendComment(); } },
           sendComment:()=>{ const text=(d.comment||'').trim(); if(!text) return;
@@ -11050,7 +11205,7 @@ class Component extends DCLogic {
     // The tile opens the file when one is stored, and falls back to the Files
     // tab for the seeded rows that never had bytes behind them.
     const brandFiles=myFiles.filter(f=>f.brand).map(f=>{ const r=fileRow(f);
-      return Object.assign(r,{open: r.canPreview? r.open : go('files')}); });
+      return Object.assign(r,{open: r.isLink? r.openLink : r.canPreview? r.open : (f.path? r.download : go('files'))}); });
     // mobile nav
     const mobStyle=active=>({position:'relative',flex:1,minWidth:0,display:'flex',flexDirection:'column',alignItems:'center',gap:3,background:active?'#fff':'transparent',border:'none',borderRadius:18,color:active?'var(--chrome)':'rgba(255,255,255,.7)',fontSize:11,fontWeight:active?700:500,padding:'8px 2px 7px',cursor:'pointer',fontFamily:'var(--font-body)'});
     // The bottom bar is chosen rather than "the first four", so Messages has a
@@ -13398,6 +13553,8 @@ class Component extends DCLogic {
       syncError: S.syncError || false,
       flash: S.flash || false,
       clearFlash: ()=>this.setState({flash:null}),
+      undoOpen: !!S.undo, undoText: S.undo? S.undo.text : '', undoRun: ()=>{ if(this.state.undo) this.state.undo.run(); },
+      undoClose: ()=>this.setState({undo:null}),
       toggleNotif:()=>{ const opening=!S.notifOpen; this.setState({notifOpen:opening}); if(opening){ const ts=Date.now(); localStorage.setItem('su_hub_seen',String(ts)); this.setState({seenTs:ts}); } },
       notifOpen:S.notifOpen, unseen:unseenN>0?unseenN:false,
       notifs:notifSrc.slice(0,10).map(l=>{ const w=isTeam?logWho(l):{name:'',isAgent:false};
@@ -13430,20 +13587,26 @@ class Component extends DCLogic {
       showFileUnder:!isTeam&&orgOverview&&portalBizs.length>1&&['home','requests','todos','strategy','messages','files'].indexOf(sectionNow)>-1,
       fileUnderValue:fileUnderId, fileUnderOpts:portalBizs.map(b=>({v:b.id,l:b.name})),
       onFileUnder:e=>{ const v=e.target.value; this.setState(s2=>({bizPick:{...(s2.bizPick||{}),[client.id]:v}})); },
-      showOrgOverview:!isTeam&&orgOverview&&secKey('home'), orgStats, orgCos,
+      // 11/16 Mitchell: All companies home goes straight to the greeting, search and board (no org stat block).
+      showOrgOverview:false, orgStats, orgCos,
       pmHasCos:pmChoices.length>1||(!orgWideMe&&pmChoices.length>0), pmCoChips,
       homeLists, workLists, myOpenN:String(myApprCards.length+myProgCards.length+myQueueCards.length+myReqCards.length),
       rqOpen:!!(S.rqOpen||(d.reqTitle||'').trim()||(d.reqDesc||'').trim()||(S.reqFiles||[]).length||(S.reqLinks||[]).length),
+      // 11/16 Mitchell: the + opens the request form and turns into a minus; the minus closes it (same as Cancel).
+      rqSign:(S.rqOpen||(d.reqTitle||'').trim()||(d.reqDesc||'').trim()||(S.reqFiles||[]).length||(S.reqLinks||[]).length)?'\u2212':'+',
+      rqToggleLabel:(S.rqOpen||(d.reqTitle||'').trim()||(d.reqDesc||'').trim()||(S.reqFiles||[]).length||(S.reqLinks||[]).length)?'Close the request form':'Open the request form',
+      rqToggle:()=>this.setState(s2=>{ const d2=s2.d||{}; const isOpen=!!(s2.rqOpen||(d2.reqTitle||'').trim()||(d2.reqDesc||'').trim()||(s2.reqFiles||[]).length||(s2.reqLinks||[]).length);
+        return isOpen? {rqOpen:false,reqLinks:[],reqFiles:[],d:{...d2,reqTitle:'',reqDesc:'',reqNeedBy:'',reqLink:''}} : {rqOpen:true}; }),
       rqFocus:()=>{ if(!this.state.rqOpen) this.setState({rqOpen:true}); },
       rqClose:()=>this.setState(s2=>({rqOpen:false,reqLinks:[],reqFiles:[],d:{...s2.d,reqTitle:'',reqDesc:'',reqNeedBy:'',reqLink:''}})),
       rqHasChips:((S.reqFiles||[]).length+(S.reqLinks||[]).length)>0,
-      rqPlus:{width:26,height:26,flex:'none',borderRadius:8,background:'var(--green)',color:'#fff',display:'inline-flex',alignItems:'center',justifyContent:'center',fontSize:18,fontWeight:500,lineHeight:1},
+      rqPlus:{width:26,height:26,flex:'none',borderRadius:8,background:'var(--green)',color:'#fff',display:'inline-flex',alignItems:'center',justifyContent:'center',fontSize:18,fontWeight:500,lineHeight:1,border:'none',padding:0,cursor:'pointer',fontFamily:'inherit'},
       rqSubmitStyle:{background:'var(--cta-bg)',color:'#fff',border:'none',borderRadius:10,padding:'9px 20px',fontSize:13.5,fontWeight:600,cursor:'pointer',fontFamily:'var(--font-body)',opacity:(d.reqTitle||'').trim()?1:.5},
       homeApprovals, apprCount:homeApprovals.length, noApprovals:homeApprovals.length===0,
       homeReqCards, reqCount:homeReqCards.length, noReqCards:homeReqCards.length===0,
       homeQueueCards, queueCount:homeQueueCards.length, noQueueCards:homeQueueCards.length===0,
       homeProgCards, progCount:homeProgCards.length, noProgCards:homeProgCards.length===0,
-      todosTitle:client.name+' To-Dos', ...dv, ...pv, closeDetail,
+      todosTitle:client.name+' To-Dos', ...dv, ...pv, ...nv, closeDetail,
       dComment:d.comment||'', onComment:this.draft('comment'),
       // The overview is a glance, not the board: ten per column, with the
       // rest one click away on the Workboard. Counts stay the full totals.
