@@ -3,16 +3,16 @@
   publish = "public"
 
 # Read-only, password protected client page for Costa Mesa Jiu Jitsu.
-# Served by the separate Netlify site su-cmjj-client; must stay above the SPA catch-all.
+# Static page in public/costamesajiujitsu/; data comes live from Supabase. Must stay above the SPA catch-all.
 [[redirects]]
   from = "/costamesajiujitsu"
-  to = "https://su-cmjj-client.netlify.app/costamesajiujitsu"
+  to = "/costamesajiujitsu/index.html"
   status = 200
   force = true
 
 [[redirects]]
   from = "/costamesajiujitsu/*"
-  to = "https://su-cmjj-client.netlify.app/costamesajiujitsu"
+  to = "/costamesajiujitsu/index.html"
   status = 200
   force = true
 
