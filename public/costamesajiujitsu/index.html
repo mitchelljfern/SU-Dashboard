@@ -172,6 +172,11 @@ ul.rules li:before{content:"";flex:none;width:12px;height:12px;margin-top:5px;bo
 .bar i{display:block;width:100%;max-width:46px;background:var(--cyan);border-radius:3px 3px 0 0;min-height:2px}
 .bar b{font-family:"Bebas Neue";font-size:18px;font-weight:400}
 .bar span{font-size:11px;color:var(--muted);white-space:nowrap}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(st);font-family:"Bebas Neue";font-size:22px;line-height:1;color:var(--abyss);background:var(--cyan);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.steps b{display:block;margin-bottom:2px}
+.steps p{margin:0;font-size:14px;color:var(--muted)}
 .split{display:grid;gap:10px}
 .split .row{display:grid;grid-template-columns:140px 1fr 36px;gap:10px;align-items:center;font-size:13px}
 .split .track{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}
@@ -516,7 +521,8 @@ function renderReports(){
   body.innerHTML = `<div class="grid kpis" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">${k.map(([a,b,c])=>`<div class="card kpi"><div class="kicker">${a}</div><div class="v num">${b}</div><div class="s">${esc(c||"")}</div></div>`).join("")}</div>
   <div class="card" style="margin-top:14px"><h3>By campaign</h3>${camps.length?`<div class="tablewrap" style="border:0;background:none"><table><thead><tr><th>Campaign</th><th class="r">Spend</th><th class="r">Leads</th><th class="r">Cost per lead</th><th class="r">Reach</th><th class="r">Clicks</th><th class="r">CTR</th></tr></thead><tbody>${camps.map(c=>`<tr style="cursor:default"><td class="wrapok">${esc(c.name)}</td><td class="r">${money(c.spend)}</td><td class="r">${int(c.leads)}</td><td class="r">${c.leads?money(c.spend/c.leads):"n/a"}</td><td class="r">${int(c.reach)}</td><td class="r">${int(c.clicks)}</td><td class="r">${pct(c.ctr)}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No campaigns ran in this window.</div>`}
   ${w.notes?`<p class="note">${esc(w.notes)}</p>`:""}</div>
-  ${rep.summary?`<div class="card" style="margin-top:14px"><h3>What this means</h3><ul class="rules">${rep.summary.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`:""}`;
+  ${rep.summary?`<div class="card" style="margin-top:14px"><h3>What this means</h3><ul class="rules">${rep.summary.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`:""}
+  ${rep.actions&&rep.actions.length?`<div class="card" style="margin-top:14px"><h3>Recommended next steps</h3><ol class="steps">${rep.actions.map(a=>`<li><div><b>${esc(a.title)}</b><p>${esc(a.detail)}</p></div></li>`).join("")}</ol></div>`:""}`;
 }
 
 /* ---------- brand ---------- */
