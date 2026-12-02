@@ -2,6 +2,20 @@
 [build]
   publish = "public"
 
+# Read-only, password protected client page for Costa Mesa Jiu Jitsu.
+# Static page in public/costamesajiujitsu/; data comes live from Supabase. Must stay above the SPA catch-all.
+[[redirects]]
+  from = "/costamesajiujitsu"
+  to = "/costamesajiujitsu/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/costamesajiujitsu/*"
+  to = "/costamesajiujitsu/index.html"
+  status = 200
+  force = true
+
 # Single-page app: the whole hub lives in index.html and routes in-memory.
 [[redirects]]
   from = "/*"

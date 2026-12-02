@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Costa Mesa Jiu Jitsu | Client Dashboard</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#06090B">
+<link rel="icon" href="https://costamesajiujitsu.com/photos/brand/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Graduate&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abyss:#06090B; --deep:#013243; --panel:#0B1418; --panel2:#0F1C22; --line:#173039; --line2:#21434F;
+  --cyan:#10D2E6; --glow:#68FAFF; --red:#F60A05; --sand:#F9D1A8; --white:#FFFFFF; --muted:#8FA6AE; --muted2:#5E7881;
+  --ok:#3DDC97; --warn:#F9D1A8;
+  --r-sm:4px; --r:8px; --r-lg:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--abyss);color:var(--white);font-family:Manrope,system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--glow);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+.h{font-family:Montserrat,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;margin:0}
+.num{font-family:"Bebas Neue",sans-serif;letter-spacing:.02em;line-height:1}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:transparent;padding:9px 14px;border-radius:var(--r-sm);cursor:pointer;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.btn:hover{border-color:var(--cyan);color:var(--glow);text-decoration:none}
+.btn.primary{background:var(--cyan);border-color:var(--cyan);color:var(--abyss)}
+.btn.primary:hover{background:var(--glow);border-color:var(--glow);color:var(--abyss)}
+.btn svg{width:16px;height:16px;flex:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* gate */
+#gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(1200px 600px at 50% -10%,#013243 0%,transparent 60%),var(--abyss)}
+.gate-card{width:100%;max-width:400px;text-align:center}
+.gate-card img{width:220px;max-width:70%;margin:0 auto 22px;display:block}
+.gate-card form{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;text-align:left}
+.field{display:block;width:100%;background:var(--abyss);border:1px solid var(--line2);border-radius:var(--r);padding:12px 14px;color:var(--white);font:inherit;outline:none}
+.field:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(16,210,230,.18)}
+.gate-card label{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.gate-card .btn{width:100%;justify-content:center;margin-top:14px;padding:12px}
+.err{color:#FF6B66;font-size:13px;min-height:20px;margin-top:10px}
+.gate-foot{margin-top:18px;font-size:12px;color:var(--muted2)}
+
+/* app */
+#app{display:none;min-height:100vh}
+header.top{position:sticky;top:0;z-index:20;background:rgba(6,9,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:16px;height:68px}
+.brandmark{display:flex;align-items:center;gap:12px;min-width:0}
+.brandmark img{height:44px;width:auto}
+.brandmark .t{min-width:0}
+.brandmark .t b{display:block;font-family:Montserrat;font-weight:800;text-transform:uppercase;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brandmark .t span{font-size:12px;color:var(--muted)}
+.topbar .actions{margin-left:auto;display:flex;gap:8px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:12px 14px;cursor:pointer;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+nav.tabs button:hover{color:var(--white)}
+nav.tabs button[aria-selected=true]{color:var(--white);border-bottom-color:var(--cyan)}
+main.wrap{padding-top:32px;padding-bottom:80px}
+section.view{display:none}
+section.view.on{display:block}
+.vhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.vhead .h{font-size:28px}
+.vhead p{margin:6px 0 0;color:var(--muted)}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px}
+.card h3{margin:0 0 14px;font-family:Montserrat;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.04em}
+.kpi .v{font-size:44px;margin-top:6px}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:6px}
+.two{grid-template-columns:1.4fr 1fr}
+.muted{color:var(--muted)}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:var(--r)}
+
+/* tables */
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tools .field{width:auto;padding:9px 12px;font-size:14px}
+.tools input[type=search]{flex:1 1 220px;min-width:180px}
+.tools select{flex:0 1 auto;max-width:200px;appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.tools input[type=date]{color-scheme:dark}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line2);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--muted);background:none;cursor:pointer}
+.chip.on{border-color:var(--cyan);color:var(--abyss);background:var(--cyan);font-weight:700}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+td.wrapok{white-space:normal;min-width:160px}
+th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--panel2);position:sticky;top:0}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+th button:hover{color:var(--white)}
+th .ar{opacity:.35;font-size:10px}
+th.sorted .ar{opacity:1;color:var(--cyan)}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:rgba(16,210,230,.05)}
+tbody tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:var(--r-sm);background:var(--deep);color:var(--glow);border:1px solid #0B4A5E}
+.tag.sand{background:#2A2117;color:var(--sand);border-color:#4A3A27}
+.tag.gray{background:#141D21;color:var(--muted);border-color:var(--line2)}
+.count{font-size:13px;color:var(--muted)}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:none}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:var(--panel);border-left:1px solid var(--line2);z-index:41;transform:translateX(100%);transition:transform .2s ease-out;overflow-y:auto;padding:22px}
+.drawer.on{transform:none}
+.drawer .close{position:absolute;top:16px;right:16px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:10px 14px;margin-top:18px;font-size:14px}
+.kv dt{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding-top:2px}
+.kv dd{margin:0;word-break:break-word}
+
+/* brand */
+.swatches{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.sw{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--panel);text-align:left;cursor:pointer;padding:0;transition:border-color .15s,transform .15s}
+.sw:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.sw .chipc{height:96px;position:relative}
+.sw .meta{padding:12px 14px}
+.sw .meta b{display:block;font-family:Montserrat;font-weight:800;text-transform:uppercase;font-size:13px}
+.sw .meta code{font-family:"Bebas Neue";font-size:22px;letter-spacing:.06em;color:var(--white)}
+.sw .meta small{display:block;color:var(--muted);font-size:12px}
+.sw .copyhint{position:absolute;right:10px;bottom:10px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:var(--r-sm);background:rgba(6,9,11,.75);color:var(--white);opacity:0;transition:opacity .15s}
+.sw:hover .copyhint{opacity:1}
+.copyall{display:flex;gap:8px;flex-wrap:wrap}
+.fonts{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.font .sample{font-size:34px;line-height:1.1;margin:6px 0 10px}
+.logos{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.logo{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--panel)}
+.logo .plate{height:150px;display:grid;place-items:center;padding:18px;background:var(--abyss)}
+.logo .plate.light{background:#F4F6F7}
+.logo .plate img{max-width:100%;max-height:100%;object-fit:contain}
+.logo .meta{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:13px;gap:8px}
+ul.rules{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+ul.rules li{display:flex;gap:10px;align-items:flex-start}
+ul.rules li:before{content:"";flex:none;width:12px;height:12px;margin-top:5px;border-radius:50%;border:3px solid var(--sand)}
+.factlist{display:grid;gap:10px}
+.fact{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:14px}
+.fact:last-child{border:0;padding:0}
+.fact span{color:var(--muted)}
+
+/* files */
+.files{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.file{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);overflow:hidden;display:flex;flex-direction:column;color:var(--white)}
+.file:hover{border-color:var(--cyan);text-decoration:none}
+.file .th{height:120px;background:var(--abyss);display:grid;place-items:center;padding:12px;position:relative}
+.file .th.light{background:#F4F6F7}
+.file .th img{max-width:100%;max-height:100%;object-fit:contain}
+.file .th .ext{font-family:"Bebas Neue";font-size:40px;color:var(--line2)}
+.file .star{position:absolute;top:8px;left:8px;color:var(--sand);font-size:16px}
+.file .meta{padding:10px 14px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;font-weight:600}
+
+/* reports */
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}
+.seg button{background:none;border:0;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line2)}
+.seg button[aria-pressed=true]{background:var(--cyan);color:var(--abyss)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:180px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-width:0;height:100%}
+.bar i{display:block;width:100%;max-width:46px;background:var(--cyan);border-radius:3px 3px 0 0;min-height:2px}
+.bar b{font-family:"Bebas Neue";font-size:18px;font-weight:400}
+.bar span{font-size:11px;color:var(--muted);white-space:nowrap}
+.split{display:grid;gap:10px}
+.split .row{display:grid;grid-template-columns:140px 1fr 36px;gap:10px;align-items:center;font-size:13px}
+.split .track{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.split .track i{display:block;height:100%;background:var(--cyan)}
+.split .row b{text-align:right;font-family:"Bebas Neue";font-size:18px;font-weight:400}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:16px;background:rgba(0,0,0,.7)}
+.modal.on{display:grid}
+.modal .box{width:min(980px,100%);height:min(760px,calc(100vh - 32px));background:var(--panel);border:1px solid var(--line2);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column}
+.modal .bh{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.modal iframe{flex:1;border:0;width:100%;background:#fff}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--cyan);color:var(--abyss);font-weight:800;padding:10px 16px;border-radius:var(--r);z-index:80;transition:all .18s;pointer-events:none;font-size:14px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted2);font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .topbar{height:60px}
+  .brandmark img{height:36px}
+  .brandmark .t{display:none}
+  .topbar .actions .btn .lbl{display:none}
+  .topbar .actions .btn{padding:9px 11px}
+  .vhead .h{font-size:22px}
+  .kpi .v{font-size:36px}
+  .tools select{max-width:none;flex:1 1 45%}
+  .kv{grid-template-columns:1fr;gap:2px 0}.kv dd{margin-bottom:10px}
+  .split .row{grid-template-columns:100px 1fr 30px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="gate-card">
+    <img src="https://costamesajiujitsu.com/photos/brand/cmjj-logo-800.webp" alt="Costa Mesa Jiu Jitsu">
+    <form id="gateForm" autocomplete="off">
+      <label for="pw">Dashboard password</label>
+      <input class="field" id="pw" type="password" autocomplete="current-password" required autofocus>
+      <button class="btn primary" type="submit" id="gateBtn">Open dashboard</button>
+      <div class="err" id="gateErr" role="alert"></div>
+    </form>
+    <div class="gate-foot">Prepared by Social Upgrades</div>
+  </div>
+</div>
+
+<div id="app">
+  <header class="top">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brandmark">
+          <img id="logo" src="https://costamesajiujitsu.com/photos/brand/cmjj-logo-240.webp" alt="Costa Mesa Jiu Jitsu">
+          <div class="t"><b id="clientName">Costa Mesa Jiu Jitsu</b><span>Client dashboard, view only</span></div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="bookBtn" type="button" aria-label="Book a call">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span class="lbl">Book a call</span></button>
+          <a class="btn primary" id="loginBtn" href="https://dashboard.socialupgrades.com/" target="_blank" rel="noopener" aria-label="Log in to full dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+            <span class="lbl">Log in to dashboard</span></a>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-v="overview" aria-selected="true">Overview</button>
+        <button role="tab" data-v="leads">Leads</button>
+        <button role="tab" data-v="reports">Reports</button>
+        <button role="tab" data-v="brand">Brand kit</button>
+        <button role="tab" data-v="files">Files</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- OVERVIEW -->
+    <section class="view on" id="v-overview">
+      <div class="vhead"><div><div class="kicker">Overview</div><h1 class="h" id="hello">Costa Mesa Jiu Jitsu</h1><p id="asof"></p></div></div>
+      <div class="grid kpis" id="ovKpis"></div>
+      <div class="grid two" style="margin-top:14px">
+        <div class="card"><h3>Newest leads</h3><div id="ovLeads"></div><div style="margin-top:12px"><button class="btn" data-go="leads" type="button">See all leads</button></div></div>
+        <div class="card"><h3>Leads by month</h3><div id="ovChart"></div></div>
+      </div>
+      <div class="grid two" style="margin-top:14px">
+        <div class="card"><h3>Favorite files</h3><div class="grid files" id="ovFiles" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div></div>
+        <div class="card"><h3>Quick facts</h3><div class="factlist" id="ovFacts"></div></div>
+      </div>
+    </section>
+
+    <!-- LEADS -->
+    <section class="view" id="v-leads">
+      <div class="vhead"><div><div class="kicker">Leads</div><h1 class="h">Every lead, in one place</h1><p>Website forms and inquiries. Click a row for details.</p></div>
+        <button class="btn" id="csvBtn" type="button">Download CSV</button></div>
+      <div class="tools">
+        <label class="sr" for="q">Search</label>
+        <input class="field" type="search" id="q" placeholder="Search name, email or phone">
+        <select class="field" id="fForm" aria-label="Form"></select>
+        <select class="field" id="fWho" aria-label="Who"></select>
+        <select class="field" id="fHeard" aria-label="Heard about us"></select>
+        <select class="field" id="fSource" aria-label="Source"></select>
+      </div>
+      <div class="chips" id="dateChips"></div>
+      <div class="count" id="leadCount" style="margin-bottom:8px"></div>
+      <div class="tablewrap"><table id="leadTable"><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="view" id="v-reports">
+      <div class="vhead"><div><div class="kicker">Reports</div><h1 class="h">Ad performance</h1><p id="repSub">Facebook and Instagram ads (Meta).</p></div>
+        <div class="seg" id="repSeg"></div></div>
+      <div id="repBody"></div>
+      <div class="grid two" style="margin-top:14px">
+        <div class="card"><h3>Website leads by form</h3><div class="split" id="byForm"></div></div>
+        <div class="card"><h3>How they heard about you</h3><div class="split" id="byHeard"></div></div>
+      </div>
+    </section>
+
+    <!-- BRAND -->
+    <section class="view" id="v-brand">
+      <div class="vhead"><div><div class="kicker">Brand kit</div><h1 class="h">The grappler of the sea</h1><p>Click any color to copy its hex code.</p></div>
+        <div class="copyall"><button class="btn" id="copyCss" type="button">Copy as CSS</button><a class="btn" href="https://costamesajiujitsu.com/brand-kit/" target="_blank" rel="noopener">Full brand kit</a></div></div>
+      <div class="grid swatches" id="swatches"></div>
+      <div class="card" style="margin-top:14px"><h3>Logos</h3><div class="grid logos" id="logos"></div></div>
+      <div class="grid two" style="margin-top:14px">
+        <div class="card"><h3>Fonts</h3><div class="grid fonts" id="fonts"></div></div>
+        <div class="card"><h3>Rules of thumb</h3><ul class="rules" id="rules"></ul></div>
+      </div>
+    </section>
+
+    <!-- FILES -->
+    <section class="view" id="v-files">
+      <div class="vhead"><div><div class="kicker">Files</div><h1 class="h">Important files</h1><p>Starred files are the ones you'll reach for most.</p></div></div>
+      <div class="chips" id="fileChips"></div>
+      <div class="grid files" id="fileGrid"></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>View only. To make changes, log in to your full dashboard.</span><span>Social Upgrades</span></div></footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"><button class="btn close" id="drawerClose" type="button">Close</button><div id="drawerBody"></div></aside>
+
+<div class="modal" id="calModal" role="dialog" aria-modal="true" aria-label="Book a call">
+  <div class="box">
+    <div class="bh"><b class="h" style="font-size:15px">Book a call with Mitchell</b><button class="btn" id="calClose" type="button">Close</button></div>
+    <iframe id="calFrame" title="Book a call" loading="lazy"></iframe>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+const API = "https://tiefkbutqnrttpdcsmiy.supabase.co/functions/v1/client-public-page";
+const SLUG = "costamesajiujitsu";
+const KEY = "su-pub-" + SLUG;
+const TZ = "America/Los_Angeles";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = { get(){ try { return localStorage.getItem(KEY) } catch { return null } }, set(v){ try { localStorage.setItem(KEY, v) } catch {} }, del(){ try { localStorage.removeItem(KEY) } catch {} } };
+let D = null;
+
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("on"),1500); }
+async function copy(text, label){ try { await navigator.clipboard.writeText(text) } catch { const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy")}catch{} ta.remove(); } toast((label||text)+" copied"); }
+
+async function unlock(pw, silent){
+  const btn=$("#gateBtn"), err=$("#gateErr");
+  btn.disabled=true; btn.textContent="Opening..."; err.textContent="";
+  try {
+    const r = await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({slug:SLUG,password:pw})});
+    if (r.status===401){ store.del(); if(!silent) err.textContent="That password didn't work. Try again."; return; }
+    if (!r.ok) throw new Error("HTTP "+r.status);
+    D = await r.json(); store.set(pw);
+    $("#gate").style.display="none"; $("#app").style.display="block";
+    render();
+  } catch(e){ err.textContent="Couldn't load the dashboard. Check your connection and try again."; }
+  finally { btn.disabled=false; btn.textContent="Open dashboard"; }
+}
+$("#gateForm").addEventListener("submit", e => { e.preventDefault(); unlock($("#pw").value.trim()); });
+const saved = store.get(); if (saved) unlock(saved, true);
+
+/* ---------- helpers ---------- */
+const fmtDate = ts => new Date(ts).toLocaleDateString("en-US",{timeZone:TZ,month:"short",day:"numeric",year:"numeric"});
+const fmtDT = ts => new Date(ts).toLocaleString("en-US",{timeZone:TZ,month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"});
+const monthKey = ts => new Date(ts).toLocaleDateString("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit"});
+const money = n => n==null||isNaN(n) ? "n/a" : "$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const int = n => n==null||isNaN(n) ? "n/a" : Number(n).toLocaleString("en-US");
+const pct = n => n==null||isNaN(n) ? "n/a" : Number(n).toFixed(2)+"%";
+const phoneFmt = p => { const d=String(p||"").replace(/\D/g,"").replace(/^1(?=\d{10}$)/,""); return d.length===10?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:(p||""); };
+const sourceOf = l => l.utm_source ? (l.utm_source + (l.utm_campaign? " / "+l.utm_campaign:"")) : (l.referrer ? (()=>{try{return new URL(l.referrer).hostname.replace(/^www\./,"")}catch{return l.referrer}})() : (l.source||"Website"));
+const DAY=864e5;
+
+/* ---------- tabs ---------- */
+function go(v){
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected", b.dataset.v===v));
+  document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on", s.id==="v-"+v));
+  try{ history.replaceState(null,"","#"+v) }catch{}
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+document.addEventListener("click", e => { const g=e.target.closest("[data-go]"); if(g) go(g.dataset.go); });
+
+/* ---------- booking modal ---------- */
+function openCal(){
+  const url = (D?.content?.booking_url || "https://cal.com/socialupgrades/client-call");
+  const f=$("#calFrame"); if(!f.src) f.src = url + (url.includes("?")?"&":"?") + "embed=true&theme=dark&layout=month_view";
+  $("#calModal").classList.add("on");
+}
+$("#bookBtn").onclick=openCal;
+$("#calClose").onclick=()=>$("#calModal").classList.remove("on");
+$("#calModal").addEventListener("click",e=>{ if(e.target.id==="calModal") $("#calModal").classList.remove("on"); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ $("#calModal").classList.remove("on"); closeDrawer(); }});
+
+/* ---------- drawer ---------- */
+function closeDrawer(){ $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); $("#drawer").setAttribute("aria-hidden","true"); }
+$("#drawerClose").onclick=closeDrawer; $("#scrim").onclick=closeDrawer;
+const FIELD_LABELS = [["form","Form"],["who","Who"],["cls","Class"],["when","Best time"],["goal","Goal"],["coach","Coach"],["heard","Heard about us"],["message","Message"],["page","Page"],["source","Source"],["utm_source","UTM source"],["utm_medium","UTM medium"],["utm_campaign","UTM campaign"],["utm_content","UTM content"],["utm_term","UTM term"],["referrer","Referrer"]];
+function openLead(l){
+  const tel = String(l.phone||"").replace(/\D/g,"");
+  $("#drawerBody").innerHTML = `<div class="kicker">${esc(fmtDT(l.ts))}</div><h2 class="h" style="font-size:24px;margin-top:6px;padding-right:80px">${esc(l.name||"No name")}</h2>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+   ${tel?`<a class="btn primary" href="tel:${esc(tel)}">Call ${esc(phoneFmt(l.phone))}</a><a class="btn" href="sms:${esc(tel)}">Text</a>`:""}
+   ${l.email?`<a class="btn" href="mailto:${esc(l.email)}">Email</a>`:""}
+  </div>
+  <dl class="kv">${l.email?`<dt>Email</dt><dd><a href="#" data-copy="${esc(l.email)}">${esc(l.email)}</a></dd>`:""}${l.phone?`<dt>Phone</dt><dd><a href="#" data-copy="${esc(phoneFmt(l.phone))}">${esc(phoneFmt(l.phone))}</a></dd>`:""}
+  ${FIELD_LABELS.filter(([k])=>l[k]).map(([k,lab])=>`<dt>${lab}</dt><dd>${esc(l[k])}</dd>`).join("")}</dl>
+  <p class="note">This view is read only. Update a lead's status in your full dashboard.</p>`;
+  $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); $("#drawer").setAttribute("aria-hidden","false");
+}
+document.addEventListener("click", e => { const c=e.target.closest("[data-copy]"); if(c){ e.preventDefault(); copy(c.dataset.copy); }});
+
+/* ---------- leads ---------- */
+const LCOLS = [["ts","Received"],["name","Name"],["form","Form"],["who","Who"],["cls","Class"],["heard","Heard about us"],["src","Source"],["phone","Phone"],["email","Email"]];
+const LS = { q:"", form:"", who:"", heard:"", source:"", range:"all", sort:"ts", dir:-1 };
+const RANGES = [["all","All time"],["7","Last 7 days"],["30","Last 30 days"],["90","Last 90 days"],["365","Last 12 months"]];
+function leadsFiltered(){
+  const q=LS.q.toLowerCase(), qd=q.replace(/\D/g,"");
+  const now=Date.now();
+  return D.leads.filter(l => {
+    if (LS.form && l.form!==LS.form) return false;
+    if (LS.who && l.who!==LS.who) return false;
+    if (LS.heard && l.heard!==LS.heard) return false;
+    if (LS.source && sourceOf(l)!==LS.source) return false;
+    if (LS.range!=="all" && l.ts < now - (+LS.range)*DAY) return false;
+    if (q){ const hay=[l.name,l.email,l.phone,l.cls,l.message].join(" ").toLowerCase(); if(!hay.includes(q) && !(qd.length>=3 && String(l.phone||"").includes(qd))) return false; }
+    return true;
+  }).sort((a,b)=>{ const k=LS.sort; const va=k==="src"?sourceOf(a):a[k], vb=k==="src"?sourceOf(b):b[k];
+    if(va==null&&vb==null) return 0; if(va==null) return 1; if(vb==null) return -1;
+    return (typeof va==="number"? va-vb : String(va).localeCompare(String(vb)))*LS.dir; });
+}
+function fillSelect(id, label, vals){
+  const sel=$(id); const cur=sel.value;
+  sel.innerHTML=`<option value="">${label}</option>`+[...vals].sort().map(v=>`<option>${esc(v)}</option>`).join("");
+  sel.value=cur;
+}
+function renderLeads(){
+  const rows=leadsFiltered();
+  $("#leadCount").textContent = `${rows.length} of ${D.leads.length} leads`;
+  $("#leadTable thead").innerHTML = "<tr>"+LCOLS.map(([k,l])=>`<th class="${LS.sort===k?"sorted":""}"><button data-sort="${k}">${l}<span class="ar">${LS.sort===k?(LS.dir>0?"▲":"▼"):"▼"}</span></button></th>`).join("")+"</tr>";
+  $("#leadTable tbody").innerHTML = rows.length ? rows.map((l,i)=>`<tr data-i="${D.leads.indexOf(l)}"><td>${esc(fmtDate(l.ts))}</td><td><b>${esc(l.name||"")}</b></td><td>${l.form?`<span class="tag">${esc(l.form)}</span>`:""}</td><td>${esc(l.who||"")}</td><td>${esc(l.cls||"")}</td><td>${esc(l.heard||"")}</td><td>${esc(sourceOf(l))}</td><td>${esc(phoneFmt(l.phone))}</td><td>${esc(l.email||"")}</td></tr>`).join("")
+    : `<tr><td colspan="${LCOLS.length}"><div class="empty">No leads match these filters.</div></td></tr>`;
+  $("#dateChips").innerHTML = RANGES.map(([v,l])=>`<button class="chip ${LS.range===v?"on":""}" data-range="${v}" type="button">${l}</button>`).join("");
+}
+function initLeads(){
+  const L=D.leads;
+  fillSelect("#fForm","All forms",new Set(L.map(l=>l.form).filter(Boolean)));
+  fillSelect("#fWho","Everyone",new Set(L.map(l=>l.who).filter(Boolean)));
+  fillSelect("#fHeard","Any referral",new Set(L.map(l=>l.heard).filter(Boolean)));
+  fillSelect("#fSource","Any source",new Set(L.map(sourceOf).filter(Boolean)));
+  $("#q").oninput=e=>{LS.q=e.target.value;renderLeads()};
+  $("#fForm").onchange=e=>{LS.form=e.target.value;renderLeads()};
+  $("#fWho").onchange=e=>{LS.who=e.target.value;renderLeads()};
+  $("#fHeard").onchange=e=>{LS.heard=e.target.value;renderLeads()};
+  $("#fSource").onchange=e=>{LS.source=e.target.value;renderLeads()};
+  $("#dateChips").onclick=e=>{const c=e.target.closest("[data-range]"); if(c){LS.range=c.dataset.range;renderLeads()}};
+  $("#leadTable thead").onclick=e=>{const b=e.target.closest("[data-sort]"); if(!b) return; const k=b.dataset.sort; if(LS.sort===k) LS.dir*=-1; else {LS.sort=k; LS.dir=k==="ts"?-1:1;} renderLeads();};
+  $("#leadTable tbody").onclick=e=>{const tr=e.target.closest("tr[data-i]"); if(tr) openLead(D.leads[+tr.dataset.i]);};
+  $("#csvBtn").onclick=()=>{
+    const rows=leadsFiltered(); const cols=["received","name","email","phone","form","who","cls","heard","source","message"];
+    const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+    const csv=[cols.join(",")].concat(rows.map(l=>[fmtDT(l.ts),l.name,l.email,phoneFmt(l.phone),l.form,l.who,l.cls,l.heard,sourceOf(l),l.message].map(q).join(","))).join("\n");
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="cmjj-leads.csv"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  };
+  renderLeads();
+}
+
+/* ---------- charts ---------- */
+function monthBars(el, leads, n=6){
+  const now=new Date(); const keys=[];
+  for(let i=n-1;i>=0;i--){ const d=new Date(now.getFullYear(), now.getMonth()-i, 15); keys.push(d.toLocaleDateString("en-CA",{year:"numeric",month:"2-digit"})); }
+  const counts=Object.fromEntries(keys.map(k=>[k,0])); leads.forEach(l=>{const k=monthKey(l.ts); if(k in counts) counts[k]++;});
+  const max=Math.max(1,...Object.values(counts));
+  el.innerHTML=`<div class="bars">${keys.map(k=>{const [y,m]=k.split("-"); const lab=new Date(+y,+m-1,15).toLocaleDateString("en-US",{month:"short"}); return `<div class="bar" title="${counts[k]} leads"><b>${counts[k]}</b><i style="height:${counts[k]/max*130}px"></i><span>${lab}</span></div>`}).join("")}</div>`;
+}
+function splitBars(el, leads, key){
+  const m={}; leads.forEach(l=>{const v=(typeof key==="function"?key(l):l[key])||"Not given"; m[v]=(m[v]||0)+1;});
+  const arr=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8); const max=Math.max(1,...arr.map(a=>a[1]));
+  el.innerHTML = arr.length? arr.map(([k,v])=>`<div class="row"><span title="${esc(k)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(k)}</span><div class="track"><i style="width:${v/max*100}%"></i></div><b>${v}</b></div>`).join("") : `<div class="empty">No leads yet.</div>`;
+}
+
+/* ---------- reports ---------- */
+let repWin=null;
+function renderReports(){
+  const reps=(D.content.reports||[]).filter(r=>r.windows&&r.windows.length);
+  const body=$("#repBody");
+  if(!reps.length){ $("#repSeg").innerHTML=""; body.innerHTML=`<div class="empty">Your first ad report is being prepared. It will show up here automatically.</div>`; return; }
+  const rep=reps[0]; const wins=rep.windows;
+  if(repWin==null || !wins[repWin]) repWin = Math.min(1, wins.length-1);
+  $("#repSub").textContent = `${rep.source||"Meta ads"}. Updated ${fmtDT(rep.generated_at)}.`;
+  $("#repSeg").innerHTML = wins.map((w,i)=>`<button type="button" aria-pressed="${i===repWin}" data-w="${i}">${esc(w.short||w.label)}</button>`).join("");
+  $("#repSeg").onclick=e=>{const b=e.target.closest("[data-w]"); if(b){repWin=+b.dataset.w; renderReports();}};
+  const w=wins[repWin];
+  const k=[["Spend",money(w.spend),w.range],["Leads",int(w.leads),w.leads_note||"From ad lead actions"],["Cost per lead",w.leads?money(w.spend/w.leads):"n/a","Spend divided by leads"],["Reach",int(w.reach),int(w.impressions)+" impressions"],["Link clicks",int(w.clicks),"CTR "+pct(w.ctr)],["Cost per click",money(w.cpc),"CPM "+money(w.cpm)]];
+  const camps=(w.campaigns||[]);
+  body.innerHTML = `<div class="grid kpis" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">${k.map(([a,b,c])=>`<div class="card kpi"><div class="kicker">${a}</div><div class="v num">${b}</div><div class="s">${esc(c||"")}</div></div>`).join("")}</div>
+  <div class="card" style="margin-top:14px"><h3>By campaign</h3>${camps.length?`<div class="tablewrap" style="border:0;background:none"><table><thead><tr><th>Campaign</th><th class="r">Spend</th><th class="r">Leads</th><th class="r">Cost per lead</th><th class="r">Reach</th><th class="r">Clicks</th><th class="r">CTR</th></tr></thead><tbody>${camps.map(c=>`<tr style="cursor:default"><td class="wrapok">${esc(c.name)}</td><td class="r">${money(c.spend)}</td><td class="r">${int(c.leads)}</td><td class="r">${c.leads?money(c.spend/c.leads):"n/a"}</td><td class="r">${int(c.reach)}</td><td class="r">${int(c.clicks)}</td><td class="r">${pct(c.ctr)}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No campaigns ran in this window.</div>`}
+  ${w.notes?`<p class="note">${esc(w.notes)}</p>`:""}</div>
+  ${rep.summary?`<div class="card" style="margin-top:14px"><h3>What this means</h3><ul class="rules">${rep.summary.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`:""}`;
+}
+
+/* ---------- brand ---------- */
+function hexToRgb(h){const m=h.replace("#","").match(/.{2}/g); return m?m.map(x=>parseInt(x,16)).join(", "):"";}
+function lum(h){const [r,g,b]=hexToRgb(h).split(", ").map(Number); return (0.299*r+0.587*g+0.114*b)/255;}
+const ROLES={"#06090b":"Main background","#013243":"Shadows, dark panels","#10d2e6":"Buttons, links, action","#68faff":"Highlights, hover","#f60a05":"Emphasis only, tiny","#f9d1a8":"Warm details","#00778a":"Cyan text on light","#ffffff":"Type on dark"};
+function renderBrand(){
+  const pal=(D.brand.palette||[]).slice(); if(!pal.find(p=>p.hex.toLowerCase()==="#ffffff")) pal.splice(6,0,{name:"White",hex:"#ffffff"});
+  $("#swatches").innerHTML = pal.map(p=>{const hx=p.hex.toUpperCase(); return `<button class="sw" type="button" data-copy="${hx}" aria-label="Copy ${esc(p.name)} ${hx}"><div class="chipc" style="background:${hx};${lum(hx)<.08?"box-shadow:inset 0 0 0 1px var(--line2)":""}"><span class="copyhint">Copy</span></div><div class="meta"><b>${esc(p.name)}</b><code>${hx}</code><small>RGB ${hexToRgb(hx)}</small><small>${esc(ROLES[p.hex.toLowerCase()]||"")}</small></div></button>`}).join("");
+  $("#copyCss").onclick=()=>copy(":root{\n"+pal.map(p=>`  --cmjj-${p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}: ${p.hex.toUpperCase()};`).join("\n")+"\n}","CSS variables");
+  const logos=(D.content.files||[]).filter(f=>f.group==="Logos"||f.group==="Icons");
+  $("#logos").innerHTML = logos.map(f=>`<div class="logo"><div class="plate ${f.light?"light":""}"><img src="${esc(f.thumb||f.href)}" alt="${esc(f.name)}" loading="lazy"></div><div class="meta"><span>${esc(f.name)}</span><a href="${esc(f.href)}" target="_blank" rel="noopener" download>${esc(f.type)}</a></div></div>`).join("");
+  $("#fonts").innerHTML = (D.content.fonts||[]).map(f=>`<div class="font"><div class="kicker">${esc(f.name)}</div><div class="sample" style="font-family:'${esc(f.name)}';${f.name==="Montserrat"?"font-weight:800;text-transform:uppercase;font-size:28px":""}">${f.name==="Bebas Neue"?"MON 4:15 PM":f.name==="Graduate"?"EST. CMJJ":"Jiu Jitsu For Everyone"}</div><div class="muted" style="font-size:13px">${esc(f.use)}</div><a href="${esc(f.href)}" target="_blank" rel="noopener" style="font-size:13px">Get font</a></div>`).join("");
+  $("#rules").innerHTML = (D.content.brand_rules||[]).map(r=>`<li>${esc(r)}</li>`).join("");
+}
+
+/* ---------- files ---------- */
+let fileGroup="Starred";
+function fileCard(f){return `<a class="file" href="${esc(f.href)}" target="_blank" rel="noopener"><div class="th ${f.light?"light":""}">${f.fav?'<span class="star" aria-label="Starred">★</span>':""}${f.thumb?`<img src="${esc(f.thumb)}" alt="" loading="lazy">`:`<span class="ext">${esc(f.type)}</span>`}</div><div class="meta"><span>${esc(f.name)}</span><span class="tag gray">${esc(f.type)}</span></div></a>`;}
+function renderFiles(){
+  const files=D.content.files||[]; const groups=["Starred","All",...new Set(files.map(f=>f.group).filter(Boolean))];
+  $("#fileChips").innerHTML=groups.map(g=>`<button class="chip ${g===fileGroup?"on":""}" data-g="${esc(g)}" type="button">${esc(g)}</button>`).join("");
+  $("#fileChips").onclick=e=>{const c=e.target.closest("[data-g]"); if(c){fileGroup=c.dataset.g; renderFiles();}};
+  const list=files.filter(f=>fileGroup==="All"||(fileGroup==="Starred"?f.fav:f.group===fileGroup));
+  $("#fileGrid").innerHTML=list.length?list.map(fileCard).join(""):`<div class="empty">No files here yet.</div>`;
+}
+
+/* ---------- overview ---------- */
+function renderOverview(){
+  const L=D.leads, now=Date.now();
+  const inDays=d=>L.filter(l=>l.ts>=now-d*DAY).length;
+  const mStart=new Date(new Date().toLocaleString("en-US",{timeZone:TZ})); mStart.setDate(1); mStart.setHours(0,0,0,0);
+  const thisMonth=L.filter(l=>monthKey(l.ts)===monthKey(now)).length;
+  const rep=(D.content.reports||[]).find(r=>r.windows&&r.windows.length); const w30=rep&&(rep.windows.find(w=>/30/.test(w.short||w.label))||rep.windows[0]);
+  const k=[["Leads, last 7 days",inDays(7),"Website forms and inquiries"],["Leads this month",thisMonth,new Date().toLocaleDateString("en-US",{month:"long",timeZone:TZ})],["Leads, last 90 days",inDays(90),`${L.length} on record`],
+    w30?["Ad cost per lead, 30 days",w30.leads?money(w30.spend/w30.leads):"n/a",`${money(w30.spend)} spend, ${int(w30.leads)} leads`]:["Ad report","Soon","Meta ads report in progress"]];
+  $("#ovKpis").innerHTML=k.map(([a,b,c])=>`<div class="card kpi"><div class="kicker">${a}</div><div class="v num">${b}</div><div class="s">${esc(c)}</div></div>`).join("");
+  $("#ovLeads").innerHTML = L.length? `<div class="factlist">${L.slice(0,6).map(l=>`<div class="fact" style="cursor:pointer" data-lead="${D.leads.indexOf(l)}"><div><b>${esc(l.name||"No name")}</b><div class="muted" style="font-size:13px">${esc([l.form,l.who,l.cls].filter(Boolean).join(" · "))}</div></div><span style="white-space:nowrap">${esc(fmtDate(l.ts))}</span></div>`).join("")}</div>`:`<div class="empty">No leads yet.</div>`;
+  $("#ovLeads").onclick=e=>{const r=e.target.closest("[data-lead]"); if(r) openLead(D.leads[+r.dataset.lead]);};
+  monthBars($("#ovChart"), L, 6);
+  $("#ovFiles").innerHTML=(D.content.files||[]).filter(f=>f.fav).slice(0,6).map(fileCard).join("");
+  $("#ovFacts").innerHTML=(D.content.quick_facts||[]).map(f=>`<div class="fact"><span>${esc(f.label)}</span>${f.href?`<a href="${esc(f.href)}" target="_blank" rel="noopener">${esc(f.value)}</a>`:esc(f.value)}</div>`).join("");
+  $("#asof").textContent = "Live data, loaded "+fmtDT(D.now||Date.now())+" Pacific.";
+}
+
+function render(){
+  $("#clientName").textContent=D.client.name||"Client"; $("#hello").textContent=D.client.name||"Client";
+  if(D.content.dashboard_url) $("#loginBtn").href=D.content.dashboard_url;
+  D.leads.sort((a,b)=>b.ts-a.ts);
+  renderOverview(); initLeads(); renderReports(); renderBrand(); renderFiles();
+  splitBars($("#byForm"), D.leads, "form"); splitBars($("#byHeard"), D.leads, "heard");
+  const h=(location.hash||"").slice(1); if(["overview","leads","reports","brand","files"].includes(h)) go(h);
+}
+})();
+</script>
+</body>
+</html>
