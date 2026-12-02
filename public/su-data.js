@@ -302,6 +302,18 @@
       data.chatsReady = !chats.error;
     } catch (e) { data.team_chats = []; data.chatsReady = false; }
 
+    // Website leads: enquiries from a client's own site, written by the
+    // site-lead-intake edge function. Kept out of TABLES on purpose. A client
+    // may read and update its own rows but never insert one, and sync() writes
+    // with upsert, which Postgres treats as an insert first. So this list is
+    // only ever read here and changed through updateSiteLead below. Allowed to
+    // fail for the same reason as team chats: a missing list must not take the
+    // dashboard down. Not to be confused with `leads`, our own outbound list.
+    try {
+      const sl = await db.from('site_leads').select('*').order('ts', { ascending: false });
+      data.site_leads = sl.error ? [] : sl.data.map(fromRow);
+    } catch (e) { data.site_leads = []; }
+
     // Every client needs a report block so the portal's Reports tab can render.
     for (const c of data.clients) {
       if (!data.reports[c.id]) data.reports[c.id] = { stats: [], note: '' };
@@ -426,14 +438,37 @@
   // load() only runs when this number actually moves.
   async function latestTs() {
     const db = client();
-    const [m, l] = await Promise.all([
+    const [m, l, w] = await Promise.all([
       db.from('messages').select('ts').order('ts', { ascending: false }).limit(1),
-      db.from('log').select('ts').order('ts', { ascending: false }).limit(1)
+      db.from('log').select('ts').order('ts', { ascending: false }).limit(1),
+      // A new website lead writes nothing to the log, so it is watched directly.
+      db.from('site_leads').select('ts').order('ts', { ascending: false }).limit(1)
     ]);
     if (m.error) throw m.error;
     if (l.error) throw l.error;
-    const pick = r => (r.data && r.data[0] ? Number(r.data[0].ts) : 0);
-    return Math.max(pick(m), pick(l));
+    const pick = r => (r && !r.error && r.data && r.data[0] ? Number(r.data[0].ts) : 0);
+    return Math.max(pick(m), pick(l), pick(w));
+  }
+
+  // ---------- website leads ----------
+  // The only two things the dashboard changes on a website lead are its status
+  // and its note. The row is read again first and only those keys are merged,
+  // so a lead the intake function touched in the meantime keeps everything
+  // else. An empty value removes the key, matching how intake leaves blanks out.
+  async function updateSiteLead(id, patch) {
+    const db = client();
+    const cur = await db.from('site_leads').select('data').eq('id', id).single();
+    if (cur.error) throw cur.error;
+    const next = Object.assign({}, cur.data.data || {});
+    Object.keys(patch || {}).forEach(k => {
+      const v = patch[k];
+      if (v === '' || v === null || v === undefined) delete next[k];
+      else next[k] = v;
+    });
+    const res = await db.from('site_leads').update({ data: next }).eq('id', id).select('id');
+    if (res.error) throw res.error;
+    if (!res.data || !res.data.length) throw new Error('That lead could not be updated from this account.');
+    return next;
   }
 
   // ---------- activity log ----------
@@ -780,7 +815,7 @@
    ['queueMediaUrl', queueMediaUrl], ['retryMediaJob', retryMediaJob], ['dismissMediaJob', dismissMediaJob],
    ['createClientLogin', createClientLogin], ['createTeamMember', createTeamMember],
    ['invitePortalMember', invitePortalMember], ['setMemberCompanies', setMemberCompanies],
-   ['deleteUser', deleteUser]].forEach(([k, fn]) => { g[k] = guard(fn); });
+   ['deleteUser', deleteUser], ['updateSiteLead', updateSiteLead]].forEach(([k, fn]) => { g[k] = guard(fn); });
 
   window.SUData = {
     signIn, signOut, currentSession, loadProfile, load, latestTs,

@@ -167,6 +167,25 @@
       .su-ldbar>.su-ldq{flex-basis:100% !important}
       .su-ldbar>.su-ldadd{flex:1}
     }
+    /* Website leads: the same idea as the list above. A table with sortable
+       headers where there is room, a three-line row where there is not. */
+    .su-sltiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .su-slsplit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+    .su-slgrid{display:grid;grid-template-columns:132px minmax(140px,1.4fr) minmax(84px,.9fr) minmax(100px,1.1fr) minmax(100px,1.1fr) minmax(96px,1fr) minmax(96px,1fr) 108px;gap:14px;align-items:center;padding:0 20px}
+    .su-slhead{background:var(--gray-100);border-bottom:1px solid var(--border-hairline);padding-top:4px;padding-bottom:4px}
+    .su-sld{display:flex;align-items:center;min-width:0}
+    .su-slcell{display:block;font-size:13px;color:var(--text-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .su-slm{display:none}
+    .su-slacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    @media (max-width:1180px){
+      .su-slgrid{grid-template-columns:minmax(0,1fr);padding:0 16px}
+      .su-slhead,.su-sld{display:none !important}
+      .su-slm{display:block}
+    }
+    /* On a phone the list comes straight after the counts; the two splits
+       move below it, where they are a scroll away instead of in the way. */
+    @media (max-width:860px){ .su-sltiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .su-slsplit{grid-template-columns:minmax(0,1fr);order:9} }
+    @media (max-width:520px){ .su-slacts{grid-template-columns:minmax(0,1fr)} }
     .su-ovtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
     .su-ovtiles>*{min-width:0;box-sizing:border-box}
     .su-ovsplit{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
@@ -2475,6 +2494,155 @@
               </sc-for>
             </div>
             <sc-if value="{{ cmLogMore }}" hint-placeholder-val="{{ false }}"><button onClick="{{ moreCmLog }}" style="align-self:flex-start;background:none;border:none;color:var(--blue);font-size:12.5px;font-weight:500;cursor:pointer;padding:4px 0" style-hover="color:var(--green)">Show more</button></sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ secSiteLeads }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+          <sc-if value="{{ slTeamBar }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <label style="display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted)">Client
+                <select value="{{ slClientId }}" onChange="{{ onSlClient }}" aria-label="Client" style="border:1px solid var(--gray-200);border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:600;color:var(--navy);background:var(--surface-card);text-transform:none;letter-spacing:0"><sc-for list="{{ slClientOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+              </label>
+              <div style="flex:1;min-width:200px;font-size:12.5px;color:var(--text-muted);line-height:1.5">{{ slTeamNote }}</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ slNone }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--surface-card);border:1px solid var(--border-card);border-radius:22px;padding:32px 24px;font-size:14px;color:var(--text-muted);line-height:1.6">{{ slNoneText }}</div>
+          </sc-if>
+          <sc-if value="{{ slHas }}" hint-placeholder-val="{{ true }}">
+            <div class="su-sltiles">
+              <sc-for list="{{ slTiles }}" as="t" hint-placeholder-count="4">
+                <button onClick="{{ t.select }}" title="{{ t.tip }}" style="{{ t.style }}">
+                  <span style="font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted)">{{ t.label }}</span>
+                  <span style="font-family:var(--font-display);font-weight:800;font-size:30px;line-height:1;color:var(--navy)">{{ t.n }}</span>
+                  <span style="font-size:12px;color:var(--text-muted);line-height:1.35">{{ t.sub }}</span>
+                </button>
+              </sc-for>
+            </div>
+            <div class="su-slsplit">
+              <sc-for list="{{ slSplits }}" as="g" hint-placeholder-count="2">
+                <div style="background:var(--surface-card);border:1px solid var(--border-card);border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0">
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+                    <div style="font-family:var(--font-display);font-weight:700;font-size:13px;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--navy)">{{ g.title }}</div>
+                    <div style="font-size:12px;color:var(--text-muted)">{{ g.scope }}</div>
+                  </div>
+                  <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="3">
+                    <button onClick="{{ r.select }}" title="{{ r.tip }}" style="{{ r.style }}" style-hover="background:var(--gray-100)">
+                      <span style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0">
+                        <span style="font-size:13.5px;font-weight:600;color:var(--navy);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.label }}</span>
+                        <span style="flex:none;font-size:12.5px;color:var(--text-muted)"><strong style="color:var(--navy);font-weight:700">{{ r.n }}</strong> {{ r.pct }}</span>
+                      </span>
+                      <span style="display:block;height:6px;border-radius:3px;background:var(--gray-100);overflow:hidden"><span style="{{ r.bar }}"></span></span>
+                    </button>
+                  </sc-for>
+                  <sc-if value="{{ g.empty }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:var(--text-muted)">Nothing to split in this view.</div></sc-if>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="background:var(--surface-card);border:1px solid var(--border-card);border-radius:22px;box-shadow:0 1px 2px rgba(15,22,51,.04),0 8px 24px rgba(15,22,51,.04);padding:16px 18px 0;display:flex;flex-direction:column;gap:14px;min-width:0">
+              <div class="su-ldbar" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                <div class="su-ldq" style="flex:1 1 280px;min-width:0;display:flex;align-items:center;gap:10px;background:var(--gray-100);border-radius:14px;padding:11px 14px">
+                  <span style="{{ slIcoSearch }}"></span>
+                  <input value="{{ dSlQ }}" onChange="{{ onSlQ }}" placeholder="Search name, email, or phone" aria-label="Search leads" autocomplete="off" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:14px;padding:0">
+                </div>
+                <button onClick="{{ toggleSlFilt }}" style="{{ slFiltBtn }}"><span style="{{ slIcoFilt }}"></span>Filters<sc-if value="{{ slFiltN }}" hint-placeholder-val="{{ false }}"><span style="background:var(--green);color:var(--surface-card);border-radius:10px;font-size:11px;font-weight:700;padding:0 7px;line-height:18px">{{ slFiltN }}</span></sc-if></button>
+                <button class="su-ldadd" onClick="{{ slExport }}" title="Download the leads in this view as a spreadsheet" style="background:var(--pill-bg);color:var(--pill-fg);border:none;border-radius:14px;padding:11px 18px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap" style-hover="opacity:.88">Export CSV</button>
+              </div>
+              <sc-if value="{{ slFiltOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="background:var(--gray-100);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px">
+                  <div class="su-ldfgrid">
+                    <sc-for list="{{ slSelects }}" as="f" hint-placeholder-count="4">
+                      <label style="display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);min-width:0">{{ f.label }}<select value="{{ f.value }}" onChange="{{ f.onChange }}" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:10px;font-size:13px;background:var(--surface-card)"><sc-for list="{{ f.opts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+                    </sc-for>
+                    <label style="display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);min-width:0">From<input type="date" value="{{ dSlFrom }}" onChange="{{ onSlFrom }}" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:9px 10px;font-size:13px;background:var(--surface-card);font-family:var(--font-body)"></label>
+                    <label style="display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);min-width:0">To<input type="date" value="{{ dSlTo }}" onChange="{{ onSlTo }}" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:9px 10px;font-size:13px;background:var(--surface-card);font-family:var(--font-body)"></label>
+                  </div>
+                  <sc-if value="{{ slFiltered }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ clearSlFilters }}" style="align-self:flex-start;background:var(--surface-card);border:1px solid var(--gray-200);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;color:var(--navy);cursor:pointer" style-hover="border-color:var(--navy)">Clear all filters</button>
+                  </sc-if>
+                </div>
+              </sc-if>
+              <div class="su-ldtabs" role="tablist" aria-label="Status" style="display:flex;gap:22px;overflow-x:auto;border-top:1px solid var(--border-hairline);margin:0 -18px;padding:0 18px">
+                <sc-for list="{{ slTabs }}" as="t" hint-placeholder-count="6"><button role="tab" onClick="{{ t.select }}" style="{{ t.style }}">{{ t.label }}<span style="{{ t.count }}">{{ t.n }}</span></button></sc-for>
+              </div>
+            </div>
+
+            <div style="font-size:12.5px;color:var(--text-muted)">{{ slSummary }}</div>
+
+            <div style="background:var(--surface-card);border:1px solid var(--border-card);border-radius:22px;box-shadow:0 1px 2px rgba(15,22,51,.04),0 8px 24px rgba(15,22,51,.04);overflow:hidden;min-width:0">
+              <div class="su-slhead su-slgrid">
+                <sc-for list="{{ slHeads }}" as="h" hint-placeholder-count="8"><button onClick="{{ h.sort }}" title="{{ h.tip }}" style="{{ h.style }}">{{ h.label }}<span style="{{ h.arrow }}"></span></button></sc-for>
+              </div>
+              <sc-for list="{{ slRows }}" as="l" hint-placeholder-count="3">
+                <button class="su-slgrid" onClick="{{ l.open }}" style="{{ l.rowStyle }}" style-hover="background:var(--gray-100)">
+                  <span class="su-sld" style="font-size:13px;color:var(--text-body);white-space:nowrap" title="{{ l.receivedFull }}">{{ l.received }}</span>
+                  <span style="display:flex;flex-direction:column;gap:3px;min-width:0">
+                    <span style="display:flex;align-items:center;gap:8px;min-width:0">
+                      <span style="font-size:14px;font-weight:600;color:var(--navy);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ l.name }}</span>
+                      <span class="su-slm" style="flex:none"><span style="{{ l.statusStyle }}">{{ l.statusLabel }}</span></span>
+                    </span>
+                    <span class="su-slm" style="font-size:12.5px;color:var(--text-body);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ l.mLine }}</span>
+                    <span class="su-slm" style="font-size:12px;color:var(--text-muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ l.mMeta }}</span>
+                  </span>
+                  <span class="su-sld su-slcell">{{ l.form }}</span>
+                  <span class="su-sld su-slcell">{{ l.who }}</span>
+                  <span class="su-sld su-slcell">{{ l.cls }}</span>
+                  <span class="su-sld su-slcell">{{ l.heard }}</span>
+                  <span class="su-sld su-slcell" title="{{ l.sourceTip }}">{{ l.source }}</span>
+                  <span class="su-sld"><span style="{{ l.statusStyle }}">{{ l.statusLabel }}</span></span>
+                </button>
+              </sc-for>
+              <sc-if value="{{ slRowsNone }}" hint-placeholder-val="{{ false }}"><div style="padding:40px 20px;text-align:center;font-size:13.5px;color:var(--text-muted)">No leads match. Try another status or clear the filters.</div></sc-if>
+              <sc-if value="{{ slRowsMore }}" hint-placeholder-val="{{ false }}"><button onClick="{{ moreSlRows }}" style="width:100%;background:var(--gray-100);border:none;border-top:1px solid var(--border-hairline);padding:14px;font-size:13px;font-weight:600;color:var(--navy);cursor:pointer" style-hover="background:var(--gray-200)">{{ slRowsMore }}</button></sc-if>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ slOpen }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ closeSl }}" style="position:fixed;inset:0;background:rgba(15,22,51,.55);z-index:80"></div>
+        <div class="su-ldmodal" role="dialog" aria-label="Lead details" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(640px,94vw);max-height:90vh;overflow-y:auto;background:var(--surface-card);z-index:81;display:flex;flex-direction:column;border-radius:24px;box-shadow:0 30px 70px rgba(15,22,51,.35)">
+          <div style="background:var(--chrome);padding:20px 22px;display:flex;align-items:flex-start;gap:14px;border-radius:24px 24px 0 0;border-bottom:1px solid var(--border-card)">
+            <span style="width:48px;height:48px;flex:none;border-radius:15px;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:16px">{{ sdInitials }}</span>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+              <div style="font-family:var(--font-display);font-weight:800;font-size:22px;color:#fff;line-height:1.2;overflow-wrap:anywhere">{{ sdName }}</div>
+              <div style="font-size:13px;color:rgba(255,255,255,.72);line-height:1.45">{{ sdMeta }}</div>
+            </div>
+            <button onClick="{{ closeSl }}" aria-label="Close" style="flex:none;width:38px;height:38px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;font-size:15px;color:#fff;cursor:pointer;padding:0;line-height:1" style-hover="background:rgba(255,255,255,.2)">✕</button>
+          </div>
+          <div class="su-ldmbody" style="padding:20px 24px 24px;display:flex;flex-direction:column;gap:18px">
+            <sc-if value="{{ sdHasActions }}" hint-placeholder-val="{{ true }}">
+              <div class="su-slacts">
+                <sc-for list="{{ sdActions }}" as="x" hint-placeholder-count="3"><a href="{{ x.href }}" style="{{ x.style }}"><span style="{{ x.icon }}"></span><span style="display:flex;flex-direction:column;gap:1px;min-width:0"><span>{{ x.label }}</span><span style="font-size:11.5px;font-weight:500;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ x.sub }}</span></span></a></sc-for>
+              </div>
+            </sc-if>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted)">Status</div>
+              <div role="radiogroup" aria-label="Status" style="display:flex;gap:6px;flex-wrap:wrap">
+                <sc-for list="{{ sdStatuses }}" as="s" hint-placeholder-count="5"><button role="radio" aria-checked="{{ s.on }}" onClick="{{ s.select }}" style="{{ s.style }}">{{ s.label }}</button></sc-for>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <label for="su-sl-note" style="font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted)">Notes</label>
+              <textarea id="su-sl-note" value="{{ sdNote }}" onChange="{{ onSdNote }}" rows="3" placeholder="What happened on the call, when they are coming in, anything worth remembering." style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5;resize:vertical;font-family:var(--font-body)"></textarea>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <button onClick="{{ sdSaveNote }}" style="{{ sdSaveStyle }}">{{ sdSaveLabel }}</button>
+                <span style="font-size:12.5px;color:var(--text-muted)">{{ sdNoteHint }}</span>
+              </div>
+            </div>
+            <div style="border:1px solid var(--border-hairline);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:9px;min-width:0">
+              <div style="font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted)">Everything they sent</div>
+              <sc-for list="{{ sdFields }}" as="f" hint-placeholder-count="6">
+                <div style="display:flex;gap:10px;font-size:13.5px;line-height:1.45;min-width:0">
+                  <div style="width:112px;flex:none;color:var(--text-muted)">{{ f.k }}</div>
+                  <sc-if value="{{ f.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ f.href }}" target="{{ f.target }}" rel="noopener noreferrer" style="flex:1;font-weight:600;overflow-wrap:anywhere">{{ f.v }}</a></sc-if>
+                  <sc-if value="{{ f.isText }}" hint-placeholder-val="{{ true }}"><div style="flex:1;color:var(--text-body);overflow-wrap:anywhere;user-select:text">{{ f.v }}</div></sc-if>
+                </div>
+              </sc-for>
+            </div>
           </div>
         </div>
       </sc-if>
@@ -6304,7 +6472,7 @@ class Component extends DCLogic {
     };
   }
   emptyData(){
-    return {clients:[],todos:[],work:[],requests:[],updates:[],messages:[],files:[],invoices:[],log:[],strategy:[],report_docs:[],chatbot_intake:[],leads:[],lead_notes:[],lead_emails:[],reports:{},team:[],payments:[],time:[],rates:[],people:[],reads:[],team_chats:[],chatsReady:false};
+    return {clients:[],todos:[],work:[],requests:[],updates:[],messages:[],files:[],invoices:[],log:[],strategy:[],report_docs:[],chatbot_intake:[],leads:[],lead_notes:[],lead_emails:[],site_leads:[],reports:{},team:[],payments:[],time:[],rates:[],people:[],reads:[],team_chats:[],chatsReady:false};
   }
   componentDidMount(){
     window.SUBoot.ready.then(({profile,data})=>{
@@ -6526,7 +6694,7 @@ class Component extends DCLogic {
   // worth doing at all.
   watermark(data){
     const mx = list => (list||[]).reduce((n,r)=>Math.max(n, Number(r.ts)||0), 0);
-    return Math.max(mx(data && data.messages), mx(data && data.log));
+    return Math.max(mx(data && data.messages), mx(data && data.log), mx(data && data.site_leads));
   }
   markRead(cid){
     const me = this.state.profile || {};
@@ -7607,6 +7775,249 @@ class Component extends DCLogic {
       alRefresh:()=>this.setState({alKey:null, alSumKey:null})
     };
   }
+  // ===== Website leads =====
+  // Enquiries from a client's own website (public.site_leads), shown to the
+  // client in their portal and to the team for whichever client is picked.
+  // Nothing here touches `leads`, which is Social Upgrades' own outbound list.
+  // The dashboard only ever changes two things on a row: status and note.
+  siteLeadsVals(ctx){
+    const {isTeam, client, sectionNow, D0, saveCsv, ico, clientByName} = ctx;
+    const S=this.state, d=S.d||{};
+    if(sectionNow!=='siteleads') return {secSiteLeads:false, slOpen:false};
+    const all0 = D0.site_leads||[];
+    const pend = S.slPending||{};
+    // The team sees one client at a time: the one picked in the sidebar when
+    // that client has leads, otherwise the first client that does.
+    const withLeads = isTeam ? D0.clients.filter(c=>all0.some(l=>l.clientId===c.id)).sort(clientByName) : [];
+    const cid = isTeam ? (withLeads.some(c=>c.id===S.viewClient) ? S.viewClient : ((withLeads[0]||{}).id||'')) : client.id;
+    const cl = D0.clients.find(c=>c.id===cid) || client;
+    const ALL = all0.filter(l=>l.clientId===cid).map(l=> pend[l.id] ? Object.assign({},l,pend[l.id]) : l);
+
+    const STATUSES=[['new','New','blue'],['contacted','Contacted','amber'],['booked','Booked','green'],['joined','Joined','solid'],['lost','Lost','gray']];
+    const stOf=l=>{ const s=String(l.status||'new').toLowerCase(); return STATUSES.some(([k])=>k===s) ? s : 'new'; };
+    const stLabel=k=>(STATUSES.find(([x])=>x===k)||['','New'])[1];
+    const stPill=k=>{ const tone=(STATUSES.find(([x])=>x===k)||[])[2]||'blue';
+      return tone==='solid' ? Object.assign({},this.badge('green'),{background:'var(--pill-bg)',color:'var(--pill-fg)'}) : this.badge(tone); };
+    const txt=v=> v==null ? '' : (typeof v==='object' ? JSON.stringify(v) : String(v));
+    const host=u=>{ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return String(u||'').replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0]; } };
+    // Source is the ad or campaign when the visit carried one, the site that
+    // sent them when it did not, and Direct when there is neither.
+    // The same place can arrive as a tag ("google", "fb") or as the site that
+    // referred the visit ("google.com"), so the well-known ones share a name.
+    const KNOWN={google:'Google',facebook:'Facebook',fb:'Facebook',instagram:'Instagram',ig:'Instagram',yelp:'Yelp',bing:'Bing',tiktok:'TikTok',youtube:'YouTube',nextdoor:'Nextdoor',yahoo:'Yahoo',duckduckgo:'DuckDuckGo'};
+    const srcName=v=>{ const parts=txt(v).toLowerCase().split('.'); const k=Object.keys(KNOWN).find(x=>parts.indexOf(x)>=0); return k ? KNOWN[k] : txt(v); };
+    const srcKey=l=> l.utm_source ? srcName(l.utm_source) : l.referrer ? srcName(host(l.referrer)) : 'Direct';
+    const srcLabel=l=> l.utm_source ? [srcName(l.utm_source),txt(l.utm_campaign)].filter(Boolean).join(' / ') : srcKey(l);
+    const phoneFmt=p=>{ const n=txt(p).replace(/\D/g,''); const m=/^1?(\d{3})(\d{3})(\d{4})$/.exec(n); return m ? '('+m[1]+') '+m[2]+'-'+m[3] : txt(p); };
+    const phoneHref=p=>{ const n=txt(p).replace(/[^0-9+]/g,''); return /^\d{10}$/.test(n) ? '+1'+n : n; };
+
+    const now=new Date();
+    const weekStart=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)).getTime();
+    const monthStart=new Date(now.getFullYear(),now.getMonth(),1).getTime();
+    const prevMonthStart=new Date(now.getFullYear(),now.getMonth()-1,1).getTime();
+    const dayStart=s=>{ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||''); return m ? new Date(+m[1],m[2]-1,+m[3]).getTime() : null; };
+    const ymd=t=>{ const x=new Date(t); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); };
+    const sameYear=t=>new Date(t).getFullYear()===now.getFullYear();
+    const dShort=t=>new Date(t).toLocaleDateString('en-US',Object.assign({month:'short',day:'numeric'}, sameYear(t)?{}:{year:'numeric'}));
+    const tShort=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+    const dFull=t=>new Date(t).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+' at '+tShort(t);
+
+    // ---- filters
+    const q=String(d.slQ||'').trim().toLowerCase(), qDigits=q.replace(/\D/g,'');
+    const fForm=d.slForm||'', fWho=d.slWho||'', fSrc=d.slSource||'', fFrom=d.slFrom||'', fTo=d.slTo||'';
+    const fStatus=S.slStatus||'all';
+    const from=dayStart(fFrom), toDay=dayStart(fTo), to= toDay==null ? null : toDay+86400000;
+    const matchQ=l=> !q || txt(l.name).toLowerCase().indexOf(q)>=0 || txt(l.email).toLowerCase().indexOf(q)>=0
+      || (qDigits.length>=3 && txt(l.phone).replace(/\D/g,'').indexOf(qDigits)>=0);
+    const pool=ALL.filter(l=> matchQ(l) && (!fForm||txt(l.form)===fForm) && (!fWho||txt(l.who)===fWho) && (!fSrc||srcKey(l)===fSrc)
+      && (from==null||l.ts>=from) && (to==null||l.ts<to));
+    const list0=pool.filter(l=> fStatus==='all' || stOf(l)===fStatus);
+    const sort=S.slSort||{k:'ts',dir:'desc'};
+    const str=k=>(a,b)=>{ const x=txt(k==='source'?srcLabel(a):a[k]), y=txt(k==='source'?srcLabel(b):b[k]);
+      if(!x&&y) return 1; if(x&&!y) return -1; return x.localeCompare(y,undefined,{numeric:true,sensitivity:'base'}); };
+    const stIdx=l=>STATUSES.findIndex(([k])=>k===stOf(l));
+    const CMP={ts:(a,b)=>a.ts-b.ts, status:(a,b)=>stIdx(a)-stIdx(b)};
+    const cmp=CMP[sort.k]||str(sort.k);
+    // An empty cell stays at the bottom whichever way the column is sorted.
+    const list=list0.slice().sort((a,b)=>{ const blankA=sort.k!=='ts'&&sort.k!=='status'&&!txt(sort.k==='source'?srcLabel(a):a[sort.k]);
+      const blankB=sort.k!=='ts'&&sort.k!=='status'&&!txt(sort.k==='source'?srcLabel(b):b[sort.k]);
+      if(blankA!==blankB) return blankA?1:-1;
+      return (cmp(a,b)*(sort.dir==='desc'?-1:1)) || (b.ts-a.ts); });
+    const filtN=[fForm,fWho,fSrc,fFrom||fTo].filter(Boolean).length;
+    const filtered=!!(q||filtN||fStatus!=='all');
+    const setD=patch=>this.setState(s=>({slN:50,d:Object.assign({},s.d,patch)}));
+    const uniq=(fn)=>{ const m=new Map(); ALL.forEach(l=>{ const k=txt(fn(l)); if(k) m.set(k,(m.get(k)||0)+1); });
+      return [...m.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])); };
+    const opts=(allLabel,fn)=>[{v:'',l:allLabel}].concat(uniq(fn).map(([k,n])=>({v:k,l:k+' ('+n+')'})));
+
+    // ---- counts
+    const inWeek=ALL.filter(l=>l.ts>=weekStart).length, inMonth=ALL.filter(l=>l.ts>=monthStart).length;
+    const lastMonth=ALL.filter(l=>l.ts>=prevMonthStart&&l.ts<monthStart).length;
+    const newN=ALL.filter(l=>stOf(l)==='new').length;
+    const first=ALL.reduce((m,l)=>Math.min(m,l.ts),Infinity);
+    const tile=(label,n,sub,on,select,tip)=>({label,n:String(n),sub,select,tip,
+      style:{display:'flex',flexDirection:'column',alignItems:'flex-start',gap:7,textAlign:'left',background:'var(--surface-card)',
+        border:'1px solid '+(on?'var(--green)':'var(--border-card)'),boxShadow:on?'inset 0 0 0 1px var(--green)':'none',borderRadius:18,padding:'14px 16px',
+        cursor:'pointer',fontFamily:'var(--font-body)',minWidth:0}});
+    const onlyDate=(f)=> fFrom===f && !fTo;
+    const slTiles=[
+      tile('This week',inWeek,'Since Monday',onlyDate(ymd(weekStart)),()=>setD(onlyDate(ymd(weekStart))?{slFrom:'',slTo:''}:{slFrom:ymd(weekStart),slTo:''}),'Show only this week'),
+      tile('This month',inMonth,lastMonth+' last month',onlyDate(ymd(monthStart)),()=>setD(onlyDate(ymd(monthStart))?{slFrom:'',slTo:''}:{slFrom:ymd(monthStart),slTo:''}),'Show only this month'),
+      tile('New',newN,'Waiting on a first reply',fStatus==='new',()=>this.setState({slStatus:fStatus==='new'?'all':'new',slN:50}),'Show leads nobody has contacted yet'),
+      tile('All time',ALL.length,isFinite(first)?'Since '+dShort(first):'No leads yet',false,()=>this.setState(s=>({slStatus:'all',slN:50,d:Object.assign({},s.d,{slQ:'',slForm:'',slWho:'',slSource:'',slFrom:'',slTo:''})})),'Clear the filters and show everything')
+    ];
+    const split=(title,fn,key,cur,color)=>{ const m=new Map(); list.forEach(l=>{ const k=txt(fn(l))||'Not given'; m.set(k,(m.get(k)||0)+1); });
+      const rows=[...m.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,5); const max=rows.reduce((a,r)=>Math.max(a,r[1]),0)||1;
+      return {title, scope: filtered?'In this view':'All time', empty:rows.length===0,
+        rows:rows.map(([k,n])=>{ const on=cur===k; const can=k!=='Not given';
+          return {label:k,n:String(n),pct:'('+Math.round(n/list.length*100)+'%)', tip: !can?'':on?'Stop filtering by '+k:'Show only '+k,
+            select:()=>{ if(can) setD({[key]:on?'':k}); },
+            bar:{display:'block',height:'100%',width:Math.max(4,Math.round(n/max*100))+'%',background:color,borderRadius:3},
+            style:{display:'flex',flexDirection:'column',gap:6,width:'100%',textAlign:'left',background:on?'var(--gray-100)':'transparent',border:'none',borderRadius:10,
+              padding:'7px 8px',margin:'0 -8px',boxSizing:'content-box',cursor:can?'pointer':'default',fontFamily:'var(--font-body)',minWidth:0}}; })}; };
+    const slSplits=[split('By form',l=>l.form,'slForm',fForm,'var(--green)'), split('By source',srcKey,'slSource',fSrc,'var(--blue)')];
+
+    // ---- status tabs
+    const slTabs=[['all','All']].concat(STATUSES.map(([k,l])=>[k,l])).map(([k,label])=>{ const on=fStatus===k; const n= k==='all'?pool.length:pool.filter(l=>stOf(l)===k).length;
+      const hot=k==='new'&&n>0&&!on; const hp=this.badge('blue');
+      return {label,n,select:()=>this.setState({slStatus:k,slN:50}),
+        style:{flex:'none',display:'inline-flex',alignItems:'center',gap:7,background:'none',border:'none',borderBottom:'2px solid '+(on?'var(--navy)':'transparent'),padding:'13px 0 11px',
+          fontSize:13,fontWeight:on?700:600,color:on?'var(--navy)':(n?'var(--text-body)':'var(--text-muted)'),cursor:'pointer',whiteSpace:'nowrap',fontFamily:'var(--font-body)'},
+        count:{fontSize:11,fontWeight:700,borderRadius:9,padding:'1px 7px',background:hot?hp.background:(on?'var(--pill-bg)':'var(--gray-100)'),color:hot?hp.color:(on?'var(--pill-fg)':'var(--text-muted)')}}; });
+
+    // ---- table
+    const HEADS=[['ts','Received'],['name','Name'],['form','Form'],['who','Who'],['cls','Class'],['heard','Heard about us'],['source','Source'],['status','Status']];
+    const firstDir=k=>k==='ts'?'desc':'asc';
+    const slHeads=HEADS.map(([k,label])=>{ const on=sort.k===k;
+      return {label, tip:'Sort by '+label.toLowerCase(),
+        sort:()=>this.setState(s2=>{ const cur=s2.slSort||{k:'ts',dir:'desc'};
+          return {slN:50, slSort: cur.k!==k ? {k,dir:firstDir(k)} : {k,dir:cur.dir==='asc'?'desc':'asc'}}; }),
+        arrow: on ? Object.assign(ico('down',12),{transform:sort.dir==='asc'?'rotate(180deg)':'none'}) : {display:'none'},
+        style:{display:'flex',alignItems:'center',gap:4,background:'none',border:'none',padding:'8px 0',textAlign:'left',fontSize:11,fontWeight:700,letterSpacing:'.06em',textTransform:'uppercase',
+          color:on?'var(--navy)':'var(--text-muted)',cursor:'pointer',fontFamily:'var(--font-body)',minWidth:0,whiteSpace:'nowrap'}}; });
+    const SORTS=[['ts:desc','Newest first'],['ts:asc','Oldest first'],['name:asc','Name, A to Z'],['form:asc','Form'],['who:asc','Who'],['cls:asc','Class'],['heard:asc','Heard about us'],['source:asc','Source'],['status:asc','Status']];
+    const sortVal=sort.k+':'+sort.dir;
+    const N=S.slN||50;
+    const slRows=list.slice(0,N).map(l=>{ const st=stOf(l);
+      return {name:txt(l.name)||txt(l.email)||phoneFmt(l.phone)||'No name given', received:dShort(l.ts)+', '+tShort(l.ts), receivedFull:dFull(l.ts),
+        form:txt(l.form), who:txt(l.who), cls:txt(l.cls), heard:txt(l.heard), source:srcLabel(l), sourceTip:txt(l.referrer)||srcLabel(l),
+        statusLabel:stLabel(st), statusStyle:stPill(st),
+        mLine:[l.form,l.who].filter(Boolean).map(txt).join(' · '), mMeta:[txt(l.cls), dShort(l.ts)+', '+tShort(l.ts)].filter(Boolean).join(' · '),
+        open:()=>this.setState({slSel:l.id,slNote:null}),
+        rowStyle:{width:'100%',textAlign:'left',background:'transparent',border:'none',borderBottom:'1px solid var(--border-hairline)',
+          boxShadow:st==='new'?'inset 3px 0 0 var(--blue)':'none',paddingTop:13,paddingBottom:13,cursor:'pointer',fontFamily:'var(--font-body)'}}; });
+
+    // ---- saving. Shown at once, written in the background, and put back if
+    // the write is refused. Anything not yet confirmed lives in slPending so a
+    // refresh landing mid-save cannot flick the old value back onto the screen.
+    const applyPatch=(row,patch)=>{ const o=Object.assign({},row); Object.keys(patch).forEach(k=>{ if(patch[k]===''||patch[k]==null) delete o[k]; else o[k]=patch[k]; }); return o; };
+    const dropPending=(s,id,patch)=>{ const all=Object.assign({},s.slPending||{}); const cur=Object.assign({},all[id]||{});
+      Object.keys(patch).forEach(k=>{ if(cur[k]===patch[k]) delete cur[k]; });
+      if(Object.keys(cur).length) all[id]=cur; else delete all[id]; return all; };
+    const write=(l,patch,logText)=>{
+      if(S.previewAs){ this.setState({flash:'Preview is read-only. Exit the preview to make changes.'}); return; }
+      this.__gen=(this.__gen||0)+1;
+      this.setState(s=>({syncError:null, slBusy:l.id,
+        slPending:Object.assign({},s.slPending||{},{[l.id]:Object.assign({},(s.slPending||{})[l.id]||{},patch)})}));
+      this.__slQ=(this.__slQ||Promise.resolve()).then(()=>window.SUData.updateSiteLead(l.id,patch)).then(()=>{
+        this.__gen=(this.__gen||0)+1;
+        this.setState(s=>({slBusy:null, slPending:dropPending(s,l.id,patch),
+          data:Object.assign({},s.data,{site_leads:(s.data.site_leads||[]).map(x=>x.id===l.id?applyPatch(x,patch):x)})}));
+        // One line in the activity log, so the other side sees the lead move.
+        if(logText) this.set(x=>{ this.logEv(x,l.clientId,logText); return x; });
+      }, err=>{
+        console.error('[hub] website lead update failed', err);
+        const denied = err && (err.code==='42501' || /row-level security|permission|from this account/i.test(err.message||''));
+        this.setState(s=>({slBusy:null, slPending:dropPending(s,l.id,patch),
+          syncError: denied ? 'That change was not allowed for your account.' : 'Could not save that change. Check your connection and try again.'}));
+      });
+    };
+
+    // ---- detail panel
+    const sel=ALL.find(l=>l.id===S.slSel)||null;
+    let detail={slOpen:false};
+    if(sel){
+      const st=stOf(sel), nm=txt(sel.name)||'No name given';
+      const noteNow=txt(sel.note);
+      const draft= S.slNote&&S.slNote.id===sel.id ? S.slNote.text : noteNow;
+      const dirty= draft.trim()!==noteNow.trim();
+      const busy=S.slBusy===sel.id;
+      const act=(label,sub,href,icon,primary)=>({label,sub,href,icon:ico(icon,18),
+        style:{display:'flex',alignItems:'center',gap:10,minWidth:0,textDecoration:'none',borderRadius:14,padding:'12px 14px',fontSize:14,fontWeight:700,
+          background:primary?'var(--cta-bg)':'transparent',color:primary?'var(--cta-fg)':'var(--navy)',border:'1px solid '+(primary?'var(--cta-bg)':'var(--gray-200)')}});
+      const acts=[];
+      if(sel.phone){ acts.push(act('Call',phoneFmt(sel.phone),'tel:'+phoneHref(sel.phone),'phone',true)); acts.push(act('Text',phoneFmt(sel.phone),'sms:'+phoneHref(sel.phone),'msg',false)); }
+      if(sel.email) acts.push(act('Email',txt(sel.email),'mailto:'+txt(sel.email),'send',!sel.phone));
+      const LABELS=[['form','Form'],['name','Name'],['phone','Phone'],['email','Email'],['who','Who it is for'],['cls','Class or item'],['when','Best time'],['goal','Goal'],['coach','Coach'],
+        ['heard','Heard about us'],['page','Page'],['utm_source','UTM source'],['utm_medium','UTM medium'],['utm_campaign','UTM campaign'],['utm_content','UTM content'],['utm_term','UTM term'],
+        ['referrer','Referrer'],['source','Came in through']];
+      const HIDE={id:1,clientId:1,ts:1,status:1,note:1};
+      const known=new Set(LABELS.map(([k])=>k));
+      const pretty=k=>{ const s=String(k).replace(/[_-]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').trim(); return s.charAt(0).toUpperCase()+s.slice(1); };
+      const field=(k,label)=>{ const raw=sel[k]; let v= raw===true?'Yes':raw===false?'No':txt(raw); let href='';
+        if(k==='phone'){ href='tel:'+phoneHref(raw); v=phoneFmt(raw); }
+        else if(k==='email') href='mailto:'+v;
+        else if(k==='referrer' && /^https?:\/\//i.test(v)) href=v;
+        else if(k==='page' && cl.domain && v.charAt(0)==='/') href='https://'+String(cl.domain).replace(/^https?:\/\//,'').replace(/\/+$/,'')+v;
+        return {k:label,v,isLink:!!href,isText:!href,href,target:/^https?:/.test(href)?'_blank':'_self'}; };
+      const fields=[{k:'Received',v:dFull(sel.ts),isLink:false,isText:true,href:'',target:'_self'}]
+        .concat(LABELS.filter(([k])=>sel[k]!=null&&txt(sel[k])!=='').map(([k,l])=>field(k,l)))
+        .concat(Object.keys(sel).filter(k=>!known.has(k)&&!HIDE[k]&&sel[k]!=null&&txt(sel[k])!=='').sort().map(k=>field(k,pretty(k))));
+      const seg=on=>({background:on?'var(--pill-bg)':'transparent',color:on?'var(--pill-fg)':'var(--navy)',border:'1px solid '+(on?'var(--pill-bg)':'var(--gray-200)'),
+        borderRadius:999,padding:'9px 15px',fontSize:13.5,fontWeight:on?700:600,cursor:'pointer',fontFamily:'var(--font-body)',minHeight:40});
+      detail={
+        slOpen:true, closeSl:()=>this.setState({slSel:null,slNote:null}),
+        sdInitials:(nm.split(/\s+/).map(x=>x[0]||'').join('').slice(0,2).toUpperCase())||'?', sdName:nm,
+        sdMeta:[txt(sel.form), dFull(sel.ts)].filter(Boolean).join(' · '),
+        sdActions:acts, sdHasActions:acts.length>0,
+        sdStatuses:STATUSES.map(([k,label])=>({label,on:st===k?'true':'false',style:seg(st===k),
+          select:()=>{ if(st!==k) write(sel,{status:k},'Website lead marked '+label.toLowerCase()+': '+nm); }})),
+        sdNote:draft, onSdNote:e=>{ const v=e.target.value; this.setState({slNote:{id:sel.id,text:v}}); },
+        sdSaveNote:()=>{ if(!dirty||busy) return; write(sel,{note:draft.trim()}); this.setState({slNote:{id:sel.id,text:draft.trim()}}); },
+        sdSaveLabel: busy&&!dirty ? 'Saving' : 'Save note',
+        sdSaveStyle:{background:dirty?'var(--cta-bg)':'var(--gray-100)',color:dirty?'var(--cta-fg)':'var(--text-muted)',border:'none',borderRadius:12,padding:'10px 18px',
+          fontSize:13.5,fontWeight:700,cursor:dirty?'pointer':'default',fontFamily:'var(--font-body)',minHeight:40},
+        sdNoteHint: dirty ? 'Not saved yet.' : busy ? '' : noteNow ? 'Saved. Your team and Social Upgrades can both read this.' : 'Your team and Social Upgrades can both read this.',
+        sdFields:fields
+      };
+    }
+
+    const exportCsv=()=>{
+      if(!list.length){ this.setState({flash:'There are no leads in this view to export.'}); return; }
+      const stamp=l=>{ const x=new Date(l.ts); return ymd(l.ts)+' '+String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0'); };
+      saveCsv((cid||'client')+'-website-leads-'+ymd(Date.now())+'.csv',
+        ['Received','Name','Phone','Email','Form','Who','Class','Best time','Goal','Coach','Heard about us','Page','Source','UTM source','UTM medium','UTM campaign','UTM content','UTM term','Referrer','Status','Note'],
+        list.map(l=>[stamp(l),txt(l.name),phoneFmt(l.phone),txt(l.email),txt(l.form),txt(l.who),txt(l.cls),txt(l.when),txt(l.goal),txt(l.coach),txt(l.heard),txt(l.page),srcLabel(l),
+          txt(l.utm_source),txt(l.utm_medium),txt(l.utm_campaign),txt(l.utm_content),txt(l.utm_term),txt(l.referrer),stLabel(stOf(l)),txt(l.note)]));
+    };
+
+    const sel0=(label,key,value,o)=>({label,value,opts:o,onChange:e=>setD({[key]:e.target.value})});
+    return Object.assign({
+      secSiteLeads:true,
+      slTeamBar:isTeam && withLeads.length>0, slClientId:cid, slClientOpts:withLeads.map(c=>({v:c.id,l:c.name})),
+      onSlClient:e=>{ const v=e.target.value; this.setState(s=>({viewClient:v,msgClient:v,slSel:null,slNote:null,slStatus:'all',slN:50,
+        d:Object.assign({},s.d,{slQ:'',slForm:'',slWho:'',slSource:'',slFrom:'',slTo:'',portalUrl:undefined,billingType:undefined,clientRate:undefined,invNum:'',invAmount:'',invUrl:''})})); },
+      slTeamNote:'Leads from '+(cl.name||'this client')+'’s website. They see this same screen in their portal. A client shows up here once their site has sent a lead.',
+      slHas:ALL.length>0, slNone:ALL.length===0,
+      slNoneText: isTeam ? 'No client website has sent a lead yet. Once a site is wired to the lead intake, its enquiries land here and in that client’s portal.'
+        : 'No leads yet. Every enquiry from your website will land here the moment it comes in.',
+      slTiles, slSplits, slTabs, slHeads, slRows,
+      dSlQ:d.slQ||'', onSlQ:e=>setD({slQ:e.target.value}),
+      slIcoSearch:Object.assign(ico('search',17),{color:'var(--text-muted)'}), slIcoFilt:ico('filter',15),
+      slFiltOpen:!!S.slFiltOpen, toggleSlFilt:()=>this.setState(s=>({slFiltOpen:!s.slFiltOpen})), slFiltN:filtN||false,
+      slFiltBtn:{display:'inline-flex',alignItems:'center',gap:7,background:S.slFiltOpen?'var(--pill-bg)':'var(--surface-card)',color:S.slFiltOpen?'var(--pill-fg)':'var(--navy)',
+        border:'1px solid '+(S.slFiltOpen?'var(--pill-bg)':'var(--gray-200)'),borderRadius:14,padding:'10px 14px',fontSize:13,fontWeight:600,cursor:'pointer',fontFamily:'var(--font-body)'},
+      slSelects:[sel0('Form','slForm',fForm,opts('All forms',l=>l.form)), sel0('Who','slWho',fWho,opts('Everyone',l=>l.who)), sel0('Source','slSource',fSrc,opts('All sources',srcKey)),
+        {label:'Sort',value:sortVal,opts:SORTS.map(([v,l])=>({v,l})).concat(SORTS.some(([v])=>v===sortVal)?[]:[{v:sortVal,l:(HEADS.find(([k])=>k===sort.k)||['',''])[1]+', reversed'}]),
+          onChange:e=>{ const p=String(e.target.value).split(':'); this.setState({slN:50,slSort:{k:p[0],dir:p[1]==='desc'?'desc':'asc'}}); }}],
+      dSlFrom:fFrom, onSlFrom:e=>setD({slFrom:e.target.value}), dSlTo:fTo, onSlTo:e=>setD({slTo:e.target.value}),
+      slFiltered:filtered,
+      clearSlFilters:()=>this.setState(s=>({slStatus:'all',slN:50,d:Object.assign({},s.d,{slQ:'',slForm:'',slWho:'',slSource:'',slFrom:'',slTo:''})})),
+      slSummary:'Showing '+Math.min(N,list.length)+' of '+list.length+(list.length===1?' lead':' leads')+(filtered?', filtered':'')+'. Tap a lead to call, email, or update it.',
+      slRowsNone:list.length===0, slRowsMore: list.length>N ? 'Show 50 more ('+(list.length-N)+' left)' : false, moreSlRows:()=>this.setState({slN:N+50}),
+      slExport:exportCsv
+    }, detail);
+  }
   showsVals({isTeam, client, sectionNow}){
     const S=this.state, d=S.d||{};
     const on = sectionNow==='shows' && (isTeam || (client && client.id==='vs'));
@@ -8642,13 +9053,17 @@ class Component extends DCLogic {
     // pages: Work is delivery, Clients is everything that belongs to a client,
     // Growth is Social Upgrades' own pipeline, Team is people and pay.
     // A group is not a page of its own: opening it opens its first child.
+    // Leads from a client's own website. The tab only exists for a client whose
+    // site has sent one, so nobody else gets an empty page.
+    const siteLeadsAll = D0.site_leads||[];
+    const hasSiteLeads = siteLeadsAll.some(l=>l.clientId===client.id);
     const TEAM_TREE = [
       ['overview','Overview'],
       // Requests live on the Workboard (their own column, with approve and
       // decline), so the team has no separate Requests page: one place to work.
       ['g-work','Work',[['board','Workboard'],['todos','To-Dos'],['time','Hours'],['workreports','Reports']]],
       ['messages','Messages'],
-      ['g-clients','Clients',[['clients','All Clients'],['brand','Brand Kits'],['chatbot','AI Chatbots'],['reports','Reports'],['shows','Shows'],['invoicing','Invoicing']]],
+      ['g-clients','Clients',[['clients','All Clients'],['brand','Brand Kits'],['chatbot','AI Chatbots'],['reports','Reports'],['siteleads','Website Leads'],['shows','Shows'],['invoicing','Invoicing']]],
       ['g-growth','Growth',[['leads','Leads'],['trials','Free Trials'],['content','Content Map']]],
       ['g-team','Team',[['activity','Activity Log'],['team','People'],['payments','Team Pay']]]
     ].map(([id,label,kids])=> kids ? [id,label,kids.filter(([k])=>k!=='invoicing'||canBilling)] : [id,label]);
@@ -8661,6 +9076,7 @@ class Component extends DCLogic {
       ['home','Dashboard'],
       // Slipstream runs its screenings from here: launch shows, emails, guests.
       ...(client && client.id==='vs' ? [['shows','Shows']] : []),
+      ...(hasSiteLeads ? [['siteleads','Leads']] : []),
       ['g-work','Work',[['requests','Requests'],['todos','To-Dos']]],
       ['messages','Messages'],
       ['g-growth','Growth',[['strategy','Content Map'],['reports','Reports']]],
@@ -8681,6 +9097,7 @@ class Component extends DCLogic {
     // (Invoicing for non-finance staff, the retired Requests tab) falls back
     // to the Workboard for work pages and the Overview for the rest.
     const sectionNow = (S.section==='billing' && !(canSeeClientBilling&&orgWideMe)) ? 'home'
+      : (!isTeam && S.section==='siteleads' && !hasSiteLeads) ? 'home'
       : (isTeam && S.section!=='schedule' && !nav.some(([k])=>k===S.section)) ? (S.section==='requests' ? 'board' : 'overview')
       : S.section;
     // ===== unread messages =====
@@ -8784,6 +9201,9 @@ class Component extends DCLogic {
       // A reply is the one moment in the pipeline that needs a person, so that
       // is what the Leads tab counts.
       if(isTeam && id==='leads'){ const n=(D.leads||[]).filter(l=>l.stage==='replied').length; if(n) return n; }
+      // A website lead nobody has contacted yet. The client counts their own,
+      // the team counts every client's.
+      if(id==='siteleads'){ const n=siteLeadsAll.filter(l=>(isTeam||l.clientId===client.id)&&String(l.status||'new')==='new').length; if(n) return n; }
       // A trial whose details are in is a draft on the clock.
       if(isTeam && id==='trials'){ const n=(D.leads||[]).filter(l=>l.source==='trial'&&l.formDone&&l.stage!=='trial-delivered'&&l.stage!=='trial-cancelled'&&l.stage!=='test'&&!l.deliveredAt).length; if(n) return n; }
       // An idea with a date inside the week needs a yes or a no before it can
@@ -8845,9 +9265,9 @@ class Component extends DCLogic {
     };
     const ICON_FOR = isTeam
       ? {overview:'home','g-work':'work',board:'board',todos:'check',time:'clock',workreports:'chart',messages:'msg',
-         'g-clients':'building',clients:'users',brand:'drop',chatbot:'bot',reports:'chart',shows:'play',invoicing:'card',
+         'g-clients':'building',clients:'users',brand:'drop',chatbot:'bot',reports:'chart',siteleads:'inbox',shows:'play',invoicing:'card',
          'g-growth':'trend',leads:'target',trials:'zap',content:'cal','g-team':'users',activity:'pulse',team:'user',payments:'dollar'}
-      : {home:'home',shows:'play','g-work':'work',updates:'bell',requests:'inbox',todos:'check',messages:'msg',
+      : {home:'home',shows:'play',siteleads:'target','g-work':'work',updates:'bell',requests:'inbox',todos:'check',messages:'msg',
          'g-growth':'trend',strategy:'cal',reports:'chart',chatbot:'bot','g-brand':'drop',brand:'drop',files:'folder',
          'g-account':'user',team:'users',billing:'card'};
     const ico = (name,size)=>{
@@ -8896,6 +9316,7 @@ class Component extends DCLogic {
       ? {overview:['Internal Dashboard','Overview'],board:['Internal Dashboard','Workboard'],clients:['Internal Dashboard','All Clients'],leads:['Internal Dashboard','Leads'],trials:['Growth','Free Trials'],activity:['Team','Activity Log'],content:['Internal Dashboard','Content Map'],requests:['Internal Dashboard','Requests'],todos:['Internal Dashboard','To-Dos'],messages:['Internal Dashboard','Messages'],time:['Internal Dashboard','Hours'],workreports:['Internal Dashboard','Reports'],reports:['Internal Dashboard','Reports'],shows:['Internal Dashboard','Shows · Slipstream'],invoicing:['Internal Dashboard','Invoicing'],payments:['Internal Dashboard','Team Pay'],team:['Internal Dashboard','People']}
       : {home:[client.name,'Dashboard'],updates:[client.name,'Latest Updates'],requests:[client.name,'Requests'],todos:[client.name,client.name+' To-Dos'],strategy:[client.name,'Content Map · '+chan.label],messages:[client.name,'Messages'],schedule:[client.name,'Meet with Social Upgrades'],files:[client.name,'Files & Content'],team:[client.name,'Team'],reports:[client.name,'Reports'],billing:[client.name,'Billing'],shows:[client.name,'Shows']};
     headings.brand = isTeam ? ['Clients','Brand Kits'] : ['Logos · Colors · Rules','Brand Kit'];
+    headings.siteleads = isTeam ? ['Clients','Website Leads'] : [client.name,'Leads'];
     headings.chatbot = isTeam ? ['Clients','AI Chatbots'] : [client.name,'AI Chatbot'];
     if(headings.strategy) headings.strategy=[client.name, cmOverview? 'Content Map' : 'Content Map · '+chan.label];
     // Inside a company, the kicker says which one; the organization overview
@@ -11215,6 +11636,7 @@ class Component extends DCLogic {
     // The team bar follows the sidebar's sections: a group tab opens its first
     // page, lights up for any page inside it, and carries the group's count.
     const BAR = isTeam ? ['overview','g-work','messages','g-growth']
+                       : hasSiteLeads ? ['home','siteleads','g-work','messages']   // leads are what this client opens the app for
                        : ['home','g-work','messages','g-growth'];
     const barKids = id=>{ const g=NAV_TREE.find(([gid])=>gid===id); return g&&g[2] ? g[2] : null; };
     const bottomIds = BAR.filter(id=>barKids(id) || nav.some(([n])=>n===id));
@@ -13002,6 +13424,7 @@ class Component extends DCLogic {
         const dot= t.id==='all'? {display:'none'} : Object.assign(coDot(coIdx(t.id)),{marginTop:0,width:8,height:8,minWidth:8,background:on?'var(--surface-card)':CO_PALETTE[coIdx(t.id)%CO_PALETTE.length]});
         return {label:t.label,on,dot,style:pillOn(on),select:()=>this.setState({biz:t.id,detail:null,moreOpen:false})}; })) : [];
     const shv = this.showsVals({isTeam, client, sectionNow});
+    const slv = this.siteLeadsVals({isTeam, client, sectionNow, D0, saveCsv, ico, clientByName});
     const alv = this.activityVals({isTeam, sectionNow, D, cname, clientDot, openSection, ico});
     const cbv = this.chatbotVals({isTeam, client, sectionNow, D0, portalBizs, curBiz, bizList, me,
       saveCsv, copyFallback, downloadFile, startUploads, takeFiles, clientColor});
@@ -13009,6 +13432,7 @@ class Component extends DCLogic {
     return {
       ...leadVals,
       ...shv,
+      ...slv,
       ...alv,
       openActivityLog:openSection('activity'),
       ...cbv,

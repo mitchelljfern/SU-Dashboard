@@ -87,6 +87,35 @@ HVAC prospects. Leads are team-only in Postgres (`leads`, `lead_notes`,
   it, filterable by person, and each card has a **History** section for its own
   changes. Rows tied to a lead carry `leadId` in the log.
 
+## Website leads
+
+Enquiries from a client's own website, in `public.site_leads` (the same
+id / client_id / ts / data shape as the other collections). This is a different
+thing from **Leads** above, which is Social Upgrades' own outbound list in
+`public.leads`. The two never mix.
+
+Rows are written by the `site-lead-intake` edge function. The dashboard only
+reads them and changes two keys, `data.status` (new, contacted, booked, joined,
+lost) and `data.note`. A client may read and update its own rows but not insert
+one, and `sync()` writes with upsert, so `site_leads` is kept out of `TABLES`:
+`load()` reads it on its own and `SUData.updateSiteLead(id, patch)` re-reads the
+row, merges just those keys and updates it.
+
+- **Client portal**: a **Leads** tab appears only for a client whose site has
+  sent at least one lead. On a phone it takes Growth's place in the bottom bar.
+- **Team view**: **Clients > Website Leads** shows the same screen for the
+  client picked on the page (it follows the sidebar's client picker).
+- Counts for this week, this month, not yet contacted and all time; splits by
+  form and by source that follow the filters; search by name, email or phone;
+  filters for form, who, source, status and date range; sortable columns; CSV
+  export of whatever is in view.
+- A lead opens a panel with call, text and email links, the status picker, a
+  note, and every field the form sent, including any key added later.
+- Source is `utm_source / utm_campaign` when the visit carried them, otherwise
+  the referring site, otherwise Direct. Well-known names are folded together,
+  so `google` and `google.com` count as one.
+- A status change writes one activity log line so the other side sees it.
+
 ## Agents
 
 Automations sign their work as **agents**: team profiles with `is_agent`
