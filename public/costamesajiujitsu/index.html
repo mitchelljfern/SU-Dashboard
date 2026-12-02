@@ -77,6 +77,16 @@ section.view.on{display:block}
 .empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:var(--r)}
 
 /* tables */
+.ftr{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);padding:12px;margin-bottom:12px;display:grid;gap:10px}
+.ftr input[type=search]{width:100%;padding:10px 12px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.fgrid label{display:grid;gap:4px;min-width:0}
+.fgrid label span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fgrid select{width:100%;min-width:0;padding:9px 30px 9px 10px;font-size:14px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat;text-overflow:ellipsis}
+.fgrid select.set{border-color:var(--cyan)}
+.fbar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.linkbtn{background:none;border:0;color:var(--cyan);cursor:pointer;font:inherit;font-size:13px;padding:2px 0;text-decoration:underline}
+@media (max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid label:first-child{grid-column:1/-1}}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
 .tools .field{width:auto;padding:9px 12px;font-size:14px}
 .tools input[type=search]{flex:1 1 220px;min-width:180px}
@@ -259,16 +269,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <section class="view" id="v-leads">
       <div class="vhead"><div><div class="kicker">Leads</div><h1 class="h">Every lead, in one place</h1><p>Website forms and inquiries. Click a row for details.</p></div>
         <button class="btn" id="csvBtn" type="button">Download CSV</button></div>
-      <div class="tools">
+      <div class="ftr">
         <label class="sr" for="q">Search</label>
-        <input class="field" type="search" id="q" placeholder="Search name, email or phone">
-        <select class="field" id="fForm" aria-label="Form"></select>
-        <select class="field" id="fWho" aria-label="Who"></select>
-        <select class="field" id="fHeard" aria-label="Heard about us"></select>
-        <select class="field" id="fSource" aria-label="Source"></select>
+        <input class="field" type="search" id="q" placeholder="Search name, email, phone or message">
+        <div class="fgrid">
+          <label><span>When</span><select class="field" id="fRange"></select></label>
+          <label><span>Form</span><select class="field" id="fForm"></select></label>
+          <label><span>Program</span><select class="field" id="fWho"></select></label>
+          <label><span>Heard about us</span><select class="field" id="fHeard"></select></label>
+          <label><span>Source</span><select class="field" id="fSource"></select></label>
+        </div>
+        <div class="fbar"><span class="count" id="leadCount"></span><button class="linkbtn" id="fClear" type="button" hidden>Clear filters</button></div>
       </div>
-      <div class="chips" id="dateChips"></div>
-      <div class="count" id="leadCount" style="margin-bottom:8px"></div>
       <div class="tablewrap"><table id="leadTable"><thead></thead><tbody></tbody></table></div>
     </section>
 
@@ -357,6 +369,18 @@ const pct = n => n==null||isNaN(n) ? "n/a" : Number(n).toFixed(2)+"%";
 const phoneFmt = p => { const d=String(p||"").replace(/\D/g,"").replace(/^1(?=\d{10}$)/,""); return d.length===10?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:(p||""); };
 const sourceOf = l => l.utm_source ? (l.utm_source + (l.utm_campaign? " / "+l.utm_campaign:"")) : (l.referrer ? (()=>{try{return new URL(l.referrer).hostname.replace(/^www\./,"")}catch{return l.referrer}})() : (l.source||"Website"));
 const DAY=864e5;
+const ageNum = w => { const m=/^Age (\d+)/.exec(w||""); return m?+m[1]:null; };
+const progOf = l => { const w=(l.who||"").trim(); if(!w) return "Not given";
+  const a=ageNum(w); if(a!=null) return a>=16?"Adults":a>=6?"Kids":"Little ones, 3 to 5";
+  if(/&|and kids|family/i.test(w)) return "Adult and kids";
+  if(/pre-?k|little|ninja|3-5|4 to 6/i.test(w)) return "Little ones, 3 to 5";
+  if(/youth|kid|6-15/i.test(w)) return "Kids";
+  if(/adult/i.test(w)) return "Adults"; return "Other"; };
+const heardOf = l => { const h=(l.heard||"").trim(); if(!h) return "Not given";
+  if(/google/i.test(h)) return "Google"; if(/insta/i.test(h)) return "Instagram"; if(/facebook|fb/i.test(h)) return "Facebook";
+  if(/coach/i.test(h)) return "A coach"; if(/friend|student|family/i.test(h)) return "Friend or student"; return "Other"; };
+const formOf = l => { const f=(l.form||"").trim(); if(!f) return "Other"; return /free (trial|class)/i.test(f)?"Free trial or class":f; };
+const srcOf = l => l.utm_source ? "Ads ("+l.utm_source+")" : /old site/i.test(l.site||"") ? "Old website" : "New website";
 
 /* ---------- tabs ---------- */
 function go(v){
@@ -398,55 +422,64 @@ function openLead(l){
 document.addEventListener("click", e => { const c=e.target.closest("[data-copy]"); if(c){ e.preventDefault(); copy(c.dataset.copy); }});
 
 /* ---------- leads ---------- */
-const LCOLS = [["ts","Received"],["name","Name"],["form","Form"],["who","Who"],["cls","Class"],["heard","Heard about us"],["src","Source"],["phone","Phone"],["email","Email"]];
+const LCOLS = [["ts","Received"],["name","Name"],["form","Form"],["who","Program"],["cls","Class"],["heard","Heard about us"],["src","Source"],["phone","Phone"],["email","Email"]];
 const LS = { q:"", form:"", who:"", heard:"", source:"", range:"all", sort:"ts", dir:-1 };
 const RANGES = [["all","All time"],["7","Last 7 days"],["30","Last 30 days"],["90","Last 90 days"],["365","Last 12 months"]];
 function leadsFiltered(){
   const q=LS.q.toLowerCase(), qd=q.replace(/\D/g,"");
   const now=Date.now();
   return D.leads.filter(l => {
-    if (LS.form && l.form!==LS.form) return false;
-    if (LS.who && l.who!==LS.who) return false;
-    if (LS.heard && l.heard!==LS.heard) return false;
-    if (LS.source && sourceOf(l)!==LS.source) return false;
+    if (LS.form && formOf(l)!==LS.form) return false;
+    if (LS.who && progOf(l)!==LS.who) return false;
+    if (LS.heard && heardOf(l)!==LS.heard) return false;
+    if (LS.source && srcOf(l)!==LS.source) return false;
     if (LS.range!=="all" && l.ts < now - (+LS.range)*DAY) return false;
     if (q){ const hay=[l.name,l.email,l.phone,l.cls,l.message].join(" ").toLowerCase(); if(!hay.includes(q) && !(qd.length>=3 && String(l.phone||"").includes(qd))) return false; }
     return true;
-  }).sort((a,b)=>{ const k=LS.sort; const va=k==="src"?sourceOf(a):a[k], vb=k==="src"?sourceOf(b):b[k];
+  }).sort((a,b)=>{ const k=LS.sort; const g={src:srcOf,who:progOf,heard:heardOf,form:formOf}[k]; const va=g?g(a):a[k], vb=g?g(b):b[k];
     if(va==null&&vb==null) return 0; if(va==null) return 1; if(vb==null) return -1;
     return (typeof va==="number"? va-vb : String(va).localeCompare(String(vb)))*LS.dir; });
 }
-function fillSelect(id, label, vals){
-  const sel=$(id); const cur=sel.value;
-  sel.innerHTML=`<option value="">${label}</option>`+[...vals].sort().map(v=>`<option>${esc(v)}</option>`).join("");
+function fillSelect(id, label, fn){
+  const sel=$(id); const cur=sel.value; const n={};
+  D.leads.forEach(l=>{const v=fn(l); n[v]=(n[v]||0)+1;});
+  const last=["Other","Not given"];
+  const vals=Object.keys(n).sort((a,b)=>(last.indexOf(a)-last.indexOf(b))||(n[b]-n[a]));
+  sel.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v)} (${n[v]})</option>`).join("");
   sel.value=cur;
+}
+function syncFilterUI(){
+  [["#fRange","range","all"],["#fForm","form",""],["#fWho","who",""],["#fHeard","heard",""],["#fSource","source",""]].forEach(([id,k,d])=>{const el=$(id); el.value=LS[k]; el.classList.toggle("set",LS[k]!==d);});
+  $("#fClear").hidden = !(LS.q||LS.form||LS.who||LS.heard||LS.source||LS.range!=="all");
 }
 function renderLeads(){
   const rows=leadsFiltered();
   $("#leadCount").textContent = `${rows.length} of ${D.leads.length} leads`;
   $("#leadTable thead").innerHTML = "<tr>"+LCOLS.map(([k,l])=>`<th class="${LS.sort===k?"sorted":""}"><button data-sort="${k}">${l}<span class="ar">${LS.sort===k?(LS.dir>0?"▲":"▼"):"▼"}</span></button></th>`).join("")+"</tr>";
-  $("#leadTable tbody").innerHTML = rows.length ? rows.map((l,i)=>`<tr data-i="${D.leads.indexOf(l)}"><td>${esc(fmtDate(l.ts))}</td><td><b>${esc(l.name||"")}</b></td><td>${l.form?`<span class="tag">${esc(l.form)}</span>`:""}</td><td>${esc(l.who||"")}</td><td>${esc(l.cls||"")}</td><td>${esc(l.heard||"")}</td><td>${esc(sourceOf(l))}</td><td>${esc(phoneFmt(l.phone))}</td><td>${esc(l.email||"")}</td></tr>`).join("")
+  $("#leadTable tbody").innerHTML = rows.length ? rows.map((l,i)=>`<tr data-i="${D.leads.indexOf(l)}"><td>${esc(fmtDate(l.ts))}</td><td><b>${esc(l.name||"")}</b></td><td>${l.form?`<span class="tag">${esc(l.form)}</span>`:""}</td><td title="${esc(l.who||"")}">${esc(progOf(l))}</td><td>${esc(l.cls||"")}</td><td>${esc(l.heard||"")}</td><td>${esc(srcOf(l))}</td><td>${esc(phoneFmt(l.phone))}</td><td>${esc(l.email||"")}</td></tr>`).join("")
     : `<tr><td colspan="${LCOLS.length}"><div class="empty">No leads match these filters.</div></td></tr>`;
-  $("#dateChips").innerHTML = RANGES.map(([v,l])=>`<button class="chip ${LS.range===v?"on":""}" data-range="${v}" type="button">${l}</button>`).join("");
+  syncFilterUI();
 }
 function initLeads(){
   const L=D.leads;
-  fillSelect("#fForm","All forms",new Set(L.map(l=>l.form).filter(Boolean)));
-  fillSelect("#fWho","Everyone",new Set(L.map(l=>l.who).filter(Boolean)));
-  fillSelect("#fHeard","Any referral",new Set(L.map(l=>l.heard).filter(Boolean)));
-  fillSelect("#fSource","Any source",new Set(L.map(sourceOf).filter(Boolean)));
+  $("#fRange").innerHTML = RANGES.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
+  fillSelect("#fForm","All forms",formOf);
+  fillSelect("#fWho","All programs",progOf);
+  fillSelect("#fHeard","Anywhere",heardOf);
+  fillSelect("#fSource","All sources",srcOf);
+  $("#fRange").onchange=e=>{LS.range=e.target.value;renderLeads()};
+  $("#fClear").onclick=()=>{Object.assign(LS,{q:"",form:"",who:"",heard:"",source:"",range:"all"}); $("#q").value=""; renderLeads();};
   $("#q").oninput=e=>{LS.q=e.target.value;renderLeads()};
   $("#fForm").onchange=e=>{LS.form=e.target.value;renderLeads()};
   $("#fWho").onchange=e=>{LS.who=e.target.value;renderLeads()};
   $("#fHeard").onchange=e=>{LS.heard=e.target.value;renderLeads()};
   $("#fSource").onchange=e=>{LS.source=e.target.value;renderLeads()};
-  $("#dateChips").onclick=e=>{const c=e.target.closest("[data-range]"); if(c){LS.range=c.dataset.range;renderLeads()}};
   $("#leadTable thead").onclick=e=>{const b=e.target.closest("[data-sort]"); if(!b) return; const k=b.dataset.sort; if(LS.sort===k) LS.dir*=-1; else {LS.sort=k; LS.dir=k==="ts"?-1:1;} renderLeads();};
   $("#leadTable tbody").onclick=e=>{const tr=e.target.closest("tr[data-i]"); if(tr) openLead(D.leads[+tr.dataset.i]);};
   $("#csvBtn").onclick=()=>{
     const rows=leadsFiltered(); const cols=["received","name","email","phone","form","who","cls","heard","source","message"];
     const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-    const csv=[cols.join(",")].concat(rows.map(l=>[fmtDT(l.ts),l.name,l.email,phoneFmt(l.phone),l.form,l.who,l.cls,l.heard,sourceOf(l),l.message].map(q).join(","))).join("\n");
+    const csv=[cols.join(",")].concat(rows.map(l=>[fmtDT(l.ts),l.name,l.email,phoneFmt(l.phone),l.form,l.who,l.cls,l.heard,srcOf(l),l.message].map(q).join(","))).join("\n");
     const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="cmjj-leads.csv"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   };
   renderLeads();
