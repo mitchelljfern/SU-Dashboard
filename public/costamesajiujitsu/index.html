@@ -142,7 +142,14 @@ td.r,th.r{text-align:right}
 .logo .plate{height:150px;display:grid;place-items:center;padding:18px;background:var(--abyss)}
 .logo .plate.light{background:#F4F6F7}
 .logo .plate img{max-width:100%;max-height:100%;object-fit:contain}
-.logo .meta{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:13px;gap:8px}
+.logo{display:flex;flex-direction:column}
+.logo .plate{flex:none}
+.logo .plate img{max-height:114px}
+.logo .meta{display:flex;flex-direction:column;align-items:stretch;padding:12px 14px 14px;font-size:13px;gap:10px;flex:1}
+.logo .meta span{font-weight:600;line-height:1.35;flex:1}
+.logo .dl{justify-content:center;width:100%;background:var(--cyan);border-color:var(--cyan);color:var(--abyss);padding:10px 12px}
+.logo .dl:hover{background:var(--glow);border-color:var(--glow);color:var(--abyss)}
+.logo .dl[aria-busy=true]{opacity:.6;pointer-events:none}
 ul.rules{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 ul.rules li{display:flex;gap:10px;align-items:flex-start}
 ul.rules li:before{content:"";flex:none;width:12px;height:12px;margin-top:5px;border-radius:50%;border:3px solid var(--sand)}
@@ -558,10 +565,24 @@ function renderBrand(){
   $("#swatches").innerHTML = pal.map(p=>{const hx=p.hex.toUpperCase(); return `<button class="sw" type="button" data-copy="${hx}" aria-label="Copy ${esc(p.name)} ${hx}"><div class="chipc" style="background:${hx};${lum(hx)<.08?"box-shadow:inset 0 0 0 1px var(--line2)":""}"><span class="copyhint">Copy</span></div><div class="meta"><b>${esc(p.name)}</b><code>${hx}</code><small>RGB ${hexToRgb(hx)}</small><small>${esc((D.content.color_roles||{})[p.hex.toLowerCase()]||ROLES[p.hex.toLowerCase()]||"")}</small></div></button>`}).join("");
   $("#copyCss").onclick=()=>copy(":root{\n"+pal.map(p=>`  --cmjj-${p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}: ${p.hex.toUpperCase()};`).join("\n")+"\n}","CSS variables");
   const logos=(D.content.files||[]).filter(f=>f.group==="Logos"||f.group==="Icons");
-  $("#logos").innerHTML = logos.map(f=>`<div class="logo"><div class="plate ${f.light?"light":""}"><img src="${esc(f.thumb||f.href)}" alt="${esc(f.name)}" loading="lazy"></div><div class="meta"><span>${esc(f.name)}</span><a href="${esc(f.href)}" target="_blank" rel="noopener" download>${esc(f.type)}</a></div></div>`).join("");
+  $("#logos").innerHTML = logos.map(f=>`<div class="logo"><div class="plate ${f.light?"light":""}"><img src="${esc(f.thumb||f.href)}" alt="${esc(f.name)}" loading="lazy"></div><div class="meta"><span>${esc(f.name)}</span><a class="btn dl" href="${esc(f.href)}" target="_blank" rel="noopener" download data-name="${esc(f.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download ${esc(f.type)}</a></div></div>`).join("");
+  $("#logos").querySelectorAll("a.dl").forEach(a=>a.onclick=e=>{e.preventDefault(); dlFile(a);});
   $("#fonts").innerHTML = (D.content.fonts||[]).map(f=>`<div class="font"><div class="kicker">${esc(f.name)}</div><div class="sample" style="font-family:'${esc(f.name)}';${f.name==="Montserrat"?"font-weight:800;text-transform:uppercase;font-size:28px":""}">${f.name==="Bebas Neue"?"MON 4:15 PM":f.name==="Graduate"?"EST. CMJJ":"Jiu Jitsu For Everyone"}</div><div class="muted" style="font-size:13px">${esc(f.use)}</div><a href="${esc(f.href)}" target="_blank" rel="noopener" style="font-size:13px">Get font</a></div>`).join("");
   $("#rules").innerHTML = (D.content.brand_rules||[]).map(r=>`<li>${esc(r)}</li>`).join("");
   renderSync();
+}
+// Save a logo file. The download attribute is ignored for files on other sites,
+// so fetch it and save it; if that is blocked, open the file in a new tab.
+async function dlFile(a){
+  const href=a.href, ext=(href.split("?")[0].split(".").pop()||"png").toLowerCase();
+  const name="cmjj-"+(a.dataset.name||"logo").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"."+ext;
+  a.setAttribute("aria-busy","true");
+  try{
+    const r=await fetch(href,{mode:"cors"}); if(!r.ok) throw 0;
+    const u=URL.createObjectURL(await r.blob()), t=document.createElement("a");
+    t.href=u; t.download=name; document.body.appendChild(t); t.click(); t.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000);
+  }catch(_){ window.open(href,"_blank","noopener"); }
+  a.removeAttribute("aria-busy");
 }
 function renderSync(){
   const url=D.sync&&D.sync.url; $("#syncCard").hidden=!url; if(!url) return;
