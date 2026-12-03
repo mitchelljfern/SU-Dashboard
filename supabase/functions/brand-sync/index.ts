@@ -13,6 +13,8 @@
 //   voice     "..."                           clients.brand.voice
 //   logos     [{ name, href, type?, light?, thumb? }]  Logos group of content.files
 // Every change is written to public.brand_changes, so it can be undone.
+// New logos (PNG, JPG or WebP up to 2 MB) are also copied into the brand-assets
+// bucket and clients.brand.logos, the dashboard's own brand kit.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 const CORS = {
@@ -90,6 +92,32 @@ const CLEAN: Record<string, (v: unknown) => unknown | string> = {
     return out;
   },
 };
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+const EXT: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" };
+
+// Copy an image into the brand-assets bucket. Returns null if it is not a
+// small PNG, JPG or WebP, so a bad link never blocks the rest of the update.
+async function mirror(db: any, clientId: string, href: string): Promise<{ src: string; ext: string } | null> {
+  try {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 15000);
+    const r = await fetch(href, { signal: ctl.signal });
+    clearTimeout(t);
+    const type = (r.headers.get("content-type") || "").split(";")[0].trim();
+    const ext = EXT[type];
+    if (!r.ok || !ext) return null;
+    const buf = new Uint8Array(await r.arrayBuffer());
+    if (buf.length > 2 * 1024 * 1024) return null;
+    const path = `${clientId}/${crypto.randomUUID()}.${ext}`;
+    const { error } = await db.storage.from("brand-assets").upload(path, buf, { contentType: type, upsert: false });
+    if (error) { console.error("mirror upload", error.message); return null; }
+    return { src: db.storage.from("brand-assets").getPublicUrl(path).data.publicUrl, ext };
+  } catch (e) {
+    console.error("mirror", String(e));
+    return null;
+  }
+}
 
 function guide(url: string) {
   return {
@@ -180,6 +208,7 @@ Deno.serve(async (req) => {
   const brand = { ...(s.client.brand || {}) } as Record<string, any>;
   const content = { ...(s.page?.content || {}) } as Record<string, any>;
   const log: Array<{ field: string; before: unknown; after: unknown }> = [];
+  let mirrored = false;
 
   if ("palette" in clean) {
     // The brand column keeps only id, name and hex; what each color is for lives on the page content.
@@ -202,12 +231,22 @@ Deno.serve(async (req) => {
     const rest = files.filter((f) => f.group !== "Logos");
     rest.splice(firstAt < 0 ? 0 : Math.min(firstAt, rest.length), 0, ...(clean.logos as any[]));
     content.files = rest;
+    // New logos are also copied into the dashboard's own brand kit (brand-assets
+    // bucket + clients.brand.logos), so the team side and the portal show them too.
+    const knownHrefs = new Set(before.map((f: any) => f.href));
+    const kit = [...(brand.logos || [])] as any[];
+    for (const l of clean.logos as any[]) {
+      if (knownHrefs.has(l.href) || kit.some((k) => k.name === l.name) || kit.length >= 24) continue;
+      const m = await mirror(db, clientId, l.href);
+      if (m) kit.push({ id: slug(l.name), name: l.name, ext: m.ext.toUpperCase(), src: m.src, plate: l.light ? "light" : "dark" });
+    }
+    if (kit.length !== (brand.logos || []).length) { brand.logos = kit; mirrored = true; }
   }
   // Drop entries that did not actually change.
   const real = log.filter((l) => JSON.stringify(l.before) !== JSON.stringify(l.after));
   if (!real.length) return json({ ...view(s), changed: [] });
 
-  const touchesBrand = real.some((l) => l.field === "palette" || l.field === "voice");
+  const touchesBrand = mirrored || real.some((l) => l.field === "palette" || l.field === "voice");
   const touchesPage = !!s.page && real.some((l) => ["palette", "fonts", "rules", "logos"].includes(l.field));
   if (!s.page && real.some((l) => ["fonts", "rules", "logos"].includes(l.field))) return json({ ok: false, error: "this client has no brand page yet for fonts, rules or logos" }, 409);
 
