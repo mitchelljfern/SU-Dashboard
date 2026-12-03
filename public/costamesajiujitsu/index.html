@@ -18,6 +18,7 @@
   --r-sm:4px; --r:8px; --r-lg:12px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--abyss);color:var(--white);font-family:Manrope,system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:var(--glow);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -175,6 +176,51 @@ ul.rules li:before{content:"";flex:none;width:12px;height:12px;margin-top:5px;bo
 .file .star{position:absolute;top:8px;left:8px;color:var(--sand);font-size:16px}
 .file .meta{padding:10px 14px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;font-weight:600}
 
+/* content library */
+.lib-camp{margin-top:26px}
+.lib-camp:first-of-type{margin-top:6px}
+.lib-camp>h2{font-family:Montserrat,sans-serif;font-weight:800;text-transform:uppercase;font-size:20px;margin:0 0 4px}
+.lib-camp>.sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.lib-use{margin-top:18px}
+.lib-use h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--glow)}
+.lib-use h3 .count{letter-spacing:0;text-transform:none;font-weight:600}
+.lib-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.citem{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s}
+.citem:hover{border-color:var(--line2)}
+.citem .pv{all:unset;cursor:zoom-in;display:grid;place-items:center;aspect-ratio:4/5;background:var(--abyss);position:relative;overflow:hidden}
+.citem .pv:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.citem .pv img,.citem .pv video{max-width:100%;max-height:100%;object-fit:contain;display:block;grid-area:1/1}
+.citem .pv .badge{position:absolute;left:8px;top:8px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:rgba(6,9,11,.8);border:1px solid var(--line2);padding:3px 7px;border-radius:var(--r-sm)}
+.citem .pv .play{grid-area:1/1;width:46px;height:46px;border-radius:50%;background:rgba(6,9,11,.7);border:2px solid var(--cyan);display:grid;place-items:center}
+.citem .pv .play:after{content:"";border-left:14px solid var(--cyan);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.citem .ext{font-family:"Bebas Neue";font-size:44px;color:var(--line2)}
+.citem .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.citem .info b{font-size:14px;line-height:1.3}
+.citem .info small{color:var(--muted);font-size:12px}
+.citem .acts{display:grid;gap:6px;margin-top:auto}
+.citem .acts .btn{justify-content:center;padding:8px;font-size:12px}
+.btn[aria-busy=true]{opacity:.6;pointer-events:none}
+.dview{margin-top:16px;background:var(--abyss);border:1px solid var(--line);border-radius:var(--r);display:grid;place-items:center;padding:10px}
+.dview img,.dview video{max-width:100%;max-height:56vh;display:block}
+.capbox{white-space:pre-wrap;background:var(--abyss);border:1px solid var(--line);border-radius:var(--r);padding:12px;font-size:14px;line-height:1.5;margin-top:8px;max-height:260px;overflow:auto}
+.dsec{margin-top:18px}
+.dsec .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.adfield{border-bottom:1px solid var(--line);padding:10px 0}
+.adfield:last-child{border:0}
+.adfield .row span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.adfield p{margin:4px 0 0;font-size:14px}
+.team{border:1px dashed var(--cyan);border-radius:var(--r-lg);padding:16px;margin-bottom:16px;background:rgba(16,210,230,.04)}
+.team .tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.team label{display:grid;gap:4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.team label.full{grid-column:1/-1}
+.team .field{font-size:14px;padding:10px 12px;text-transform:none;letter-spacing:0;font-weight:500}
+.team textarea.field{min-height:90px;resize:vertical}
+.team .fb{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.team .prog{font-size:13px;color:var(--muted)}
+.drop{display:block;border:1px dashed var(--line2);border-radius:var(--r);padding:18px;text-align:center;color:var(--muted);font-size:14px;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:500}
+.drop.on{border-color:var(--cyan);color:var(--glow)}
+@media (max-width:640px){.lib-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.team .tg{grid-template-columns:1fr}}
+
 /* reports */
 .seg{display:inline-flex;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}
 .seg button{background:none;border:0;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer;color:var(--muted)}
@@ -270,6 +316,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <button role="tab" data-v="overview" aria-selected="true">Overview</button>
         <button role="tab" data-v="leads">Leads</button>
         <button role="tab" data-v="reports">Reports</button>
+        <button role="tab" data-v="content">Content</button>
         <button role="tab" data-v="brand">Brand kit</button>
         <button role="tab" data-v="files">Files</button>
       </nav>
@@ -319,6 +366,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="card"><h3>Website leads by form</h3><div class="split" id="byForm"></div></div>
         <div class="card"><h3>How they heard about you</h3><div class="split" id="byHeard"></div></div>
       </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="view" id="v-content">
+      <div class="vhead"><div><div class="kicker">Content</div><h1 class="h">Ready to post</h1><p>Finished posts, stories, ads, flyers and videos. Download anything and use it however you like.</p></div>
+        <button class="btn primary" id="libAddBtn" type="button" hidden>Add content</button></div>
+      <div class="team" id="libTeam" hidden></div>
+      <div class="chips" id="libCamps"></div>
+      <div class="chips" id="libUses"></div>
+      <div id="libBody"></div>
     </section>
 
     <!-- BRAND -->
@@ -618,6 +675,215 @@ function renderFiles(){
   $("#fileGrid").innerHTML=list.length?list.map(fileCard).join(""):`<div class="empty">No files here yet.</div>`;
 }
 
+/* ---------- content library ---------- */
+// Items come from the client_content table (via the page API as D.library).
+// Each item: {id, campaign, use, title, kind image|video|pdf|file, url, thumb,
+// w, h, file_name, caption, ad_copy{primary,headline,description}, extra[], note, order, path}
+const USE_ORDER=["Instagram feed posts","Reels","Stories","Meta ads","Print flyers","Videos","Website","Email","Other"];
+const LS_LIB={camp:"",use:""};
+const libItems=()=>(D.library||[]);
+const extOf=u=>(String(u||"").split("?")[0].split(".").pop()||"").toUpperCase();
+const kindOf=it=>it.kind||(/\.(mp4|mov|webm)$/i.test(it.url||"")?"video":/\.pdf$/i.test(it.url||"")?"pdf":"image");
+function campOrder(){
+  const m={}; libItems().forEach(i=>{const c=i.campaign||"Other"; m[c]=Math.max(m[c]||0,i.ts||0);});
+  return Object.keys(m).sort((a,b)=>m[b]-m[a]);
+}
+function useSort(a,b){const ia=USE_ORDER.indexOf(a),ib=USE_ORDER.indexOf(b); return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b);}
+const itemSort=(a,b)=>((a.order??1e9)-(b.order??1e9))||((b.ts||0)-(a.ts||0));
+function abs(u){try{return new URL(u,location.href).href}catch{return u}}
+function dlName(it,url){const fn=(url===it.url&&it.file_name)||String(url).split("?")[0].split("/").pop()||"file"; return fn;}
+// Same-site files download straight away. Supabase Storage files get ?download=
+// so the browser saves instead of opening. Anything else is fetched as a blob.
+async function dl(url,name,btn){
+  const u=abs(url);
+  if(new URL(u).origin===location.origin){const a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); return;}
+  if(/\/storage\/v1\/object\/public\//.test(u)){const a=document.createElement("a"); a.href=u+(u.includes("?")?"&":"?")+"download="+encodeURIComponent(name); document.body.appendChild(a); a.click(); a.remove(); return;}
+  btn&&btn.setAttribute("aria-busy","true");
+  try{const r=await fetch(u,{mode:"cors"}); if(!r.ok) throw 0; const b=URL.createObjectURL(await r.blob()), a=document.createElement("a"); a.href=b; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(b),4000);}
+  catch(_){window.open(u,"_blank","noopener");}
+  btn&&btn.removeAttribute("aria-busy");
+}
+const adText=a=>a?[a.primary&&("Primary text: "+a.primary),a.headline&&("Headline: "+a.headline),a.description&&("Description: "+a.description)].filter(Boolean).join("\n\n"):"";
+function thumbHtml(it){
+  const k=kindOf(it);
+  if(k==="video") return it.thumb?`<img src="${esc(it.thumb)}" alt="" loading="lazy"><span class="play"></span>`:`<video src="${esc(it.url)}#t=0.5" preload="metadata" muted playsinline></video><span class="play"></span>`;
+  if(k==="image") return `<img src="${esc(it.thumb||it.url)}" alt="" loading="lazy">`;
+  return it.thumb?`<img src="${esc(it.thumb)}" alt="" loading="lazy">`:`<span class="ext">${esc(extOf(it.url))}</span>`;
+}
+function citem(it){
+  const k=kindOf(it), dims=it.w&&it.h?`${it.w} × ${it.h}`:"";
+  const copyBtn=it.caption?`<button class="btn" type="button" data-libcap="${esc(it.id)}">Copy caption</button>`:it.ad_copy?`<button class="btn" type="button" data-libad="${esc(it.id)}">Copy ad text</button>`:"";
+  return `<div class="citem"><button class="pv" type="button" data-libopen="${esc(it.id)}" aria-label="Preview ${esc(it.title||"")}">${thumbHtml(it)}${k==="video"?'<span class="badge">Video</span>':""}</button>
+  <div class="info"><b>${esc(it.title||it.file_name||"Untitled")}</b><small>${esc([dims,extOf(it.url),(it.extra||[]).length?"+ "+it.extra.map(x=>extOf(x.url)).join(", "):""].filter(Boolean).join(" · "))}</small>
+  <div class="acts"><button class="btn primary" type="button" data-libdl="${esc(it.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download</button>${copyBtn}</div></div></div>`;
+}
+function renderLibrary(){
+  const items=libItems(), camps=campOrder();
+  if(LS_LIB.camp && !camps.includes(LS_LIB.camp)) LS_LIB.camp="";
+  const inCamp=items.filter(i=>!LS_LIB.camp||(i.campaign||"Other")===LS_LIB.camp);
+  const uses=[...new Set(inCamp.map(i=>i.use||"Other"))].sort(useSort);
+  if(LS_LIB.use && !uses.includes(LS_LIB.use)) LS_LIB.use="";
+  $("#libCamps").innerHTML = camps.length>1 ? [["","All campaigns"],...camps.map(c=>[c,c])].map(([v,l])=>`<button class="chip ${LS_LIB.camp===v?"on":""}" type="button" data-lcamp="${esc(v)}">${esc(l)}</button>`).join("") : "";
+  $("#libUses").innerHTML = uses.length>1 ? [["","Everything"],...uses.map(u=>[u,u])].map(([v,l])=>`<button class="chip ${LS_LIB.use===v?"on":""}" type="button" data-luse="${esc(v)}">${esc(l)}${v?` (${inCamp.filter(i=>(i.use||"Other")===v).length})`:""}</button>`).join("") : "";
+  const list=inCamp.filter(i=>!LS_LIB.use||(i.use||"Other")===LS_LIB.use);
+  if(!items.length){ $("#libBody").innerHTML=`<div class="empty">New content will show up here as it's made.</div>`; return; }
+  const shownCamps=camps.filter(c=>list.some(i=>(i.campaign||"Other")===c));
+  $("#libBody").innerHTML = shownCamps.map(c=>{
+    const ci=list.filter(i=>(i.campaign||"Other")===c);
+    const us=[...new Set(ci.map(i=>i.use||"Other"))].sort(useSort);
+    return `<div class="lib-camp"><h2>${esc(c)}</h2><div class="sub">${ci.length} ${ci.length===1?"piece":"pieces"}</div>${us.map(u=>{const ui=ci.filter(i=>(i.use||"Other")===u).sort(itemSort); return `<div class="lib-use"><h3>${esc(u)} <span class="count">${ui.length}</span></h3><div class="lib-grid">${ui.map(citem).join("")}</div></div>`;}).join("")}</div>`;
+  }).join("") || `<div class="empty">Nothing here yet.</div>`;
+}
+const libById=id=>libItems().find(i=>i.id===id);
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-lcamp],[data-luse],[data-libopen],[data-libdl],[data-libcap],[data-libad],[data-libx],[data-libcopy]"); if(!t) return;
+  if(t.dataset.lcamp!=null){LS_LIB.camp=t.dataset.lcamp; LS_LIB.use=""; renderLibrary(); return;}
+  if(t.dataset.luse!=null){LS_LIB.use=t.dataset.luse; renderLibrary(); return;}
+  if(t.dataset.libcopy!=null){copy(t.dataset.libcopy, t.dataset.label||"Text"); return;}
+  const it=libById(t.dataset.libopen||t.dataset.libdl||t.dataset.libcap||t.dataset.libad||t.dataset.libx); if(!it) return;
+  if(t.dataset.libopen) openItem(it);
+  else if(t.dataset.libdl) dl(it.url,dlName(it,it.url),t);
+  else if(t.dataset.libx!=null){const x=(it.extra||[])[+t.dataset.i]; if(x) dl(x.url,x.file_name||dlName(it,x.url),t);}
+  else if(t.dataset.libcap) copy(it.caption,"Caption");
+  else if(t.dataset.libad) copy(adText(it.ad_copy),"Ad text");
+});
+function openItem(it){
+  const k=kindOf(it);
+  const view=k==="video"?`<video src="${esc(it.url)}" controls playsinline preload="metadata"${it.thumb?` poster="${esc(it.thumb)}"`:""}></video>`:k==="image"?`<img src="${esc(it.url)}" alt="${esc(it.title||"")}">`:(it.thumb?`<img src="${esc(it.thumb)}" alt="">`:`<span class="ext" style="font-family:'Bebas Neue';font-size:60px;color:var(--line2)">${esc(extOf(it.url))}</span>`);
+  const a=it.ad_copy;
+  $("#drawerBody").innerHTML=`<div class="kicker" style="padding-right:90px">${esc([it.campaign,it.use].filter(Boolean).join(" · "))}</div><h2 class="h" style="font-size:22px;margin-top:6px;padding-right:80px">${esc(it.title||"Untitled")}</h2>
+  <div class="dview">${view}</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" type="button" data-libdl="${esc(it.id)}">Download ${esc(extOf(it.url))}</button>${(it.extra||[]).map((x,i)=>`<button class="btn" type="button" data-libx="${esc(it.id)}" data-i="${i}">${esc(x.label||("Download "+extOf(x.url)))}</button>`).join("")}</div>
+  ${it.w&&it.h?`<p class="note">${it.w} × ${it.h} px${it.note?". "+esc(it.note):""}</p>`:it.note?`<p class="note">${esc(it.note)}</p>`:""}
+  ${it.caption?`<div class="dsec"><div class="row"><h3 class="h" style="font-size:14px">Caption</h3><button class="btn" type="button" data-libcap="${esc(it.id)}">Copy</button></div><div class="capbox">${esc(it.caption)}</div></div>`:""}
+  ${a?`<div class="dsec"><div class="row"><h3 class="h" style="font-size:14px">Ad copy</h3><button class="btn" type="button" data-libad="${esc(it.id)}">Copy all</button></div>${[["Primary text",a.primary],["Headline",a.headline],["Description",a.description]].filter(x=>x[1]).map(([l,v])=>`<div class="adfield"><div class="row"><span>${l}</span><button class="linkbtn" type="button" data-libcopy="${esc(v)}" data-label="${l}">Copy</button></div><p>${esc(v)}</p></div>`).join("")}</div>`:""}
+  ${TEAM.on?teamEditHtml(it):""}`;
+  if(TEAM.on) bindTeamEdit(it);
+  $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); $("#drawer").setAttribute("aria-hidden","false");
+}
+async function reloadLibrary(){
+  const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({slug:SLUG,password:store.get()})});
+  if(r.ok){const d=await r.json(); D.library=d.library||[]; renderLibrary();}
+}
+
+/* ---------- team uploads (only for Social Upgrades team logged in to the hub) ---------- */
+// The hub at dashboard.socialupgrades.com keeps its Supabase session in this
+// browser. If that session belongs to a team member, the Content tab grows an
+// upload form and edit/delete controls. Clients never see them, and the
+// database only lets team accounts write (row-level security on client_content
+// and the client-content storage bucket).
+const SB_URL="https://tiefkbutqnrttpdcsmiy.supabase.co", SB_KEY="sb_publishable_xwAeqhN3tDkUe3CANbH38Q_-9EKwhdF", BUCKET="client-content";
+const TEAM={on:false,sb:null};
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s);});}
+async function initTeam(){
+  if(TEAM.sb) return;
+  let has=false; try{has=!!localStorage.getItem("sb-tiefkbutqnrttpdcsmiy-auth-token")}catch{}
+  if(!has) return;
+  try{
+    if(!window.supabase) await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js");
+    const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+    const {data:{session}}=await sb.auth.getSession(); if(!session) return;
+    const {data:isTeam}=await sb.rpc("is_team"); if(isTeam!==true) return;
+    TEAM.sb=sb; TEAM.on=true; $("#libAddBtn").hidden=false; $("#libAddBtn").onclick=toggleUpload;
+  }catch(_){}
+}
+const slugify=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)||"misc";
+const titleFromFile=n=>n.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ").replace(/\s+/g," ").trim();
+function datalists(){
+  const camps=campOrder(), uses=[...new Set([...USE_ORDER,...libItems().map(i=>i.use).filter(Boolean)])];
+  return `<datalist id="dlCamps">${camps.map(c=>`<option value="${esc(c)}">`).join("")}</datalist><datalist id="dlUses">${uses.map(u=>`<option value="${esc(u)}">`).join("")}</datalist>`;
+}
+function toggleUpload(){
+  const box=$("#libTeam"); if(!box.hidden){box.hidden=true; return;}
+  box.hidden=false;
+  box.innerHTML=`<b class="h" style="font-size:14px">Add content</b> <span class="muted" style="font-size:13px">Only you see this. Images, videos and PDFs, up to 50 MB each.</span>
+  <div class="tg">
+    <label class="full"><span class="drop" id="upDrop" tabindex="0">Drop files here or click to choose</span><input type="file" id="upFiles" multiple accept="image/*,video/*,application/pdf" hidden></label>
+    <label>Campaign<input class="field" id="upCamp" list="dlCamps" placeholder="e.g. Beginners Course, January" value="${esc(LS_LIB.camp||campOrder()[0]||"")}"></label>
+    <label>Use<input class="field" id="upUse" list="dlUses" placeholder="e.g. Instagram feed posts" value="${esc(LS_LIB.use||"")}"></label>
+    <label class="full">Caption (optional, applies to every file in this upload)<textarea class="field" id="upCap"></textarea></label>
+  </div>${datalists()}
+  <div class="fb"><button class="btn primary" id="upGo" type="button">Upload</button><button class="btn" id="upCancel" type="button">Cancel</button><span class="prog" id="upProg"></span></div>`;
+  const inp=$("#upFiles"), drop=$("#upDrop"); let files=[];
+  const show=()=>{drop.textContent=files.length?files.map(f=>f.name).join(", "):"Drop files here or click to choose"; drop.classList.toggle("on",!!files.length);};
+  drop.onclick=()=>inp.click(); drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault(); inp.click();}};
+  inp.onchange=()=>{files=[...inp.files]; show();};
+  drop.ondragover=e=>{e.preventDefault(); drop.classList.add("on");}; drop.ondragleave=()=>drop.classList.toggle("on",!!files.length);
+  drop.ondrop=e=>{e.preventDefault(); files=[...e.dataTransfer.files]; show();};
+  $("#upCancel").onclick=()=>{box.hidden=true;};
+  $("#upGo").onclick=async()=>{
+    const camp=$("#upCamp").value.trim(), use=$("#upUse").value.trim(), cap=$("#upCap").value.trim(), prog=$("#upProg");
+    if(!files.length){prog.textContent="Choose at least one file."; return;}
+    if(!camp||!use){prog.textContent="Add a campaign and a use so it lands in the right place."; return;}
+    const big=files.find(f=>f.size>50*1024*1024); if(big){prog.textContent=big.name+" is over 50 MB. Compress it first."; return;}
+    $("#upGo").setAttribute("aria-busy","true"); let done=0, failed=[];
+    for(const f of files){
+      prog.textContent=`Uploading ${done+1} of ${files.length}: ${f.name}`;
+      try{await uploadOne(f,camp,use,cap);}catch(err){failed.push(f.name+" ("+(err&&err.message||"error")+")");}
+      done++;
+    }
+    $("#upGo").removeAttribute("aria-busy");
+    await reloadLibrary();
+    if(failed.length){prog.textContent="Couldn't upload: "+failed.join(", ");} else {box.hidden=true; toast(done+(done===1?" file":" files")+" added");}
+  };
+}
+// Read size and make a small preview image in the browser (first frame for videos).
+function mediaInfo(file){
+  return new Promise(res=>{
+    const u=URL.createObjectURL(file), done=v=>{URL.revokeObjectURL(u); res(v);};
+    const snap=(el,w,h)=>new Promise(r=>{try{const s=Math.min(1,600/w), c=document.createElement("canvas"); c.width=Math.round(w*s); c.height=Math.round(h*s); c.getContext("2d").drawImage(el,0,0,c.width,c.height); c.toBlob(b=>r(b),"image/webp",.82);}catch(_){r(null)}});
+    if(file.type.startsWith("image/")){const im=new Image(); im.onload=async()=>done({w:im.naturalWidth,h:im.naturalHeight,thumb:file.size>400*1024?await snap(im,im.naturalWidth,im.naturalHeight):null}); im.onerror=()=>done({}); im.src=u; return;}
+    if(file.type.startsWith("video/")){const v=document.createElement("video"); v.muted=true; v.playsInline=true; v.preload="auto";
+      v.onloadedmetadata=()=>{v.currentTime=Math.min(1,(v.duration||2)/2);};
+      v.onseeked=async()=>done({w:v.videoWidth,h:v.videoHeight,duration:Math.round(v.duration||0),thumb:await snap(v,v.videoWidth,v.videoHeight)});
+      v.onerror=()=>done({}); setTimeout(()=>done({}),15000); v.src=u; return;}
+    done({});
+  });
+}
+async function uploadOne(file,campaign,use,caption){
+  const sb=TEAM.sb, cid=D.client.id, base=`${cid}/${slugify(campaign)}/${Date.now()}-${file.name.toLowerCase().replace(/[^a-z0-9.]+/g,"-")}`;
+  const info=await mediaInfo(file);
+  const up=await sb.storage.from(BUCKET).upload(base,file,{contentType:file.type||undefined,upsert:false,cacheControl:"31536000"});
+  if(up.error) throw up.error;
+  const url=sb.storage.from(BUCKET).getPublicUrl(base).data.publicUrl;
+  let thumb=null, thumb_path=null;
+  if(info.thumb){thumb_path=base.replace(/\.[^.\/]+$/,"")+"-thumb.webp"; const t=await sb.storage.from(BUCKET).upload(thumb_path,info.thumb,{contentType:"image/webp",cacheControl:"31536000"}); if(!t.error) thumb=sb.storage.from(BUCKET).getPublicUrl(thumb_path).data.publicUrl; else thumb_path=null;}
+  const kind=file.type.startsWith("video/")?"video":file.type.startsWith("image/")?"image":file.type==="application/pdf"?"pdf":"file";
+  const data={campaign,use,title:titleFromFile(file.name),kind,url,thumb,w:info.w||null,h:info.h||null,duration:info.duration||null,file_name:file.name,size:file.size,path:base,thumb_path};
+  if(caption) data.caption=caption;
+  Object.keys(data).forEach(k=>data[k]==null&&delete data[k]);
+  const ins=await sb.from("client_content").insert({client_id:cid,ts:Date.now(),data});
+  if(ins.error){await sb.storage.from(BUCKET).remove([base,thumb_path].filter(Boolean)); throw ins.error;}
+}
+function teamEditHtml(it){
+  return `<div class="team" style="margin-top:22px"><b class="h" style="font-size:13px">Edit (only you see this)</b>
+  <div class="tg"><label class="full">Title<input class="field" id="edTitle" value="${esc(it.title||"")}"></label>
+  <label>Campaign<input class="field" id="edCamp" list="dlCamps" value="${esc(it.campaign||"")}"></label>
+  <label>Use<input class="field" id="edUse" list="dlUses" value="${esc(it.use||"")}"></label>
+  <label class="full">Caption<textarea class="field" id="edCap">${esc(it.caption||"")}</textarea></label></div>${datalists()}
+  <div class="fb"><button class="btn primary" id="edSave" type="button">Save</button><button class="btn" id="edDel" type="button" style="border-color:#5a2422;color:#FF6B66">Remove</button><span class="prog" id="edProg"></span></div></div>`;
+}
+function bindTeamEdit(it){
+  $("#edSave").onclick=async()=>{
+    const sb=TEAM.sb, prog=$("#edProg");
+    const {data:row,error:e1}=await sb.from("client_content").select("data").eq("id",it.id).single(); if(e1){prog.textContent="Couldn't load: "+e1.message; return;}
+    const data=Object.assign({},row.data,{title:$("#edTitle").value.trim(),campaign:$("#edCamp").value.trim(),use:$("#edUse").value.trim()});
+    const cap=$("#edCap").value.trim(); if(cap) data.caption=cap; else delete data.caption;
+    const {error}=await sb.from("client_content").update({data}).eq("id",it.id);
+    if(error){prog.textContent="Couldn't save: "+error.message; return;}
+    closeDrawer(); await reloadLibrary(); toast("Saved");
+  };
+  let armed=false;
+  $("#edDel").onclick=async()=>{
+    if(!armed){armed=true; $("#edDel").textContent="Click again to remove"; return;}
+    const sb=TEAM.sb, prog=$("#edProg");
+    const {error}=await sb.from("client_content").delete().eq("id",it.id);
+    if(error){prog.textContent="Couldn't remove: "+error.message; return;}
+    const paths=[it.path,it.thumb_path].filter(Boolean); if(paths.length) await sb.storage.from(BUCKET).remove(paths);
+    closeDrawer(); await reloadLibrary(); toast("Removed");
+  };
+}
+
 /* ---------- overview ---------- */
 function renderOverview(){
   const L=D.leads, now=Date.now();
@@ -640,9 +906,9 @@ function render(){
   $("#clientName").textContent=D.client.name||"Client"; $("#hello").textContent=D.client.name||"Client";
   if(D.content.dashboard_url) $("#loginBtn").href=D.content.dashboard_url;
   D.leads.sort((a,b)=>b.ts-a.ts);
-  renderOverview(); initLeads(); renderReports(); renderBrand(); renderFiles();
+  renderOverview(); initLeads(); renderReports(); renderBrand(); renderFiles(); renderLibrary(); initTeam();
   splitBars($("#byForm"), D.leads, "form"); splitBars($("#byHeard"), D.leads, "heard");
-  const h=(location.hash||"").slice(1); if(["overview","leads","reports","brand","files"].includes(h)) go(h);
+  const h=(location.hash||"").slice(1); if(["overview","leads","reports","content","brand","files"].includes(h)) go(h);
 }
 })();
 </script>
