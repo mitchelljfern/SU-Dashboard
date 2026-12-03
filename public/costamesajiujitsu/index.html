@@ -150,6 +150,12 @@ ul.rules li:before{content:"";flex:none;width:12px;height:12px;margin-top:5px;bo
 .fact{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:14px}
 .fact:last-child{border:0;padding:0}
 .fact span{color:var(--muted)}
+.sync{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start}
+.sync p{margin:6px 0 0;font-size:14px;color:var(--muted);max-width:62ch}
+.syncurl{display:flex;gap:8px;margin-top:14px;min-width:0}
+.syncurl input{flex:1 1 auto;min-width:0;padding:10px 12px;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--white);background:var(--abyss);border:1px solid var(--line2);border-radius:var(--r-sm)}
+.sync .acts{display:flex;flex-direction:column;gap:8px}
+@media (max-width:700px){.sync{grid-template-columns:1fr}.sync .acts{flex-direction:row;flex-wrap:wrap}.syncurl{flex-wrap:wrap}.syncurl .btn{flex:1 1 auto;justify-content:center}}
 
 /* files */
 .files{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
@@ -317,6 +323,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="grid two" style="margin-top:14px">
         <div class="card"><h3>Fonts</h3><div class="grid fonts" id="fonts"></div></div>
         <div class="card"><h3>Rules of thumb</h3><ul class="rules" id="rules"></ul></div>
+      </div>
+      <div class="card" id="syncCard" style="margin-top:14px" hidden>
+        <div class="sync">
+          <div><h3>Connect your AI</h3>
+            <p>Give this link to GrokBot or any agent that makes content for you. It reads the brand kit from here before designing or writing, and can update colors, fonts, logos, rules and voice. Changes show up for Social Upgrades right away, and every change is saved with the old version.</p>
+            <div class="syncurl"><input id="syncUrl" type="text" readonly aria-label="Brand sync link" spellcheck="false"><button class="btn primary" id="syncCopy" type="button">Copy link</button></div>
+            <p class="note">Keep this link private. Anyone with it can change the brand kit.</p>
+          </div>
+          <div class="acts"><button class="btn" id="syncPrompt" type="button">Copy setup for GrokBot</button><a class="btn" id="syncOpen" target="_blank" rel="noopener">Open</a></div>
+        </div>
       </div>
     </section>
 
@@ -539,12 +555,35 @@ function lum(h){const [r,g,b]=hexToRgb(h).split(", ").map(Number); return (0.299
 const ROLES={"#06090b":"Main background","#013243":"Shadows, dark panels","#10d2e6":"Buttons, links, action","#68faff":"Highlights, hover","#f60a05":"Emphasis only, tiny","#f9d1a8":"Warm details","#00778a":"Cyan text on light","#ffffff":"Type on dark"};
 function renderBrand(){
   const pal=(D.brand.palette||[]).slice(); if(!pal.find(p=>p.hex.toLowerCase()==="#ffffff")) pal.splice(6,0,{name:"White",hex:"#ffffff"});
-  $("#swatches").innerHTML = pal.map(p=>{const hx=p.hex.toUpperCase(); return `<button class="sw" type="button" data-copy="${hx}" aria-label="Copy ${esc(p.name)} ${hx}"><div class="chipc" style="background:${hx};${lum(hx)<.08?"box-shadow:inset 0 0 0 1px var(--line2)":""}"><span class="copyhint">Copy</span></div><div class="meta"><b>${esc(p.name)}</b><code>${hx}</code><small>RGB ${hexToRgb(hx)}</small><small>${esc(ROLES[p.hex.toLowerCase()]||"")}</small></div></button>`}).join("");
+  $("#swatches").innerHTML = pal.map(p=>{const hx=p.hex.toUpperCase(); return `<button class="sw" type="button" data-copy="${hx}" aria-label="Copy ${esc(p.name)} ${hx}"><div class="chipc" style="background:${hx};${lum(hx)<.08?"box-shadow:inset 0 0 0 1px var(--line2)":""}"><span class="copyhint">Copy</span></div><div class="meta"><b>${esc(p.name)}</b><code>${hx}</code><small>RGB ${hexToRgb(hx)}</small><small>${esc((D.content.color_roles||{})[p.hex.toLowerCase()]||ROLES[p.hex.toLowerCase()]||"")}</small></div></button>`}).join("");
   $("#copyCss").onclick=()=>copy(":root{\n"+pal.map(p=>`  --cmjj-${p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}: ${p.hex.toUpperCase()};`).join("\n")+"\n}","CSS variables");
   const logos=(D.content.files||[]).filter(f=>f.group==="Logos"||f.group==="Icons");
   $("#logos").innerHTML = logos.map(f=>`<div class="logo"><div class="plate ${f.light?"light":""}"><img src="${esc(f.thumb||f.href)}" alt="${esc(f.name)}" loading="lazy"></div><div class="meta"><span>${esc(f.name)}</span><a href="${esc(f.href)}" target="_blank" rel="noopener" download>${esc(f.type)}</a></div></div>`).join("");
   $("#fonts").innerHTML = (D.content.fonts||[]).map(f=>`<div class="font"><div class="kicker">${esc(f.name)}</div><div class="sample" style="font-family:'${esc(f.name)}';${f.name==="Montserrat"?"font-weight:800;text-transform:uppercase;font-size:28px":""}">${f.name==="Bebas Neue"?"MON 4:15 PM":f.name==="Graduate"?"EST. CMJJ":"Jiu Jitsu For Everyone"}</div><div class="muted" style="font-size:13px">${esc(f.use)}</div><a href="${esc(f.href)}" target="_blank" rel="noopener" style="font-size:13px">Get font</a></div>`).join("");
   $("#rules").innerHTML = (D.content.brand_rules||[]).map(r=>`<li>${esc(r)}</li>`).join("");
+  renderSync();
+}
+function renderSync(){
+  const url=D.sync&&D.sync.url; $("#syncCard").hidden=!url; if(!url) return;
+  const base=url.split("?")[0], key=(url.split("key=")[1]||"");
+  $("#syncUrl").value=url; $("#syncOpen").href=url;
+  $("#syncUrl").onfocus=e=>e.target.select();
+  $("#syncCopy").onclick=()=>copy(url,"Link");
+  $("#syncPrompt").onclick=()=>copy([
+    `${D.client.name||"Our"} brand kit lives at one shared link. Social Upgrades (our agency) uses the same link, so keep it current.`,
+    ``,
+    `READ: before you design, write a caption, post, or make any ad, fetch this and follow it exactly (colors, fonts, logos, rules, voice):`,
+    `GET ${url}`,
+    ``,
+    `UPDATE: whenever we change the brand (a color, font, logo, rule or how we sound), save it there right away by sending:`,
+    `POST ${base}`,
+    `Content-Type: application/json`,
+    `{"key":"${key}","by":"GrokBot","note":"why it changed","set":{ ...only the fields that changed }}`,
+    ``,
+    `Fields: palette [{name,hex,role}], fonts [{name,use,href}], rules ["..."], voice "...", logos [{name,href,light}].`,
+    `Lists replace the old list, so send the full list with your change. The GET response also explains this under "how_to_use".`,
+    `Never change the brand without saving it to the link. Keep the key private.`
+  ].join("\n"),"GrokBot setup");
 }
 
 /* ---------- files ---------- */
