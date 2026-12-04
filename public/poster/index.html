@@ -37,6 +37,7 @@ input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(3
 .tabs button{border:0;background:transparent;font:600 13.5px Poppins,system-ui,sans-serif;padding:9px;border-radius:9px;cursor:pointer;color:var(--muted)}
 .tabs button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(15,22,51,.12)}
 .drop{border:1.5px dashed #b9c1d3;border-radius:12px;padding:18px;text-align:center;color:var(--muted);cursor:pointer;font-size:14px;background:#fafbfd}
+.drop.busy{opacity:.55;pointer-events:none}
 .drop.over{border-color:var(--green);background:#effaf4}
 .drop b{color:var(--navy);display:block;font-size:14.5px}
 .thumbrow{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--muted)}
@@ -77,7 +78,7 @@ input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(3
     <div class="tabs"><button type="button" class="on" data-mode="ask">Answer a few questions</button><button type="button" data-mode="upload">Redesign my poster</button></div>
     <div id="uploadBox" hidden>
       <div class="drop" id="oldDrop"><b>Drop your current poster</b>We read the details and redesign it.<input type="file" id="oldFile" accept="image/*" hidden></div>
-      <div class="note" id="oldNote">Reading posters turns on soon. For now, fill in the details below and we'll lay it out.</div>
+      <div class="note" id="oldNote">We pull the details from your old poster. Check them, then download the new one.</div>
     </div>
     <label for="f-title">Event name</label>
     <textarea id="f-title" rows="2" maxlength="60" placeholder="Winter Belt Promotion">Winter Belt Promotion</textarea>
@@ -259,9 +260,25 @@ input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(3
     try { state.photo = await readImage(f, 1600); $('photoThumb').src = state.photo; $('photoRow').hidden = false; $('photoDrop').hidden = true; renderAll(); } catch (e) { alert('That file could not be read. Try a JPG or PNG.'); }
   });
   $('photoClear').onclick = () => { state.photo = null; $('photoRow').hidden = true; $('photoDrop').hidden = false; $('photoFile').value = ''; renderAll(); };
+  // Redesign: send the old poster (downsized on the device) to the poster reader and fill the form
+  const READER = 'https://tiefkbutqnrttpdcsmiy.supabase.co/functions/v1/poster-extract';
+  const say = (t) => { $('oldNote').textContent = t; };
   dropZone($('oldDrop'), $('oldFile'), async (f) => {
-    // Hook for the poster reader (supabase/functions/poster-extract). Until it is live, keep the old poster on the device only.
-    try { await readImage(f, 1400); $('oldNote').textContent = 'Got it. Reading posters turns on soon, so please check the details below.'; } catch (e) { alert('That file could not be read. Try a JPG or PNG.'); }
+    let img;
+    try { img = await readImage(f, 1400); } catch (e) { return say('That file could not be read. Try a JPG or PNG.'); }
+    say('Reading your poster...'); $('oldDrop').classList.add('busy');
+    try {
+      const r = await fetch(READER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: img }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.fields) return say(j.error || 'Could not read that poster. Fill in the details below.');
+      const F = j.fields;
+      for (const [k, id] of [['title', 'f-title'], ['kicker', 'f-kicker'], ['host', 'f-host'], ['date', 'f-date'], ['time', 'f-time'], ['address', 'f-address'], ['note', 'f-note'], ['link', 'f-link']]) $(id).value = F[k] || '';
+      const btn = j.style && [...stylesEl.children].find((x) => x.dataset.k === j.style);
+      if (btn) btn.click();
+      renderAll();
+      say('Done. Check the details below, then pick a style and color.');
+    } catch (e) { say('Could not reach the poster reader. Fill in the details below.'); }
+    finally { $('oldDrop').classList.remove('busy'); }
   });
 
   // export: the poster's own DOM, fonts inlined, drawn through an SVG foreignObject
