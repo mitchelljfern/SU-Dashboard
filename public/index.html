@@ -220,6 +220,10 @@
     @media (max-width:560px){ .su-ovchip,.su-ovsub{display:none !important} }
     .su-ovseg{scrollbar-width:none}.su-ovseg::-webkit-scrollbar{display:none}
     @media (max-width:860px){ .su-ovtiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} }
+    .su-gotiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .su-gokpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+    @media (max-width:1150px){ .su-gotiles{grid-template-columns:repeat(2,minmax(0,1fr))} }
+    @media (max-width:700px){ .su-gotiles{grid-template-columns:minmax(0,1fr);gap:10px} .su-gokpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} }
     @media (max-width:560px){ .su-ovtiles>button{padding:9px 12px 9px 9px !important;gap:9px !important} .su-ovtiles>button>span:nth-child(2)>span:nth-child(2){display:none} .su-ovtiles>button>span:nth-child(2)>span:first-child{white-space:normal !important;font-size:12px !important;line-height:1.2} .su-ovtiles>button>span:last-child{font-size:22px !important} }
     /* The menu is a panel that floats over the page rather than a column
        welded to its edge: inset on every side, rounded, with a shadow. */
@@ -5923,6 +5927,137 @@
         </div>
       </sc-if>
 
+      <sc-if value="{{ secGrowth }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="font-size:13.5px;color:var(--text-muted);line-height:1.55;max-width:760px">How Social Upgrades is finding new customers, last 30 days. Email, leads and content are live. Ads, social and SEO come from the daily sync with Meta, Metricool and Ahrefs.</div>
+          <sc-if value="{{ gAnyStale }}" hint-placeholder-val="{{ false }}">
+            <div style="background:rgba(214,143,46,.10);border:1px solid rgba(214,143,46,.35);border-radius:12px;padding:10px 14px;font-size:13px;color:#7a4f12">One or more synced channels have not updated in over a day. The numbers shown are the last ones the sync saw.</div>
+          </sc-if>
+          <div class="su-gotiles">
+            <sc-for list="{{ gTiles }}" as="t" hint-placeholder-count="6">
+              <div style="background:var(--surface-card);border:1px solid var(--border-card);border-radius:18px;box-shadow:0 1px 2px rgba(15,22,51,.04);padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                  <span style="{{ t.chip }}"><span style="{{ t.icon }}"></span></span>
+                  <span style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px">
+                    <span style="font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--navy)">{{ t.title }}</span>
+                    <span style="{{ t.statusStyle }}">{{ t.statusText }}</span>
+                  </span>
+                </div>
+                <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
+                  <span style="font-family:var(--font-display);font-weight:800;font-size:32px;line-height:1;color:var(--navy)">{{ t.big }}</span>
+                  <span style="font-size:13px;color:var(--text-muted)">{{ t.bigLabel }}</span>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+                  <sc-for list="{{ t.kpis }}" as="k" hint-placeholder-count="3">
+                    <div style="display:flex;flex-direction:column;gap:2px;min-width:0;background:var(--gray-100);border-radius:10px;padding:8px 10px">
+                      <span style="font-weight:700;font-size:15px;line-height:1.2;color:var(--navy);overflow-wrap:anywhere">{{ k.value }}</span>
+                      <span style="font-size:11px;color:var(--text-muted);line-height:1.25">{{ k.label }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ t.hasBars }}" hint-placeholder-val="{{ true }}">
+                  <div title="{{ t.barsLabel }}" style="display:flex;align-items:flex-end;gap:2px;height:40px">
+                    <sc-for list="{{ t.bars }}" as="b" hint-placeholder-count="30"><span title="{{ b.tip }}" style="{{ b.style }}"></span></sc-for>
+                  </div>
+                </sc-if>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;border-top:1px solid var(--border-hairline);padding-top:10px">
+                  <span style="font-size:11.5px;color:var(--text-muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ t.foot }}</span>
+                  <button onClick="{{ t.open }}" style="flex:none;background:var(--navy);color:#fff;border:none;border-radius:10px;padding:8px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--font-body)">{{ t.openLabel }}</button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ secChannels }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <button onClick="{{ gBack }}" style="background:transparent;border:1px solid var(--ink-40);color:var(--navy);border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--font-body)">Growth overview</button>
+            <div style="display:flex;gap:2px;background:var(--gray-100);border-radius:12px;padding:3px;overflow-x:auto;max-width:100%">
+              <sc-for list="{{ gTabs }}" as="g" hint-placeholder-count="4"><button onClick="{{ g.select }}" style="{{ g.style }}">{{ g.label }}</button></sc-for>
+            </div>
+          </div>
+          <div style="background:var(--surface-card);border:1px solid var(--border-card);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:16px;min-width:0">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <span style="{{ gD.chip }}"><span style="{{ gD.icon }}"></span></span>
+              <div style="flex:1;min-width:180px">
+                <div style="font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--navy)">{{ gD.title }}</div>
+                <div style="font-size:12.5px;color:var(--text-muted)">{{ gD.source }} · {{ gD.period }} · {{ gD.synced }}</div>
+              </div>
+              <span style="{{ gD.statusStyle }}">{{ gD.statusText }}</span>
+            </div>
+            <sc-if value="{{ gD.missing }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:13.5px;color:var(--text-muted);line-height:1.55">Nothing has been synced for this channel yet. The daily Growth Sync writes it here once it has run.</div>
+            </sc-if>
+            <sc-if value="{{ gD.stale }}" hint-placeholder-val="{{ false }}">
+              <div style="background:rgba(214,143,46,.10);border:1px solid rgba(214,143,46,.35);border-radius:12px;padding:10px 14px;font-size:13px;color:#7a4f12">This has not synced in over a day, so these are the last numbers it saw.</div>
+            </sc-if>
+            <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
+              <span style="font-family:var(--font-display);font-weight:800;font-size:38px;line-height:1;color:var(--navy)">{{ gD.big }}</span>
+              <span style="font-size:13.5px;color:var(--text-muted)">{{ gD.bigLabel }}</span>
+            </div>
+            <div class="su-gokpis">
+              <sc-for list="{{ gD.kpis }}" as="k" hint-placeholder-count="6">
+                <div style="display:flex;flex-direction:column;gap:3px;min-width:0;border:1px solid var(--border-card);border-radius:12px;padding:12px 14px">
+                  <span style="font-size:11.5px;font-weight:600;color:var(--text-muted)">{{ k.label }}</span>
+                  <span style="font-family:var(--font-display);font-weight:800;font-size:22px;line-height:1.1;color:var(--navy)">{{ k.value }}</span>
+                  <sc-if value="{{ k.hasNote }}" hint-placeholder-val="{{ true }}"><span style="font-size:11.5px;color:var(--text-muted);line-height:1.35">{{ k.note }}</span></sc-if>
+                </div>
+              </sc-for>
+            </div>
+            <sc-if value="{{ gD.hasBars }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div style="font-size:12.5px;font-weight:700;color:var(--navy)">{{ gD.barsLabel }}</div>
+                <div style="display:flex;align-items:flex-end;gap:3px;height:110px">
+                  <sc-for list="{{ gD.bars }}" as="b" hint-placeholder-count="30"><span title="{{ b.tip }}" style="{{ b.style }}"></span></sc-for>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)"><span>{{ gD.barsFrom }}</span><span>{{ gD.barsTo }}</span></div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ gD.hasExtra }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="font-size:12.5px;font-weight:700;color:var(--navy)">Emails sent through Resend</div>
+                <div class="su-gokpis">
+                  <sc-for list="{{ gD.extraKpis }}" as="k" hint-placeholder-count="4">
+                    <div style="display:flex;flex-direction:column;gap:3px;min-width:0;border:1px solid var(--border-card);border-radius:12px;padding:12px 14px">
+                      <span style="font-size:11.5px;font-weight:600;color:var(--text-muted)">{{ k.label }}</span>
+                      <span style="font-family:var(--font-display);font-weight:800;font-size:22px;line-height:1.1;color:var(--navy)">{{ k.value }}</span>
+                      <sc-if value="{{ k.hasNote }}" hint-placeholder-val="{{ true }}"><span style="font-size:11.5px;color:var(--text-muted);line-height:1.35">{{ k.note }}</span></sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+          <sc-for list="{{ gD.sections }}" as="s" hint-placeholder-count="2">
+            <div style="background:var(--surface-card);border:1px solid var(--border-card);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0">
+              <div style="font-family:var(--font-display);font-weight:700;font-size:14px;color:var(--navy)">{{ s.title }}</div>
+              <sc-if value="{{ s.hasNote }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;color:var(--text-muted);line-height:1.5">{{ s.note }}</div></sc-if>
+              <sc-if value="{{ s.empty }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:var(--text-muted)">Nothing here yet.</div></sc-if>
+              <div style="overflow-x:auto">
+                <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:520px">
+                  <thead><tr><sc-for list="{{ s.cols }}" as="c" hint-placeholder-count="5"><th style="text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);padding:6px 10px;border-bottom:1px solid var(--border-hairline);white-space:nowrap">{{ c.c }}</th></sc-for></tr></thead>
+                  <tbody>
+                    <sc-for list="{{ s.rows }}" as="r" hint-placeholder-count="4"><tr><sc-for list="{{ r.cells }}" as="x" hint-placeholder-count="5"><td style="padding:8px 10px;border-bottom:1px solid var(--border-hairline);color:var(--navy);vertical-align:top">{{ x.v }}</td></sc-for></tr></sc-for>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ gD.hasNotes }}" hint-placeholder-val="{{ true }}">
+            <div style="background:var(--surface-card);border:1px solid var(--border-card);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:8px">
+              <div style="font-family:var(--font-display);font-weight:700;font-size:14px;color:var(--navy)">What the numbers say</div>
+              <sc-for list="{{ gD.notes }}" as="n" hint-placeholder-count="3"><div style="font-size:13.5px;color:var(--text-body);line-height:1.55">{{ n.t }}</div></sc-for>
+            </div>
+          </sc-if>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <sc-if value="{{ gD.hasJump }}" hint-placeholder-val="{{ false }}"><button onClick="{{ gD.jumpOpen }}" style="background:var(--navy);color:#fff;border:none;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font-body)">{{ gD.jumpLabel }}</button></sc-if>
+            <sc-for list="{{ gD.links }}" as="l" hint-placeholder-count="2"><a href="{{ l.url }}" target="_blank" rel="noopener noreferrer" style="border:1px solid var(--ink-40);color:var(--navy);border-radius:10px;padding:8px 13px;font-size:13px;text-decoration:none">{{ l.label }}</a></sc-for>
+          </div>
+        </div>
+      </sc-if>
+
       <sc-if value="{{ secChatbot }}" hint-placeholder-val="{{ false }}">
 
         <sc-if value="{{ cbLocked }}" hint-placeholder-val="{{ false }}">
@@ -6990,6 +7125,165 @@ class Component extends DCLogic {
     });
     return {secTrials:true, trialTiles:tiles, trialRows:rows, trialEmpty:!rows.length,
       trialEmptyText: all.length? 'Nothing in this view.' : 'No free trials yet. They show up here the moment someone checks out.'};
+  }
+  // Growth: one screen for how Social Upgrades itself is finding customers,
+  // and a details page per channel behind it.
+  // Two kinds of numbers live here. Live ones are counted in the browser from
+  // what the dashboard already loads: outbound email (lead_emails), the lead
+  // list and free trials (leads) and our own Content Map (strategy rows with no
+  // client). Synced ones are content_stats rows of kind 'growth', one per
+  // channel (id growth:<channel>), written by the daily Growth Sync task from
+  // Meta Ads, Metricool, Resend and Ahrefs. The browser holds no token for any
+  // of those, so a synced tile always says when it was last synced.
+  // A synced row's data: {kind:'growth', channel, title, source, period,
+  //   syncedAt, status:{tone,text}, headline:{value,label},
+  //   kpis:[{label,value,note}], series:{label,prefix,points:[{d,v}]},
+  //   sections:[{title,note,cols[],rows[[]]}], notes[], links:[{label,url}]}
+  // tone is good | warn | bad | neutral. The first three kpis go on the tile.
+  growthVals(ctx){
+    const {isTeam, sectionNow, D, ico, openSection} = ctx;
+    const S=this.state;
+    const onOv = isTeam && sectionNow==='growth', onCh = isTeam && sectionNow==='channels';
+    if(!onOv && !onCh) return {secGrowth:false, secChannels:false};
+    const DAY=864e5, now=Date.now(), since=now-30*DAY, prevSince=now-60*DAY;
+    const t0=new Date(); t0.setHours(0,0,0,0); const today0=t0.getTime();
+    const snaps={};
+    (D.content_stats||[]).filter(r=>r.kind==='growth'&&!r.clientId).forEach(r=>{ snaps[r.channel]=r; });
+    const fmtN=n=>Number(n||0).toLocaleString('en-US');
+    const pct=(a,b)=>b? (Math.round(a/b*1000)/10)+'%' : '0%';
+    const when=ms=>ms? new Date(Number(ms)).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) : '';
+    const atMs=v=>{ if(typeof v==='number') return v; const t=Date.parse(v||''); return isNaN(t)?0:t; };
+    const ymdMs=s=>{ if(!s) return 0; const t=Date.parse(String(s).slice(0,10)+'T12:00:00'); return isNaN(t)?0:t; };
+    const TONE={good:'green',warn:'amber',bad:'red',neutral:'gray'};
+    const tint=(hex,a)=>{ const n=parseInt(hex.slice(1),16); return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'; };
+    // Thirty little bars. Height is relative to the busiest day.
+    const barsOf=(points,col,prefix,h)=>{ const pts=(points||[]).slice(-30); const max=pts.reduce((m,p)=>Math.max(m,Number(p.v)||0),0)||1;
+      return pts.map(p=>{ const v=Number(p.v)||0; const d=new Date(ymdMs(p.d)||Date.now());
+        return {tip:d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+': '+(prefix||'')+fmtN(Math.round(v*100)/100),
+          style:{flex:'1 1 0',minWidth:0,height:Math.max(v>0?3:1,Math.round(v/max*(h||44)))+'px',background:v>0?col:'var(--border-card)',borderRadius:2}}; }); };
+    const dayPoints=fn=>{ const pts=[]; for(let i=29;i>=0;i--){ const st=today0-i*DAY; pts.push({d:new Date(st+12*36e5).toISOString().slice(0,10),v:fn(st,st+DAY)}); } return pts; };
+
+    // ----- live: outbound email -----
+    const em=D.lead_emails||[];
+    const isBounce=e=>!!e.bounce && e.bounce!=='false';
+    const isReply=e=>e.direction==='in' && !isBounce(e) && !e.autoReply;
+    const emIn=(a,b)=>em.filter(e=>{ const t=atMs(e.at)||Number(e.ts)||0; return t>=a && t<b; });
+    const emStats=(a,b)=>{ const xs=emIn(a,b); const out=xs.filter(e=>e.direction==='out');
+      return {sent:out.length, people:new Set(out.map(e=>e.leadId||e.to)).size,
+        bounces:xs.filter(e=>e.direction==='in'&&isBounce(e)).length, replies:xs.filter(isReply).length}; };
+    const e30=emStats(since,now), ePrev=emStats(prevSince,since);
+    const emPts=dayPoints((a,b)=>emIn(a,b).filter(e=>e.direction==='out').length);
+    const delta=(a,b,unit)=>{ if(!b && !a) return ''; const d=a-b; return (d>=0?'+':'')+fmtN(d)+(unit?' '+unit:'')+' vs the 30 days before'; };
+    const leads=D.leads||[];
+    const leadName=id=>{ const l=leads.find(x=>x.id===id); return l? (l.name||l.company||l.email||'Lead') : 'Lead'; };
+    const emailTone = e30.replies>0 ? 'good' : e30.sent>0 ? 'warn' : 'neutral';
+    const emailLive = {
+      channel:'email', title:'Email', source:'Outbound email (live)', live:true,
+      status:{tone:emailTone, text: e30.replies? fmtN(e30.replies)+(e30.replies===1?' reply':' replies')+' in 30 days' : e30.sent? 'No replies in 30 days' : 'Nothing sent in 30 days'},
+      headline:{value:fmtN(e30.sent), label:'outbound emails sent'},
+      kpis:[{label:'Reply rate',value:pct(e30.replies,e30.people),note:fmtN(e30.replies)+' of '+fmtN(e30.people)+' businesses'},
+            {label:'Bounce rate',value:pct(e30.bounces,e30.sent),note:fmtN(e30.bounces)+' bounced'},
+            {label:'Businesses emailed',value:fmtN(e30.people),note:delta(e30.people,ePrev.people,'')}],
+      series:{label:'Outbound emails sent per day',prefix:'',points:emPts}};
+
+    // ----- live: pipeline -----
+    const trials=leads.filter(l=>l.source==='trial'&&l.stage!=='test');
+    const trialsIn=(a,b)=>trials.filter(t=>{ const ts=atMs(t.trialStartedAt)||Number(t.ts)||0; return ts>=a&&ts<b; }).length;
+    const tr30=trialsIn(since,now), trPrev=trialsIn(prevSince,since);
+    const outbound=leads.filter(l=>l.source!=='trial');
+    const waiting=outbound.filter(l=>l.stage==='replied').length;
+    const ready=outbound.filter(l=>l.stage==='researched'||l.stage==='new'||l.stage==='drafted').length;
+    const pipeTone = tr30>0 ? 'good' : waiting>0 ? 'warn' : 'bad';
+    const pipeline = {
+      channel:'pipeline', title:'Leads and trials', source:'Leads and Free Trials (live)', live:true,
+      status:{tone:pipeTone, text: tr30? fmtN(tr30)+' trial'+(tr30===1?'':'s')+' started' : waiting? fmtN(waiting)+' repl'+(waiting===1?'y':'ies')+' waiting on you' : 'No trials yet'},
+      headline:{value:fmtN(tr30), label:'free trials started'},
+      kpis:[{label:'Replies to answer',value:fmtN(waiting),note:'On the Leads board'},
+            {label:'Outbound replies',value:fmtN(e30.replies),note:'Last 30 days'},
+            {label:'Ready to email',value:fmtN(ready),note:'Researched, not sent'}],
+      series:{label:'Free trials started per day',prefix:'',points:dayPoints((a,b)=>trialsIn(a,b))}};
+    if(trPrev) pipeline.kpis[1].note='Trials 30 days before: '+fmtN(trPrev);
+
+    // ----- live: content output (our own Content Map) -----
+    const ST_LEGACY={drafting:'approved',published:'posted',sent:'posted'};
+    const stOf=x=>{ const st=(x&&x.status)||'idea'; return ((x&&x.channel)!=='ads'&&ST_LEGACY[st])||st; };
+    const own=(D.strategy||[]).filter(x=>!x.clientId && !(x.archived&&x.archived.at));
+    const postedAt=x=>ymdMs(x.scheduledFor)||atMs(x.metricool&&x.metricool.publishedAt)||0;
+    const postedIn=(ch,a,b)=>own.filter(x=>x.channel===ch&&stOf(x)==='posted'&&postedAt(x)>=a&&postedAt(x)<b).length;
+    const blog30=postedIn('blog',since,now+DAY), social30=postedIn('social',since,now+DAY);
+    const ideasN=own.filter(x=>stOf(x)==='idea').length;
+    const upcoming=own.filter(x=>stOf(x)==='scheduled'||stOf(x)==='approved').length;
+    const content = {
+      channel:'content', title:'Content output', source:'Content Map (live)', live:true,
+      status:{tone: blog30>0? 'good' : 'warn', text: blog30? fmtN(blog30)+' blog post'+(blog30===1?'':'s')+' this month' : 'No blog posts in 30 days'},
+      headline:{value:fmtN(blog30+social30), label:'pieces published'},
+      kpis:[{label:'Blog posts',value:fmtN(blog30),note:'Last 30 days'},
+            {label:'Social posts',value:fmtN(social30),note:'Last 30 days'},
+            {label:'Scheduled or approved',value:fmtN(upcoming),note:fmtN(ideasN)+' ideas waiting'}],
+      series:{label:'Pieces published per day',prefix:'',points:dayPoints((a,b)=>own.filter(x=>stOf(x)==='posted'&&postedAt(x)>=a&&postedAt(x)<b).length)}};
+
+    // ----- synced channels -----
+    const META={ads:{title:'Paid ads',source:'Meta Ads',icon:'target',col:'#2E3FD6'},
+      social:{title:'Social media',source:'Metricool',icon:'users',col:'#8A6FE0'},
+      seo:{title:'SEO',source:'Ahrefs and Google',icon:'search',col:'#189D99'},
+      email:{title:'Email',source:'Outbound email',icon:'send',col:'#1FB264'},
+      pipeline:{title:'Leads and trials',source:'Leads',icon:'zap',col:'#E0A12B'},
+      content:{title:'Content output',source:'Content Map',icon:'cal',col:'#D8564E'}};
+    const synced=ch=>{ const r=snaps[ch]; if(!r) return {channel:ch, title:META[ch].title, source:META[ch].source, missing:true,
+        status:{tone:'neutral',text:'Not synced yet'}, headline:{value:'?',label:'waiting on the first sync'}, kpis:[], series:{points:[]}};
+      return Object.assign({},r,{title:r.title||META[ch].title, source:r.source||META[ch].source}); };
+    const cards={ads:synced('ads'), email:emailLive, social:synced('social'), seo:synced('seo'), pipeline, content};
+    const DEST={ads:['channels','ads'],email:['channels','email'],social:['channels','social'],seo:['channels','seo'],pipeline:['leads',null],content:['content',null]};
+    const go=ch=>()=>{ const [sec,tab]=DEST[ch]; this.setState(Object.assign({section:sec,notifOpen:false,moreOpen:false},tab?{gChan:tab}:{})); };
+    const OPEN_LABEL={ads:'Ad details',email:'Email details',social:'Social details',seo:'SEO details',pipeline:'Open Leads',content:'Open Content Map'};
+    const syncedLabel=c=> c.live? 'Live' : c.missing? 'Not synced yet' : 'Synced '+when(c.syncedAt||c.ts);
+    const stale=c=> !c.live && !c.missing && (now-(Number(c.syncedAt)||Number(c.ts)||0))>36*36e5;
+    const tiles=['ads','email','social','seo','pipeline','content'].map(ch=>{ const c=cards[ch], m=META[ch];
+      return {title:c.title, statusText:c.status&&c.status.text||'', statusStyle:this.badge(TONE[(c.status&&c.status.tone)||'neutral']),
+        big:c.headline&&c.headline.value, bigLabel:c.headline&&c.headline.label,
+        kpis:(c.kpis||[]).slice(0,3).map(k=>({label:k.label, value:k.value})),
+        bars:barsOf(c.series&&c.series.points, m.col, c.series&&c.series.prefix, 40), hasBars:!!(c.series&&c.series.points&&c.series.points.length),
+        barsLabel:(c.series&&c.series.label)||'',
+        foot:[c.period||'Last 30 days', syncedLabel(c)].join(' · '), stale:stale(c),
+        chip:{width:36,height:36,flex:'none',borderRadius:11,display:'flex',alignItems:'center',justifyContent:'center',background:tint(m.col,.13),color:m.col},
+        icon:ico(m.icon,18), open:go(ch), openLabel:OPEN_LABEL[ch]}; });
+
+    // ----- channel details -----
+    const tab=['ads','email','social','seo'].indexOf(S.gChan)>=0 ? S.gChan : 'ads';
+    const segBtn=on=>({background:on?'var(--surface-card)':'transparent',color:on?'var(--navy)':'var(--text-muted)',border:'none',borderRadius:10,padding:'7px 14px',fontSize:13,fontWeight:700,cursor:'pointer',fontFamily:'var(--font-body)',boxShadow:on?'0 1px 3px rgba(15,22,51,.14)':'none',whiteSpace:'nowrap'});
+    const chTabs=['ads','email','social','seo'].map(k=>({label:META[k].title, style:segBtn(tab===k), select:()=>this.setState({gChan:k})}));
+    const sectionOf=s=>({title:s.title||'', note:s.note||'', hasNote:!!s.note, cols:(s.cols||[]).map(c=>({c})),
+      rows:(s.rows||[]).map(r=>({cells:(r||[]).map(v=>({v:v===null||v===undefined?'':String(v)}))})), empty:!(s.rows||[]).length});
+    let dsrc;
+    if(tab==='email'){
+      const resend=snaps.email;
+      const recent=em.filter(isReply).sort((a,b)=>(atMs(b.at)||0)-(atMs(a.at)||0)).slice(0,10)
+        .map(e=>[new Date(atMs(e.at)).toLocaleDateString('en-US',{month:'short',day:'numeric'}), leadName(e.leadId), e.subject||'']);
+      const byTouch={}; emIn(since,now).filter(e=>e.direction==='out').forEach(e=>{ const k=e.touch? 'Email '+e.touch : 'Untagged'; byTouch[k]=(byTouch[k]||0)+1; });
+      dsrc=Object.assign({},emailLive,{
+        period:'Last 30 days', kpis:emailLive.kpis.concat([{label:'Replies',value:fmtN(e30.replies),note:delta(e30.replies,ePrev.replies,'')},{label:'Bounces',value:fmtN(e30.bounces),note:''},{label:'Sent, 30 days before',value:fmtN(ePrev.sent),note:''}]),
+        sections:[{title:'Latest replies',note:'Real replies only. Bounces and auto-replies are left out.',cols:['Date','Lead','Subject'],rows:recent},
+          {title:'Sends by step in the sequence',cols:['Step','Sent'],rows:Object.keys(byTouch).sort().map(k=>[k,fmtN(byTouch[k])])}]
+          .concat(resend? (resend.sections||[]) : []),
+        notes:(resend&&resend.notes)||[], links:(resend&&resend.links)||[], resendKpis:resend? (resend.kpis||[]) : []});
+    } else dsrc=cards[tab];
+    const m=META[tab];
+    const detail={title:dsrc.title, source:dsrc.source, synced:syncedLabel(dsrc), period:dsrc.period||'Last 30 days', missing:!!dsrc.missing, stale:stale(dsrc),
+      statusText:dsrc.status&&dsrc.status.text||'', statusStyle:this.badge(TONE[(dsrc.status&&dsrc.status.tone)||'neutral']),
+      big:dsrc.headline&&dsrc.headline.value, bigLabel:dsrc.headline&&dsrc.headline.label,
+      kpis:(dsrc.kpis||[]).map(k=>({label:k.label,value:k.value,note:k.note||'',hasNote:!!k.note})),
+      extraKpis:(dsrc.resendKpis||[]).map(k=>({label:k.label,value:k.value,note:k.note||'',hasNote:!!k.note})), hasExtra:!!(dsrc.resendKpis&&dsrc.resendKpis.length),
+      bars:barsOf(dsrc.series&&dsrc.series.points, m.col, dsrc.series&&dsrc.series.prefix, 110), hasBars:!!(dsrc.series&&dsrc.series.points&&dsrc.series.points.length),
+      barsLabel:(dsrc.series&&dsrc.series.label)||'',
+      barsFrom:(()=>{ const p=(dsrc.series&&dsrc.series.points)||[]; return p.length? new Date(ymdMs(p[Math.max(0,p.length-30)].d)).toLocaleDateString('en-US',{month:'short',day:'numeric'}) : ''; })(),
+      barsTo:(()=>{ const p=(dsrc.series&&dsrc.series.points)||[]; return p.length? new Date(ymdMs(p[p.length-1].d)).toLocaleDateString('en-US',{month:'short',day:'numeric'}) : ''; })(),
+      sections:(dsrc.sections||[]).map(sectionOf), notes:(dsrc.notes||[]).map(t=>({t})), hasNotes:!!(dsrc.notes&&dsrc.notes.length),
+      links:(dsrc.links||[]).filter(l=>/^https?:\/\//.test(l.url||'')).map(l=>({label:l.label,url:l.url})), hasLinks:!!(dsrc.links&&dsrc.links.length),
+      chip:{width:42,height:42,flex:'none',borderRadius:13,display:'flex',alignItems:'center',justifyContent:'center',background:tint(m.col,.13),color:m.col}, icon:ico(m.icon,20),
+      jump: tab==='email'? {label:'Open Leads',open:openSection('leads')} : tab==='social'? {label:'Open Content Map',open:openSection('content')} : null};
+    detail.hasJump=!!detail.jump; detail.jumpLabel=detail.jump?detail.jump.label:''; detail.jumpOpen=detail.jump?detail.jump.open:(()=>{});
+    return {secGrowth:onOv, secChannels:onCh, gTiles:tiles, gTabs:chTabs, gD:detail, gBack:openSection('growth'),
+      gAnyStale:tiles.some(t=>t.stale)};
   }
   chatbotVals(ctx){
     const {isTeam, client, sectionNow, D0, portalBizs, curBiz, bizList, me,
@@ -9064,7 +9358,7 @@ class Component extends DCLogic {
       ['g-work','Work',[['board','Workboard'],['todos','To-Dos'],['time','Hours'],['workreports','Reports']]],
       ['messages','Messages'],
       ['g-clients','Clients',[['clients','All Clients'],['brand','Brand Kits'],['chatbot','AI Chatbots'],['reports','Reports'],['siteleads','Website Leads'],['shows','Shows'],['invoicing','Invoicing']]],
-      ['g-growth','Growth',[['leads','Leads'],['trials','Free Trials'],['content','Content Map']]],
+      ['g-growth','Growth',[['growth','Overview'],['channels','Channel Details'],['leads','Leads'],['trials','Free Trials'],['content','Content Map']]],
       ['g-team','Team',[['activity','Activity Log'],['team','People'],['payments','Team Pay']]]
     ].map(([id,label,kids])=> kids ? [id,label,kids.filter(([k])=>k!=='invoicing'||canBilling)] : [id,label]);
     const teamGroupOf = sid => TEAM_TREE.find(([,,kids])=>kids&&kids.some(([k])=>k===sid)) || null;
@@ -9266,7 +9560,7 @@ class Component extends DCLogic {
     const ICON_FOR = isTeam
       ? {overview:'home','g-work':'work',board:'board',todos:'check',time:'clock',workreports:'chart',messages:'msg',
          'g-clients':'building',clients:'users',brand:'drop',chatbot:'bot',reports:'chart',siteleads:'inbox',shows:'play',invoicing:'card',
-         'g-growth':'trend',leads:'target',trials:'zap',content:'cal','g-team':'users',activity:'pulse',team:'user',payments:'dollar'}
+         'g-growth':'trend',growth:'chart',channels:'pulse',leads:'target',trials:'zap',content:'cal','g-team':'users',activity:'pulse',team:'user',payments:'dollar'}
       : {home:'home',shows:'play',siteleads:'target','g-work':'work',updates:'bell',requests:'inbox',todos:'check',messages:'msg',
          'g-growth':'trend',strategy:'cal',reports:'chart',chatbot:'bot','g-brand':'drop',brand:'drop',files:'folder',
          'g-account':'user',team:'users',billing:'card'};
@@ -9313,7 +9607,7 @@ class Component extends DCLogic {
       icoCollapse:ico('panel',16), icoExpand:ico('panel',18), icoOut:ico('out',18), icoBack:ico('back',18), icoCall:ico('phone',18), icoMore:ico('more',18),
       toggleNav:()=>this.setState(s2=>{ const v=!s2.navMin; try{ localStorage.setItem('su_nav_min',v?'1':'0'); }catch(e){} return {navMin:v}; })};
     const headings = isTeam
-      ? {overview:['Internal Dashboard','Overview'],board:['Internal Dashboard','Workboard'],clients:['Internal Dashboard','All Clients'],leads:['Internal Dashboard','Leads'],trials:['Growth','Free Trials'],activity:['Team','Activity Log'],content:['Internal Dashboard','Content Map'],requests:['Internal Dashboard','Requests'],todos:['Internal Dashboard','To-Dos'],messages:['Internal Dashboard','Messages'],time:['Internal Dashboard','Hours'],workreports:['Internal Dashboard','Reports'],reports:['Internal Dashboard','Reports'],shows:['Internal Dashboard','Shows · Slipstream'],invoicing:['Internal Dashboard','Invoicing'],payments:['Internal Dashboard','Team Pay'],team:['Internal Dashboard','People']}
+      ? {overview:['Internal Dashboard','Overview'],board:['Internal Dashboard','Workboard'],clients:['Internal Dashboard','All Clients'],leads:['Internal Dashboard','Leads'],trials:['Growth','Free Trials'],growth:['Growth','Overview'],channels:['Growth','Channel Details'],activity:['Team','Activity Log'],content:['Internal Dashboard','Content Map'],requests:['Internal Dashboard','Requests'],todos:['Internal Dashboard','To-Dos'],messages:['Internal Dashboard','Messages'],time:['Internal Dashboard','Hours'],workreports:['Internal Dashboard','Reports'],reports:['Internal Dashboard','Reports'],shows:['Internal Dashboard','Shows · Slipstream'],invoicing:['Internal Dashboard','Invoicing'],payments:['Internal Dashboard','Team Pay'],team:['Internal Dashboard','People']}
       : {home:[client.name,'Dashboard'],updates:[client.name,'Latest Updates'],requests:[client.name,'Requests'],todos:[client.name,client.name+' To-Dos'],strategy:[client.name,'Content Map · '+chan.label],messages:[client.name,'Messages'],schedule:[client.name,'Meet with Social Upgrades'],files:[client.name,'Files & Content'],team:[client.name,'Team'],reports:[client.name,'Reports'],billing:[client.name,'Billing'],shows:[client.name,'Shows']};
     headings.brand = isTeam ? ['Clients','Brand Kits'] : ['Logos · Colors · Rules','Brand Kit'];
     headings.siteleads = isTeam ? ['Clients','Website Leads'] : [client.name,'Leads'];
@@ -10507,7 +10801,7 @@ class Component extends DCLogic {
         countStyle:{fontSize:11,fontWeight:700,color:'var(--navy)',background:'color-mix(in srgb, '+accent+' 22%, var(--surface-card))',borderRadius:999,padding:'1px 8px',minWidth:22,textAlign:'center'}}; });
     // Metricool, as the daily agent last saw it. The browser holds no token;
     // it shows what the agent wrote to content_stats, one row per brand/kind.
-    const statsScoped=(D.content_stats||[]).filter(r=>inScope(r.clientId));
+    const statsScoped=(D.content_stats||[]).filter(r=>r.kind!=='growth'&&inScope(r.clientId));
     const mcByBrand={};
     statsScoped.forEach(r=>{ const k=String(r.brandId||r.clientId||'su');
       (mcByBrand[k]=mcByBrand[k]||{label:r.brandLabel||brandLabel(r.clientId),clientId:r.clientId||'',rows:[]}).rows.push(r); });
@@ -13429,6 +13723,7 @@ class Component extends DCLogic {
     const cbv = this.chatbotVals({isTeam, client, sectionNow, D0, portalBizs, curBiz, bizList, me,
       saveCsv, copyFallback, downloadFile, startUploads, takeFiles, clientColor});
     const trv = this.trialsVals({isTeam, sectionNow, D, copyText});
+    const grv = this.growthVals({isTeam, sectionNow, D, ico, openSection});
     return {
       ...leadVals,
       ...shv,
@@ -13437,6 +13732,7 @@ class Component extends DCLogic {
       openActivityLog:openSection('activity'),
       ...cbv,
       ...trv,
+      ...grv,
       isTeam, isClient:!isTeam, clients:D.clients, viewClient:S.viewClient, portalName:curBiz? curBiz.name : client.name,
       // Umbrella accounts (e.g. Double Ops + Bravo Boxing) list every business
       // they cover, so one login serves the whole group.
