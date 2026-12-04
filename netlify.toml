@@ -16,6 +16,14 @@
   status = 200
   force = true
 
+# Free event poster tool (public, no login yet). Static page in public/poster/.
+# Only the bare path is rewritten so its fonts, scripts and vendor files still load. Must stay above the SPA catch-all.
+[[redirects]]
+  from = "/poster"
+  to = "/poster/index.html"
+  status = 200
+  force = true
+
 # Single-page app: the whole hub lives in index.html and routes in-memory.
 [[redirects]]
   from = "/*"
