@@ -44,8 +44,8 @@ const Fields = z.object({
   note: z.string().describe("The single most useful extra detail, max 44 characters, e.g. Free entry, All ages, Tickets $15. Empty if nothing useful."),
   link: z.string().describe("Website or ticket URL starting with https:// if shown, otherwise empty"),
   details: z.array(z.string()).describe("Every other useful detail, one short line each, max 12 lines of 60 characters. Schedule lines start with the time, e.g. 10:30 AM Kids belts. Then prices, what to bring, parking, age limits. Skip anything already in another field."),
-  style: z.enum(["cards", "gig", "editorial", "night", "community", "ceremony", "arena"]).describe(
-    "Best preset: gig for concerts and bands, night for parties and late events, editorial for talks and launches, community for markets and family events, ceremony for belt or graduation ceremonies, arena for fights and tournaments, cards for anything else",
+  style: z.enum(["cards", "agenda", "bento", "program", "gig", "editorial", "night", "community", "ceremony", "arena"]).describe(
+    "Best preset. If there are 4 or more details: agenda for schedules, program for talks, classes and formal events, bento for markets, races and anything with prices. Otherwise: gig for concerts and bands, night for parties and late events, editorial for talks and launches, community for markets and family events, ceremony for belt or graduation ceremonies, arena for fights and tournaments, cards for anything else",
   ),
 });
 
