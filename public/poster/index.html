@@ -91,7 +91,14 @@ input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(3
       <div><label for="f-time">Time</label><input id="f-time" type="time" value="11:00"></div>
     </div>
     <label for="f-address">Address</label><input id="f-address" maxlength="48" value="880 Baker St, Costa Mesa">
-    <label for="f-note">One line of details <small>(optional)</small></label><input id="f-note" maxlength="44" value="Family and friends welcome.">
+    <label for="f-note">Short note <small>(optional)</small></label><input id="f-note" maxlength="44" value="Free to attend">
+    <label for="f-details">More details <small>(optional, one per line. Start a line with a time to make a schedule)</small></label><textarea id="f-details" rows="6" maxlength="700" placeholder="10:30 AM Kids belts&#10;11:30 AM Adult belts&#10;Bring a dish to share">10:00 AM Doors open and check-in
+10:30 AM Kids belt promotions
+11:30 AM Adult belt promotions
+12:30 PM Group photo and potluck
+Family and friends welcome
+Bring a dish to share
+Free parking behind the gym</textarea>
     <label for="f-link">Link for the QR code <small>(optional)</small></label><input id="f-link" type="url" maxlength="200" value="https://ironsidejj.com" placeholder="https://">
     <label>Photo <small>(optional)</small></label>
     <div class="drop" id="photoDrop"><b>Add a photo</b>Your space, your team, last year's event<input type="file" id="photoFile" accept="image/*" hidden></div>
@@ -122,10 +129,10 @@ input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(3
 (function () {
   const { STYLES, fontCss } = window.PosterStyles;
   const ROOT = location.origin + '/poster/';
-  const ORDER = [['cards', 'Cards'], ['gig', 'Gig'], ['editorial', 'Editorial'], ['night', 'Night'], ['community', 'Community'], ['ceremony', 'Ceremony'], ['arena', 'Arena']];
+  const ORDER = [['cards', 'Cards'], ['agenda', 'Agenda'], ['bento', 'Bento'], ['program', 'Program'], ['gig', 'Gig'], ['editorial', 'Editorial'], ['night', 'Night'], ['community', 'Community'], ['ceremony', 'Ceremony'], ['arena', 'Arena']];
   // swatch: [accent, deep ink partner]
   const SWATCHES = [['#E5341D', '#1A1414'], ['#FF5A1F', '#0E2A47'], ['#F2C230', '#3A0F4F'], ['#1FB264', '#0F2A1E'], ['#1F6F6B', '#10201F'], ['#1F4BFF', '#0B1033'], ['#5B3DF5', '#160F33'], ['#FF3D8B', '#22102A']];
-  const DEFAULT_SW = { cards: 6, gig: 2, editorial: 0, night: 7, community: 1, ceremony: 0, arena: 0 };
+  const DEFAULT_SW = { agenda: 5, bento: 3, program: 0, cards: 6, gig: 2, editorial: 0, night: 7, community: 1, ceremony: 0, arena: 0 };
   const state = { style: 'cards', dark: false, sw: null, photo: null };
 
   // ---------- colour helpers
@@ -140,7 +147,7 @@ input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(3
     const comm = a === '#F2C230' ? ['#E2603A', a, '#1F6F6B'] : a === '#1F6F6B' ? [a, '#F0B33C', '#E2603A'] : [a, '#F0B33C', '#1F6F6B'];
     return {
       gig: a, gigInk: ink, night: a, nightL: light ? mix(a, '#000', .35) : a, comm,
-      ed: mix(a, '#000', .45), edD: mix(a, '#fff', .45), arena: light ? mix(a, '#000', .2) : a, card: light ? mix(a, '#000', .25) : a,
+      ed: mix(a, '#000', .45), edD: mix(a, '#fff', .45), arena: light ? mix(a, '#000', .2) : a, card: light ? mix(a, '#000', .25) : a, cardInk: ink,
     };
   }
 
@@ -170,6 +177,17 @@ input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(3
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200"><rect width="1200" height="1200" fill="${mix(a, '#111', .55)}"/><circle cx="880" cy="300" r="520" fill="${a}" opacity=".55"/><circle cx="260" cy="980" r="420" fill="${mix(a, '#fff', .35)}" opacity=".35"/></svg>`;
     return 'data:image/svg+xml;base64,' + btoa(svg);
   }
+  // details: lines that start with a time become schedule rows, the rest are notes
+  const TIME_RE = /^((?:\d{1,2}:\d{2}\s*(?:[ap]\.?m\.?)?|\d{1,2}\s*[ap]\.?m\.?)(?:\s*(?:-|to|\u2013)\s*(?:\d{1,2}(?::\d{2})?\s*(?:[ap]\.?m\.?)?))?|noon|midnight)\s*(?:[-|:.\u2013]\s*)?(.+)$/i;
+  const fixWhen = (w) => w.replace(/\s*([ap])\.?m\.?/gi, (m, x) => ' ' + x.toUpperCase() + 'M').replace(/\s*(?:-|to|\u2013)\s*/i, '-').replace(/^noon$/i, 'Noon').replace(/^midnight$/i, 'Midnight').trim();
+  function details() {
+    const sched = [], extra = [];
+    $('f-details').value.split('\n').map((l) => l.trim().replace(/^[-*\u2022]\s*/, '')).filter(Boolean).slice(0, 14).forEach((l) => {
+      const m = TIME_RE.exec(l);
+      if (m && m[2]) sched.push({ when: esc(fixWhen(m[1])), what: esc(m[2].slice(0, 70)) }); else extra.push(esc(l.slice(0, 80)));
+    });
+    return { sched, extra };
+  }
   function eventData(swIdx) {
     const title = splitTitle($('f-title').value).map(esc);
     const d = $('f-date').value ? new Date($('f-date').value + 'T12:00:00') : new Date();
@@ -183,7 +201,7 @@ input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(3
       dow: DOW[d.getDay()], dowS: DOW[d.getDay()].slice(0, 3), mon: MON[d.getMonth()], monS: MON[d.getMonth()].slice(0, 3), day: String(d.getDate()),
       time: timeLabel($('f-time').value), address: esc($('f-address').value), note: esc($('f-note').value),
       url: esc(url), link: url ? (/^https?:/.test(link) ? link : 'https://' + link) : '',
-      photo: state.photo || placeholderPhoto(SWATCHES[swIdx][0]), pos: '50% 45%', c,
+      photo: state.photo || placeholderPhoto(SWATCHES[swIdx][0]), pos: '50% 45%', c, ...details(),
     };
   }
 
@@ -273,6 +291,7 @@ input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(3
       if (!r.ok || !j.fields) return say(j.error || 'Could not read that poster. Fill in the details below.');
       const F = j.fields;
       for (const [k, id] of [['title', 'f-title'], ['kicker', 'f-kicker'], ['host', 'f-host'], ['date', 'f-date'], ['time', 'f-time'], ['address', 'f-address'], ['note', 'f-note'], ['link', 'f-link']]) $(id).value = F[k] || '';
+      $('f-details').value = Array.isArray(F.details) ? F.details.join('\n') : '';
       const btn = j.style && [...stylesEl.children].find((x) => x.dataset.k === j.style);
       if (btn) btn.click();
       renderAll();

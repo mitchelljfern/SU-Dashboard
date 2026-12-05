@@ -43,6 +43,7 @@ const Fields = z.object({
   address: z.string().describe("Street address or venue, max 48 characters, otherwise empty"),
   note: z.string().describe("The single most useful extra detail, max 44 characters, e.g. Free entry, All ages, Tickets $15. Empty if nothing useful."),
   link: z.string().describe("Website or ticket URL starting with https:// if shown, otherwise empty"),
+  details: z.array(z.string()).describe("Every other useful detail, one short line each, max 12 lines of 60 characters. Schedule lines start with the time, e.g. 10:30 AM Kids belts. Then prices, what to bring, parking, age limits. Skip anything already in another field."),
   style: z.enum(["cards", "gig", "editorial", "night", "community", "ceremony", "arena"]).describe(
     "Best preset: gig for concerts and bands, night for parties and late events, editorial for talks and launches, community for markets and family events, ceremony for belt or graduation ceremonies, arena for fights and tournaments, cards for anything else",
   ),
@@ -98,7 +99,7 @@ Deno.serve(async (req) => {
   try {
     res = await client.messages.parse({
       model: "claude-haiku-5-5",
-      max_tokens: 1024,
+      max_tokens: 1500,
       system: SYSTEM,
       thinking: { type: "disabled" },
       output_config: { effort: "low", format: zodOutputFormat(Fields) },
@@ -126,10 +127,11 @@ Deno.serve(async (req) => {
   if (res.stop_reason === "refusal" || !p) return out({ error: "Couldn't read that poster. Fill in the details by hand for now." }, 422);
   if (!p.found) return out({ error: "That doesn't look like an event poster." }, 422);
 
-  const fields: Record<string, string> = {};
+  const fields: Record<string, string | string[]> = {};
   for (const k of ["title", "kicker", "host", "address", "note", "link"] as const) fields[k] = clean(p[k], LIMITS[k]);
+  fields.details = (p.details ?? []).map((d) => clean(d, 70)).filter(Boolean).slice(0, 12);
   fields.date = /^\d{4}-\d{2}-\d{2}$/.test(p.date) ? p.date : "";
   fields.time = /^\d{2}:\d{2}$/.test(p.time) ? p.time : "";
-  if (fields.link && !/^https:\/\/[^\s"'<>]+$/i.test(fields.link)) fields.link = "";
+  if (fields.link && !/^https:\/\/[^\s"'<>]+$/i.test(fields.link as string)) fields.link = "";
   return out({ fields, style: p.style });
 });
