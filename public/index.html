@@ -155,6 +155,8 @@
     .su-ldm2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
     @media (max-width:640px){ .su-ldm2{grid-template-columns:minmax(0,1fr)} .su-ldm3{grid-template-columns:repeat(2,minmax(0,1fr))} .su-ldm3>:last-child{grid-column:1 / -1} .su-ldmodal{width:100vw !important;max-height:94vh !important;top:auto !important;bottom:0;transform:translateX(-50%) !important;border-radius:24px 24px 0 0 !important} .su-ldmbody{padding:16px 16px 28px !important} }
     .su-ldfgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+    .su-ldfg4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .su-ldseg{scrollbar-width:none}.su-ldseg::-webkit-scrollbar{display:none}
     .su-ldtabs{scrollbar-width:none}.su-ldtabs::-webkit-scrollbar{display:none}
     @media (max-width:1200px){ .su-ldfgrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
     @media (max-width:980px){
@@ -1298,6 +1300,22 @@
                 <div style="font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);color:var(--blue)">The hook: what we found on their site</div>
                 <div style="font-size:14.5px;color:var(--navy);line-height:1.5;font-weight:500;user-select:text">{{ loHook }}</div>
                 <sc-if value="{{ hasLoSubject }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;color:var(--text-muted);user-select:text">Subject line: <strong style="color:var(--text-body)">{{ loSubject }}</strong></div></sc-if>
+              </div>
+            </sc-if>
+            <sc-if value="{{ loWarm }}" hint-placeholder-val="{{ false }}">
+              <div style="background:rgba(31,178,100,.08);border:1px solid rgba(31,178,100,.28);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0">
+                <div style="font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#158a4d">Warm lead: they asked for help</div>
+                <sc-if value="{{ hasLoAsk }}" hint-placeholder-val="{{ true }}"><div style="font-size:14.5px;color:var(--navy);line-height:1.5;font-weight:500;user-select:text">{{ loAsk }}</div></sc-if>
+                <div style="display:flex;gap:16px;flex-wrap:wrap">
+                  <sc-for list="{{ loWarmFacts }}" as="f" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:2px;font-size:13px;min-width:0"><span style="font-size:11px;color:var(--text-muted)">{{ f.k }}</span><span style="font-weight:600;color:var(--text-body);overflow-wrap:anywhere">{{ f.v }}</span></div></sc-for>
+                </div>
+                <sc-if value="{{ hasLoReply }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:2px">
+                    <div style="font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted)">Reply to send from your own account</div>
+                    <button onClick="{{ loReplyCopy }}" style="{{ loReplyCopyStyle }}">{{ loReplyCopyLabel }}</button>
+                  </div>
+                  <div style="font-size:13.5px;color:var(--text-body);line-height:1.55;white-space:pre-wrap;user-select:text;background:var(--surface-card);border-radius:12px;padding:12px 14px;max-height:230px;overflow-y:auto">{{ loReply }}</div>
+                </sc-if>
               </div>
             </sc-if>
             <sc-if value="{{ loForm }}" hint-placeholder-val="{{ false }}">
@@ -2654,6 +2672,9 @@
       <sc-if value="{{ secLeads }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
           <div style="background:var(--surface-card);border:1px solid var(--border-card);border-radius:22px;box-shadow:0 1px 2px rgba(15,22,51,.04),0 8px 24px rgba(15,22,51,.04);padding:16px 18px 0;display:flex;flex-direction:column;gap:14px;min-width:0">
+            <div class="su-ldseg" role="tablist" aria-label="Lead type" style="display:flex;gap:10px;overflow-x:auto">
+              <sc-for list="{{ leadSegs }}" as="g" hint-placeholder-count="4"><button role="tab" onClick="{{ g.select }}" style="{{ g.style }}"><span style="{{ g.numStyle }}">{{ g.n }}</span><span style="{{ g.labStyle }}">{{ g.label }}</span><span style="{{ g.subStyle }}">{{ g.sub }}</span></button></sc-for>
+            </div>
             <div class="su-ldbar" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
               <div class="su-ldq" style="flex:1 1 280px;min-width:0;display:flex;align-items:center;gap:10px;background:var(--gray-100);border-radius:14px;padding:11px 14px">
                 <span style="{{ leadIcoSearch }}"></span>
@@ -2667,7 +2688,9 @@
             </div>
             <sc-if value="{{ leadFiltOpen }}" hint-placeholder-val="{{ false }}">
               <div style="background:var(--gray-100);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px">
-                <div class="su-ldfgrid">
+                <div class="su-ldfgrid su-ldfg4">
+                  <label style="display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);min-width:0">Region<select value="{{ dLeadRegion }}" onChange="{{ onLeadRegion }}" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:10px;font-size:13px;background:var(--surface-card)"><sc-for list="{{ leadRegionOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+                  <label style="display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);min-width:0">Industry<select value="{{ dLeadInd }}" onChange="{{ onLeadInd }}" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:10px;font-size:13px;background:var(--surface-card)"><sc-for list="{{ leadIndOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
                   <label style="display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);min-width:0">Reach by<select value="{{ dLeadRoute }}" onChange="{{ onLeadRoute }}" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:10px;font-size:13px;background:var(--surface-card)"><sc-for list="{{ leadRouteOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
                   <label style="display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);min-width:0">County<select value="{{ dLeadCounty }}" onChange="{{ onLeadCounty }}" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:10px;font-size:13px;background:var(--surface-card)"><sc-for list="{{ leadCountyOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
                   <label style="display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);min-width:0">Campaign<select value="{{ dLeadCamp }}" onChange="{{ onLeadCamp }}" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:10px;font-size:13px;background:var(--surface-card)"><sc-for list="{{ leadCampOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
@@ -2732,7 +2755,7 @@
                   <span style="display:flex;align-items:center;gap:12px;min-width:0">
                     <span style="{{ l.avatar }}">{{ l.initials }}</span>
                     <span style="display:flex;flex-direction:column;gap:2px;min-width:0">
-                      <span style="font-size:14px;font-weight:600;color:var(--navy);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ l.name }}</span>
+                      <span style="display:flex;align-items:center;gap:7px;min-width:0"><span style="font-size:14px;font-weight:600;color:var(--navy);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ l.name }}</span><sc-if value="{{ l.hasTag }}" hint-placeholder-val="{{ false }}"><span style="{{ l.tagStyle }}">{{ l.tag }}</span></sc-if></span>
                       <span style="font-size:12px;color:var(--text-muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ l.meta }}</span>
                       <span class="su-ldm" style="align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px"><span style="{{ l.stageStyle }}">{{ l.stageLabel }}</span><sc-if value="{{ l.hasRoute }}" hint-placeholder-val="{{ true }}"><span style="{{ l.routeStyle }}">{{ l.routeShort }}</span></sc-if><sc-if value="{{ l.hasNext }}" hint-placeholder-val="{{ false }}"><span style="{{ l.nextStyle }}">{{ l.next }}</span></sc-if></span>
                     </span>
@@ -2774,6 +2797,7 @@
                         </div>
                         <div style="font-size:12px;color:var(--text-muted)">{{ l.meta }}</div>
                         <div style="display:flex;gap:6px;flex-wrap:wrap">
+                          <sc-if value="{{ l.hasTag }}" hint-placeholder-val="{{ false }}"><span style="{{ l.tagStyle }}">{{ l.tag }}</span></sc-if>
                           <sc-if value="{{ l.hasRoute }}" hint-placeholder-val="{{ true }}"><span style="{{ l.routeStyle }}">{{ l.routeLabel }}</span></sc-if>
                           <sc-if value="{{ l.hasCamp }}" hint-placeholder-val="{{ true }}"><span style="{{ l.campStyle }}">{{ l.camp }}</span></sc-if>
                           <sc-if value="{{ l.isMockup }}" hint-placeholder-val="{{ false }}"><span style="{{ l.mockStyle }}" title="9.5 and up: worth a homepage mockup">Mockup</span></sc-if>
@@ -2804,6 +2828,7 @@
                   </div>
                   <div style="font-size:12px;color:var(--text-muted)">{{ l.meta }}</div>
                   <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <sc-if value="{{ l.hasTag }}" hint-placeholder-val="{{ false }}"><span style="{{ l.tagStyle }}">{{ l.tag }}</span></sc-if>
                     <sc-if value="{{ l.showStage }}" hint-placeholder-val="{{ true }}"><span style="{{ l.stageStyle }}">{{ l.stageLabel }}</span></sc-if>
                     <sc-if value="{{ l.hasRoute }}" hint-placeholder-val="{{ true }}"><span style="{{ l.routeStyle }}">{{ l.routeLabel }}</span></sc-if>
                     <sc-if value="{{ l.hasCamp }}" hint-placeholder-val="{{ false }}"><span style="{{ l.campStyle }}">{{ l.camp }}</span></sc-if>
@@ -12819,18 +12844,20 @@ class Component extends DCLogic {
     const LEAD_LABEL=Object.fromEntries(LEAD_STAGES);
     const LEAD_PIPE=['researched','drafted','sent','replied','meeting','won'];
     const LEAD_TONE={new:'gray',researched:'gray',drafted:'amber',sent:'blue',replied:'green',meeting:'green',won:'green',notnow:'gray',skip:'gray'};
-    const LEAD_CAMPAIGNS={A:'A · Free build',B:'B · Straight to checkout',C:'C · Chat assistant demo',D:'D · 7-day free trial',F:'F · Contact form'};
-    const LEAD_STATUS={ok:'Email found',form_only:'Contact form only',site_down:'Site is down',skip:'Not a fit',unresearched:'Not researched yet'};
+    const LEAD_CAMPAIGNS={A:'A · Free build',B:'B · Straight to checkout',C:'C · Chat assistant demo',D:'D · 7-day free trial',F:'F · Contact form',
+      M:'M · Free mockup',T:'T · Short trial',N:'N · After-hours calls',Q:'Q · Plain question'};
+    const LEAD_STATUS={ok:'Email found',form_only:'Contact form only',site_down:'Site is down',no_site:'No real website',bounced:'Email bounced',skip:'Not a fit',unresearched:'Not researched yet'};
     // How we reach a lead: email, their website's contact form, or a phone
     // call. The nightly run writes contactMethod; older rows fall back to the
     // contact route so every lead lands in exactly one bucket.
-    const LEAD_ROUTES=[['email','Email'],['form','Form only'],['call','Call only'],['none','Needs research']];
+    const LEAD_ROUTES=[['post','Reply to post'],['email','Email'],['form','Form only'],['call','Call only'],['none','Needs research']];
     const LEAD_ROUTE_LABEL=Object.fromEntries(LEAD_ROUTES);
-    const leadRoute=l=>{ const m=l.contactMethod; if(m && LEAD_ROUTE_LABEL[m]) return m;
+    const leadRoute=l=>{ if(l.temp==='warm') return 'post';
+      const m=l.contactMethod; if(m && LEAD_ROUTE_LABEL[m]) return m;
       const st=l.status||''; const ph=!!String(l.phone||'').trim();
-      if(st==='ok') return 'email';
+      if(st==='ok') return String(l.email||'').trim() ? 'email' : (ph ? 'call' : 'none');
       if(st==='form_only') return 'form';
-      if((st==='site_down'||st==='bounced') && ph) return 'call';
+      if((st==='site_down'||st==='bounced'||st==='no_site') && ph) return 'call';
       if(st==='skip'||st==='test'||l.stage==='skip') return '';
       return 'none'; };
     // Dates here are calendar days, not instants: a follow-up is due on the
@@ -12842,6 +12869,28 @@ class Component extends DCLogic {
     const leadAddDays=(iso,n)=>{ const p=String(iso).split('-').map(Number);
       return new Date(p[0],p[1]-1,p[2]+n).toLocaleDateString('en-CA'); };
     const leadsAll=(D.leads||[]).filter(l=>l.source!=='trial');
+    // Where, what and how big. Leads from Dec 10 on carry region, industry,
+    // tier (smb or enterprise) and temp (warm or cold). Older rows are all
+    // cold small trades in Southern California and the Sierra, so their
+    // region comes from the county and their industry from the niche.
+    const LEAD_REGION_OF={Orange:'SoCal','Los Angeles':'SoCal','San Diego':'SoCal',Riverside:'SoCal','San Bernardino':'SoCal',Ventura:'SoCal',
+      Mono:'Eastern Sierra',Inyo:'Eastern Sierra',Tuolumne:'Eastern Sierra',Kern:'Central CA',Fresno:'Central CA',
+      Sacramento:'NorCal','San Francisco':'NorCal',Clark:'Las Vegas',Cook:'Chicagoland',DuPage:'Chicagoland'};
+    const LEAD_REGIONS=['SoCal','Eastern Sierra','Central CA','NorCal','Las Vegas','Chicagoland'];
+    const leadRegion=l=>l.region||LEAD_REGION_OF[l.county]||'Other';
+    const LEAD_INDUSTRIES=['Plumbing/HVAC','Electrical','Roofing','General contractor','Restaurant','Gym','Other'];
+    const leadIndustry=l=>{ if(l.industry) return l.industry;
+      const n=String(l.niche||'').toLowerCase();
+      if(/electric/.test(n)) return 'Electrical';
+      if(/roof/.test(n)) return 'Roofing';
+      if(/general contractor/.test(n)) return 'General contractor';
+      if(/restaurant|cafe|pizza|diner|food/.test(n)) return 'Restaurant';
+      if(/gym|box|jiu|martial|mma|fitness|karate/.test(n)) return 'Gym';
+      if(/plumb|hvac|heat|air|both|trades/.test(n)) return 'Plumbing/HVAC';
+      return 'Other'; };
+    const leadWarm=l=>l.temp==='warm';
+    const leadEnt=l=>l.tier==='enterprise';
+    const leadSegOf=l=>leadWarm(l)?'warm':leadEnt(l)?'enterprise':'smb';
     const leadDue=l=>!!l.nextTouch && l.nextTouch<=leadToday && ['sent','replied','meeting'].indexOf(l.stage)>-1;
     const leadNotesFor=id=>(D.lead_notes||[]).filter(n=>n.leadId===id);
     const leadMailsFor=id=>(D.lead_emails||[]).filter(e=>e.leadId===id).sort((a,b)=>(b.ts||0)-(a.ts||0));
@@ -12866,20 +12915,24 @@ class Component extends DCLogic {
       .map(id=>({v:id,l:logWho({by:id}).name||'Someone'})).sort((a,b)=>a.l.localeCompare(b.l));
     const lf={stage:S.leadStage||'active', route:S.leadRoute||'', q:String(d.leadQ||'').trim().toLowerCase(),
       county:d.leadCounty||'', camp:d.leadCamp||'', who:d.leadWho||'',
-      qmin:parseFloat(d.leadQmin)||0, sort:d.leadSort||'due'};
+      qmin:parseFloat(d.leadQmin)||0, sort:d.leadSort||'due',
+      seg:S.leadSeg||'', region:d.leadRegion||'', ind:d.leadInd||''};
     // Lead quality, 1 to 10, is computed by the database (lead_quality(),
     // migration 039) on every save, so the agent, the dashboard and hand edits
     // always agree. 9.5 and up earns a homepage mockup.
     const leadQ=l=>{ const n=parseFloat(l.quality); return isNaN(n)?null:n; };
     const LEAD_MOCKUP=9.5;
     const leadMatch=l=>{
+      if(lf.seg && leadSegOf(l)!==lf.seg) return false;
+      if(lf.region && leadRegion(l)!==lf.region) return false;
+      if(lf.ind && leadIndustry(l)!==lf.ind) return false;
       if(lf.route && leadRoute(l)!==lf.route) return false;
       if(lf.qmin && !(leadQ(l)>=lf.qmin)) return false;
       if(lf.county && l.county!==lf.county) return false;
       if(lf.camp && (l.campaign||'')!==lf.camp) return false;
       if(lf.who==='me' && l.assignee!==me.id) return false;
       if(lf.who==='none' && l.assignee) return false;
-      if(lf.q && [l.name,l.owner,l.email,l.county,l.address,l.hook,l.notes,l.subject]
+      if(lf.q && [l.name,l.owner,l.email,l.county,l.city,l.state,l.region,l.niche,l.address,l.hook,l.notes,l.subject,l.ask,l.platform]
         .join(' ').toLowerCase().indexOf(lf.q)<0) return false;
       return true;
     };
@@ -12887,7 +12940,15 @@ class Component extends DCLogic {
     // Due follow-ups first, then the highest lead quality (which already
     // weighs the site score), then the weakest website as a tie-break.
     const leadScore=l=>{ const n=parseFloat(l.siteScore); return isNaN(n)?99:n; };
-    const leadOrder=(a,b)=> lf.sort==='quality'
+    const leadNum=v=>{ const x=parseFloat(String(v||'').replace(/,/g,'')); return isNaN(x)?-1:x; };
+    const leadWarmFirst=(a,b)=>(leadWarm(b)-leadWarm(a)) ||
+      (leadWarm(a)&&leadWarm(b) ? String(b.postedAt||'').localeCompare(String(a.postedAt||'')) : 0);
+    const leadOrder=(a,b)=> leadWarmFirst(a,b) || (lf.sort==='newest'
+      ? (String(b.added||'').localeCompare(String(a.added||'')) || ((b.ts||0)-(a.ts||0)))
+      : lf.sort==='reviews'
+      ? ((leadNum(b.reviewCount)-leadNum(a.reviewCount)) || String(a.name||'').localeCompare(String(b.name||'')))
+      : leadOrderBase(a,b));
+    const leadOrderBase=(a,b)=> lf.sort==='quality'
       ? (((leadQ(b)==null?-1:leadQ(b))-(leadQ(a)==null?-1:leadQ(a))) || (leadDue(b)-leadDue(a)) || String(a.name||'').localeCompare(String(b.name||'')))
       : ((leadDue(b)-leadDue(a)) || ((leadQ(b)==null?-1:leadQ(b))-(leadQ(a)==null?-1:leadQ(a))) || (leadScore(a)-leadScore(b)) || String(a.name||'').localeCompare(String(b.name||'')));
     const leadQualWhy=l=>{ const p=l.qualityParts||{}; if(leadQ(l)==null) return '';
@@ -13147,11 +13208,13 @@ class Component extends DCLogic {
       const who=leadTeamName(l.assignee);
       const hasScore=l.siteScore!==undefined && l.siteScore!=='';
       return {id:l.id, name:l.name||'Untitled lead', open:openLead(l.id),
-        meta:[l.county, l.niche].filter(Boolean).join(' · '),
-        hook:l.hook||'', hasHook:!!l.hook,
+        meta:[l.city?(l.city+(l.state?', '+l.state:'')):l.county, l.niche].filter(Boolean).join(' · '),
+        hook:leadWarm(l)&&l.ask?l.ask:(l.hook||''), hasHook:!!(l.hook||l.ask),
+        hasTag:leadWarm(l)||leadEnt(l), tag:leadWarm(l)?('Warm'+(l.platform?' · '+l.platform:'')):'Enterprise',
+        tagStyle:leadWarm(l)?Object.assign(this.badge('green'),{background:'#158a4d',color:'#fff'}):this.badge('blue'),
         showStage:!leadBoard, stageLabel:LEAD_LABEL[l.stage]||l.stage||'', stageStyle:this.badge(LEAD_TONE[l.stage]||'gray'),
         hasRoute:!!leadRoute(l), routeLabel:(LEAD_ROUTE_LABEL[leadRoute(l)]||'')+(leadRoute(l)==='form'&&l.formCaptcha?' · captcha':''),
-        routeStyle:this.badge(leadRoute(l)==='call'?'amber':leadRoute(l)==='form'?'blue':leadRoute(l)==='email'?'green':'gray'),
+        routeStyle:this.badge(leadRoute(l)==='post'?'green':leadRoute(l)==='call'?'amber':leadRoute(l)==='form'?'blue':leadRoute(l)==='email'?'green':'gray'),
         hasPhone:leadRoute(l)==='call' && !!String(l.phone||'').trim(), phone:'Call '+String(l.phone||'').trim(),
         hasCamp:!!l.campaign, camp:'Campaign '+(l.campaign||''),
         campStyle:this.badge(l.campaign==='C'?'green':l.campaign==='B'?'blue':'amber'),
@@ -13160,9 +13223,9 @@ class Component extends DCLogic {
         qualTitle:leadQualWhy(l),
         qualStyle:this.badge(leadQ(l)>=LEAD_MOCKUP?'green':leadQ(l)>=8?'blue':'gray'),
         isMockup:leadQ(l)>=LEAD_MOCKUP && l.stage!=='skip', mockStyle:Object.assign(this.badge('green'),{background:'#158a4d',color:'#fff'}),
-        foot:[due?'Follow-up due':'', nN?(nN+(nN===1?' comment':' comments')):'', nM?(nM+(nM===1?' email':' emails')):'',
+        foot:[leadWarm(l)&&l.postedAt?('Posted '+leadDay(l.postedAt)+(l.budget?' · '+l.budget:'')):'', due?'Follow-up due':'', nN?(nN+(nN===1?' comment':' comments')):'', nM?(nM+(nM===1?' email':' emails')):'',
           (!due && l.nextTouch)?('Follow up '+leadDay(l.nextTouch)):''].filter(Boolean).join(' · '),
-        hasFoot:!!(due||nN||nM||l.nextTouch),
+        hasFoot:!!(due||nN||nM||l.nextTouch||(leadWarm(l)&&l.postedAt)),
         footStyle:{fontSize:11.5,color:due?'#a2691a':'var(--text-muted)',fontWeight:due?600:400},
         hasWho:!!who, who:leadInitials(who), whoTitle:'Assigned to '+who,
         cardStyle:{background:'var(--surface-card)',border:'1px solid '+(due?'#E8C58E':'var(--border-card)'),
@@ -13199,8 +13262,21 @@ class Component extends DCLogic {
       const items=leadsF.filter(l=>l.stage===k).sort(leadOrder).map(leadCard);
       return {label:LEAD_LABEL[k], count:items.length, items, empty:items.length===0}; }) : [];
     const leadGrid=leadBoard ? [] : leadsF.filter(l=>lf.stage==='due'?leadDue(l):l.stage===lf.stage).sort(leadOrder).map(leadCard);
-    const leadCounties=[...new Set(leadsAll.map(l=>l.county).filter(Boolean))].sort();
-    const leadFiltered=!!(lf.q||lf.county||lf.camp||lf.who||lf.qmin||lf.route);
+    const leadCounties=[...new Set(leadsAll.filter(l=>!lf.region||leadRegion(l)===lf.region).map(l=>l.county).filter(Boolean))].sort();
+    const leadFiltered=!!(lf.q||lf.county||lf.camp||lf.who||lf.qmin||lf.route||lf.region||lf.ind);
+    // Warm, cold small business, enterprise: the first cut of the list.
+    // Counts follow every other filter so the numbers match what a tap shows.
+    const leadsNoSeg=leadsAll.filter(l=>{ const g=lf.seg; lf.seg=''; const ok=leadMatch(l); lf.seg=g; return ok; })
+      .filter(l=>l.stage!=='skip' && l.stage!=='test');
+    const leadSegs=[['','All leads'],['warm','Warm'],['smb','Cold SMB'],['enterprise','Enterprise']].map(([k,label])=>{
+      const n=k?leadsNoSeg.filter(l=>leadSegOf(l)===k).length:leadsNoSeg.length, on=lf.seg===k;
+      const fresh=leadsNoSeg.filter(l=>(!k||leadSegOf(l)===k)&&(l.stage==='researched'||l.stage==='new')).length;
+      return {label, n, sub:k==='warm'?'Reply first':(fresh+' not contacted'), select:()=>this.setState({leadSeg:k,leadListN:50}),
+        style:{flex:'none',background:on?(k==='warm'?'#158a4d':'var(--navy)'):'var(--surface-card)',border:'1px solid '+(on?(k==='warm'?'#158a4d':'var(--navy)'):'var(--border-card)'),
+          borderRadius:14,padding:'10px 16px',display:'flex',flexDirection:'column',alignItems:'flex-start',gap:3,cursor:'pointer',minWidth:128,fontFamily:'var(--font-body)',textAlign:'left'},
+        numStyle:{fontFamily:'var(--font-display)',fontWeight:800,fontSize:22,lineHeight:1,color:on?'#fff':(k==='warm'&&n?'#158a4d':'var(--navy)')},
+        labStyle:{fontSize:10.5,fontWeight:700,letterSpacing:'.06em',textTransform:'uppercase',color:on?'#fff':'var(--navy)'},
+        subStyle:{fontSize:11,color:on?'rgba(255,255,255,.85)':'var(--text-muted)'}}; });
     const setLead=(id,fn)=>this.set(x=>{
       const l=(x.leads||[]).find(y=>y.id===id);
       if(l){ fn(l,x); l.updatedAt=new Date().toISOString(); l.updatedBy=me.id||''; }
@@ -13212,8 +13288,14 @@ class Component extends DCLogic {
     // leaves the lead exactly as it was, and a half-typed lead never syncs.
     const LEAD_FIELDS=[
       {k:'name',label:'Company name',ph:'Seashore Plumbing',req:true},
-      {k:'county',label:'County',ph:'Orange, Mono, San Bernardino'},
-      {k:'niche',label:'Trade',type:'select',opts:[{v:'',l:'Pick one'},{v:'Plumbing',l:'Plumbing'},{v:'HVAC',l:'HVAC'},{v:'Plumbing & HVAC',l:'Plumbing & HVAC'},{v:'Other',l:'Other'}]},
+      {k:'temp',label:'Warm or cold',type:'select',opts:[{v:'',l:'Cold (we reach out first)'},{v:'warm',l:'Warm (they asked for help)'}]},
+      {k:'tier',label:'Size',type:'select',opts:[{v:'',l:'Not set (counts as small business)'},{v:'smb',l:'Small business'},{v:'enterprise',l:'Enterprise or chain'}]},
+      {k:'industry',label:'Industry',type:'select',opts:[{v:'',l:'Work it out from the niche'}].concat(LEAD_INDUSTRIES.map(x=>({v:x,l:x})))},
+      {k:'niche',label:'Niche',ph:'Plumbing, boxing gym, pizza'},
+      {k:'region',label:'Region',ph:'SoCal, NorCal, Las Vegas, Chicagoland'},
+      {k:'county',label:'County',ph:'Orange, Clark, Cook'},
+      {k:'city',label:'City',ph:'Henderson'},
+      {k:'state',label:'State',ph:'CA, NV, IL'},
       {k:'owner',label:'Owner or contact',ph:'First name'},
       {k:'email',label:'Email',ph:'office@company.com',type:'email'},
       {k:'phone',label:'Phone',ph:'(714) 555-0100'},
@@ -13222,12 +13304,18 @@ class Component extends DCLogic {
       {k:'siteScore',label:'Site score, 0 to 10',ph:'Lower means a weaker site',type:'number'},
       {k:'googleRating',label:'Google rating',ph:'4.8'},
       {k:'size',label:'About the company',ph:'Small, family-owned, est. 1998'},
-      {k:'status',label:'Contact route',type:'select',opts:[{v:'unresearched',l:'Not researched yet'},{v:'ok',l:'Email found'},{v:'form_only',l:'Contact form only'},{v:'site_down',l:'Site is down'},{v:'skip',l:'Not a fit'}]},
-      {k:'campaign',label:'Campaign',type:'select',opts:[{v:'',l:'Not assigned yet'},{v:'A',l:'A · Free build'},{v:'B',l:'B · Straight to checkout'},{v:'C',l:'C · Chat assistant demo'},{v:'D',l:'D · 7-day free trial'},{v:'F',l:'F · Contact form'}]},
+      {k:'status',label:'Contact route',type:'select',opts:[{v:'unresearched',l:'Not researched yet'},{v:'ok',l:'Email found'},{v:'form_only',l:'Contact form only'},{v:'site_down',l:'Site is down'},{v:'no_site',l:'No real website'},{v:'skip',l:'Not a fit'}]},
+      {k:'campaign',label:'Campaign',type:'select',opts:[{v:'',l:'Not assigned yet'},{v:'A',l:'A · Free build'},{v:'B',l:'B · Straight to checkout'},{v:'C',l:'C · Chat assistant demo'},{v:'D',l:'D · 7-day free trial'},{v:'F',l:'F · Contact form'},{v:'M',l:'M · Free mockup'},{v:'T',l:'T · Short trial'},{v:'N',l:'N · After-hours calls'},{v:'Q',l:'Q · Plain question'}]},
       {k:'contactMethod',label:'How we reach them',type:'select',opts:[{v:'',l:'Work it out from the contact route'},{v:'email',l:'Email'},{v:'form',l:'Website form only'},{v:'call',l:'Call only'},{v:'none',l:'Needs research'}]},
       {k:'subject',label:'Subject line',ph:'Filled in once an email is drafted'},
       {k:'hook',label:'What we found on their site',type:'area',ph:'One true, specific thing, e.g. the Book Online button goes to a contact form'},
-      {k:'notes',label:'Research notes',type:'area',ph:'Anything the next person should know'}
+      {k:'notes',label:'Research notes',type:'area',ph:'Anything the next person should know'},
+      {k:'platform',label:'Warm lead: where they posted',ph:'Craigslist, Facebook, Upwork'},
+      {k:'postUrl',label:'Warm lead: link to the post',ph:'https://'},
+      {k:'postedAt',label:'Warm lead: posted on',ph:'2026-12-10'},
+      {k:'budget',label:'Warm lead: budget',ph:'$35 an hour'},
+      {k:'ask',label:'Warm lead: what they asked for',type:'area',ph:'In their words, short'},
+      {k:'replyDraft',label:'Warm lead: reply draft',type:'area',ph:'What we say back to the post'}
     ];
     const LF=S.leadForm||null;
     const setLF=(k,v)=>this.setState(s2=>({leadFormErr:null,
@@ -13338,7 +13426,7 @@ class Component extends DCLogic {
       const hasScore=LO.siteScore!==undefined && LO.siteScore!=='';
       leadModal={leadOpen:true, loReading:!LF, loFormOn:!!LF, startEditLead:openEditLead(LO), ...leadFormVals,
         loId:LO.id, loName:LO.name||'Untitled lead',
-        loMeta:[LO.county?(LO.county+' County'):'', LO.niche, LO.size].filter(Boolean).join(' · '),
+        loMeta:[LO.city?(LO.city+(LO.state?', '+LO.state:'')):'', LO.county?(LO.county+' County'):'', leadRegion(LO)!=='Other'?leadRegion(LO):'', LO.niche, LO.size].filter(Boolean).join(' · '),
         loStage:LO.stage||'new', loStageOpts:leadStageOpts,
         onLoStage:e=>{ const v=e.target.value, was=LO.stage;
           if(v===was) return;
@@ -13356,7 +13444,7 @@ class Component extends DCLogic {
             if(v) this.logEv(x,'',whoAmI+' assigned '+(l.name||'a lead')+' to '+leadTeamName(v),{leadId:l.id}); }); },
         loNext:LO.nextTouch||'',
         onLoNext:e=>{ const v=e.target.value; setLead(LO.id,l=>{ l.nextTouch=v; }); },
-        loFacts:[['Owner',LO.owner],['Email',LO.email],['Phone',LO.phone],['Address',LO.address],
+        loFacts:[['Size',leadEnt(LO)?'Enterprise or chain':(LO.tier?'Small business':'')],['Region',leadRegion(LO)!=='Other'?leadRegion(LO):''],['Industry',leadIndustry(LO)],['Owner',LO.owner],['Email',LO.email],['Phone',LO.phone],['Address',LO.address],
           ['Lead quality',leadQ(LO)!=null && LO.stage!=='skip'?(leadQ(LO).toFixed(1)+' / 10'+(leadQ(LO)>=LEAD_MOCKUP?' · mockup candidate':'')):''],
           ['Quality parts',LO.stage!=='skip'?leadQualWhy(LO):''],
           ['Google rating',LO.googleRating],['Reviews',LO.reviewCount],['Site score',hasScore?(String(LO.siteScore)+' / 10'):''],
@@ -13364,7 +13452,7 @@ class Component extends DCLogic {
           .filter(([,v])=>v).map(([k,v])=>({k,v:String(v)})),
         hasLoSite:!!LO.website, loSite:LO.website||'',
         loSiteLabel:String(LO.website||'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),
-        hasLoHook:!!LO.hook, loHook:LO.hook||'',
+        hasLoHook:!!LO.hook && !leadWarm(LO), loHook:LO.hook||'',
         hasLoNotes:!!LO.notes, loNotes:LO.notes||'',
         loPitch:[['Campaign',LEAD_CAMPAIGNS[LO.campaign]||LO.campaign],['Subject',LO.subject],
           ['Sent',LO.sentAt?leadDay(LO.sentAt):''],['Replied',LO.repliedAt?leadDay(LO.repliedAt):'']]
@@ -13411,6 +13499,7 @@ class Component extends DCLogic {
       const draft = LO.stage==='drafted' && LO.draftUrl;
       const acts=[];
       if(draft) acts.push(act('Open draft in Gmail',LO.draftUrl,'msg',true));
+      if(LO.postUrl) acts.push(act('Open their post',LO.postUrl,'msg',!draft));
       if(site) acts.push(act(lr==='form'?'Open site to send the form':'Open website',site,'home',!draft&&(lr==='form'||lr==='none'||!lr)));
       if(phone) acts.push(act('Call '+phone,'tel:'+phone.replace(/[^0-9+]/g,''),'phone',!draft&&lr==='call'));
       if(mail) acts.push(act('Email',('mailto:'+mail+(LO.subject?'?subject='+encodeURIComponent(LO.subject):'')),'msg',!draft&&lr==='email'));
@@ -13440,6 +13529,8 @@ class Component extends DCLogic {
           lr?{label:(LEAD_ROUTE_LABEL[lr]||'')+(lr==='form'&&LO.formCaptcha?' · captcha':''),style:hChip(...W)}:null,
           lq!=null&&LO.stage!=='skip'?{label:'Quality '+lq.toFixed(1),style:hChip(...W)}:null,
           lq>=LEAD_MOCKUP&&LO.stage!=='skip'?{label:'Mockup candidate',style:hChip('#1FB264','#fff')}:null,
+          leadWarm(LO)?{label:'Warm lead'+(LO.platform?' · '+LO.platform:''),style:hChip('#1FB264','#fff')}:null,
+          leadEnt(LO)?{label:'Enterprise',style:hChip('rgba(46,63,214,.85)','#fff')}:null,
           LO.campaign?{label:'Campaign '+LO.campaign,style:hChip(...W)}:null,
           ldue?{label:'Follow-up due',style:hChip('#E0A12B','#0F1633')}:null,
           LO.emailRisk&&LO.emailRisk!=='low'?{label:'Email risk: '+LO.emailRisk,style:hChip('rgba(216,86,78,.9)','#fff')}:null
@@ -13456,6 +13547,11 @@ class Component extends DCLogic {
         loProof:[['Site score',hasScore?(String(LO.siteScore)+' / 10'):''],['Google rating',LO.googleRating],['Reviews',LO.reviewCount]].filter(([,v])=>v).map(([k,v])=>({k,v:String(v)})),
         loTabs:[['notes','Comments',notes.length],['mails','Emails',mails.length],['research','Research',0],['hist','History',hist.length]]
           .map(([k,label,n])=>({label,n:n||'',select:()=>this.setState({leadTab:k}),style:tabBtn(tab===k),count:tabCnt(tab===k,n)})),
+        loWarm:leadWarm(LO),
+        loWarmFacts:[['Posted on',LO.platform],['Posted',LO.postedAt?leadDay(LO.postedAt):''],['Budget',LO.budget]].filter(([,v])=>v).map(([k,v])=>({k,v:String(v)})),
+        loAsk:LO.ask||'', hasLoAsk:!!LO.ask, hasLoReply:!!LO.replyDraft, loReply:LO.replyDraft||'',
+        loReplyCopy:leadCopy('reply',LO.replyDraft||''), loReplyCopyLabel:S.leadCopied==='reply'?'Copied':'Copy reply',
+        loReplyCopyStyle:{background:S.leadCopied==='reply'?'var(--green)':'var(--pill-bg)',color:S.leadCopied==='reply'?'#fff':'var(--pill-fg)',border:'none',borderRadius:10,padding:'7px 14px',fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:'var(--font-body)'},
         loForm:!!LO.formMessage && lr==='form', loFormMsg:LO.formMessage||'',
         loFormCopy:leadCopy('msg',LO.formMessage||''), loFormCopyLabel:S.leadCopied==='msg'?'Copied':'Copy message',
         loFormCopyStyle:{background:S.leadCopied==='msg'?'var(--green)':'var(--pill-bg)',color:S.leadCopied==='msg'?'#fff':'var(--pill-fg)',border:'none',borderRadius:10,padding:'7px 14px',fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:'var(--font-body)'},
@@ -13483,7 +13579,7 @@ class Component extends DCLogic {
     };
     const leadSorted = leadPool.slice().sort(lsort&&LSORT[lsort.k] ? ((a,b)=>(LSORT[lsort.k](a,b)*(lsort.dir==='desc'?-1:1))||leadOrder(a,b)) : leadOrder);
     const leadListN = S.leadListN || 50;
-    const SHORT_ROUTE = {email:'Email',form:'Form',call:'Call',none:'Research'};
+    const SHORT_ROUTE = {post:'Reply to post',email:'Email',form:'Form',call:'Call',none:'Research'};
     const leadRows = leadView==='list' ? leadSorted.slice(0,leadListN).map(l=>{
       const c=leadCard(l), q=leadQ(l), due=leadDue(l), r=leadRoute(l);
       const qCol = q==null ? 'var(--gray-200)' : q>=LEAD_MOCKUP ? '#158a4d' : q>=8 ? 'var(--blue)' : '#9aa0b8';
@@ -13516,7 +13612,7 @@ class Component extends DCLogic {
         count:{fontSize:11,fontWeight:700,borderRadius:9,padding:'1px 7px',
           background:hot?(t.label==='Replied'?'rgba(31,178,100,.14)':'rgba(214,143,46,.18)'):(on?'var(--navy)':'var(--gray-100)'),
           color:hot?(t.label==='Replied'?'#158a4d':'#a2691a'):(on?'#fff':'var(--text-muted)')}}; });
-    const leadFiltN = [lf.route,lf.county,lf.camp,lf.who,lf.qmin].filter(Boolean).length;
+    const leadFiltN = [lf.route,lf.county,lf.camp,lf.who,lf.qmin,lf.region,lf.ind].filter(Boolean).length;
     const leadSeg = on=>({display:'inline-flex',alignItems:'center',gap:6,background:on?'var(--surface-card)':'transparent',color:on?'var(--navy)':'var(--text-muted)',border:'none',borderRadius:10,padding:'7px 12px',fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:'var(--font-body)',boxShadow:on?'0 1px 3px rgba(15,22,51,.14)':'none'});
     const setLeadView = v=>()=>{ try{ localStorage.setItem('su_lead_view',v); }catch(e){} this.setState({leadView:v}); };
     const leadListVals = {
@@ -13530,7 +13626,7 @@ class Component extends DCLogic {
       dLeadRoute:lf.route, onLeadRoute:e=>this.setState({leadRoute:e.target.value,leadListN:50}),
       leadRouteOpts:leadRouteTiles.map(t=>({v:t.label==='All routes'?'':(LEAD_ROUTES.find(([,lab])=>lab===t.label)||[''])[0],l:t.label+' ('+t.n+')'})),
       leadSummary: (leadView==='list' ? 'Showing '+Math.min(leadListN,leadSorted.length)+' of '+leadSorted.length : leadsF.length+' of '+leadsAll.length)+' leads'
-        +(leadFiltered?', filtered.':'.')+' Amber marks a follow-up that is due, green a reply.',
+        +(leadFiltered?', filtered.':'.')+' Warm leads stay on top. Amber marks a follow-up that is due, green a reply.',
       leadFiltBtn:{display:'inline-flex',alignItems:'center',gap:7,background:S.leadFiltOpen?'var(--navy)':'var(--surface-card)',color:S.leadFiltOpen?'#fff':'var(--navy)',border:'1px solid '+(S.leadFiltOpen?'var(--navy)':'var(--gray-200)'),borderRadius:14,padding:'10px 14px',fontSize:13,fontWeight:600,cursor:'pointer',fontFamily:'var(--font-body)'}
     };
     // ===== Messages page =====
@@ -13620,10 +13716,15 @@ class Component extends DCLogic {
       leadCountyOpts:[{v:'',l:'All counties'}].concat(leadCounties.map(c=>({v:c,l:c}))),
       dLeadCamp:d.leadCamp||'', onLeadCamp:this.draft('leadCamp'),
       dLeadSort:d.leadSort||'due', onLeadSort:this.draft('leadSort'),
-      leadSortOpts:[{v:'due',l:'Due first, then quality'},{v:'quality',l:'Highest quality first'}],
+      leadSortOpts:[{v:'due',l:'Due first, then quality'},{v:'quality',l:'Highest quality first'},{v:'newest',l:'Newest added first'},{v:'reviews',l:'Most Google reviews first'}],
       dLeadQmin:d.leadQmin||'', onLeadQmin:this.draft('leadQmin'),
       leadQminOpts:[{v:'',l:'Any quality'},{v:'8',l:'Quality 8 and up'},{v:'9',l:'Quality 9 and up'},{v:'9.5',l:'9.5 and up (mockup)'}],
-      leadCampOpts:[{v:'',l:'All campaigns'},{v:'A',l:'A · Free build'},{v:'B',l:'B · Checkout'},{v:'C',l:'C · Chat demo'},{v:'D',l:'D · Free trial'},{v:'F',l:'F · Contact form'}],
+      leadCampOpts:[{v:'',l:'All campaigns'},{v:'M',l:'M · Free mockup'},{v:'T',l:'T · Short trial'},{v:'N',l:'N · After-hours calls'},{v:'Q',l:'Q · Plain question'},{v:'A',l:'A · Free build'},{v:'B',l:'B · Checkout'},{v:'C',l:'C · Chat demo'},{v:'D',l:'D · Free trial'},{v:'F',l:'F · Contact form'}],
+      leadSegs,
+      dLeadRegion:lf.region, onLeadRegion:e=>{ const v=e.target.value; this.setState(s2=>({leadListN:50,d:{...s2.d,leadRegion:v,leadCounty:''}})); },
+      leadRegionOpts:[{v:'',l:'All regions'}].concat(LEAD_REGIONS.map(r=>({v:r,l:r+' ('+leadsAll.filter(l=>leadRegion(l)===r&&l.stage!=='skip').length+')'}))),
+      dLeadInd:lf.ind, onLeadInd:this.draft('leadInd'),
+      leadIndOpts:[{v:'',l:'All industries'}].concat(LEAD_INDUSTRIES.map(x=>({v:x,l:x+' ('+leadsAll.filter(l=>leadIndustry(l)===x&&l.stage!=='skip').length+')'}))),
       dLeadWho:d.leadWho||'', onLeadWho:this.draft('leadWho'),
       leadWhoOpts:[{v:'',l:'Everyone'},{v:'me',l:'Assigned to me'},{v:'none',l:'Unassigned'}],
       leadFiltered, openAddLead,
@@ -13638,7 +13739,7 @@ class Component extends DCLogic {
       leadLogCount:leadLogF.length+(leadLogF.length===1?' change':' changes')+(logWhoFilter?' by '+(logWho({by:logWhoFilter}).name||'this person'):' by everyone'),
       dLeadLogWho:logWhoFilter, onLeadLogWho:this.draft('leadLogWho'),
       leadLogWhoOpts:[{v:'',l:'Everyone'}].concat(leadLogPeople),
-      clearLeadFilters:()=>this.setState(s2=>({leadRoute:'',d:{...s2.d,leadQ:'',leadCounty:'',leadCamp:'',leadWho:'',leadQmin:''}})),
+      clearLeadFilters:()=>this.setState(s2=>({leadRoute:'',d:{...s2.d,leadQ:'',leadCounty:'',leadCamp:'',leadWho:'',leadQmin:'',leadRegion:'',leadInd:''}})),
       ...leadModal, ...leadListVals
     };
 
