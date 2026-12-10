@@ -10,6 +10,19 @@ const FONT_FILES = [
   ['DM Sans', 400, 'dm-sans-latin-400-normal'], ['DM Sans', 500, 'dm-sans-latin-500-normal'], ['DM Sans', 600, 'dm-sans-latin-600-normal'], ['DM Sans', 700, 'dm-sans-latin-700-normal'],
   ['Inter', 400, 'inter-latin-400-normal'], ['Inter', 500, 'inter-latin-500-normal'], ['Inter', 600, 'inter-latin-600-normal'],
   ['Instrument Serif', 400, 'InstrumentSerif-400-normal'], ['Instrument Serif', 400, 'InstrumentSerif-400-italic', 'italic'],
+  ['Fraunces', 400, 'fraunces-latin-400-normal'], ['Fraunces', 600, 'fraunces-latin-600-normal'], ['Fraunces', 400, 'fraunces-latin-400-italic', 'italic'],
+  ['Playfair Display', 700, 'playfair-display-latin-700-normal'], ['Playfair Display', 900, 'playfair-display-latin-900-normal'], ['Playfair Display', 400, 'playfair-display-latin-400-italic', 'italic'],
+  ['Bricolage Grotesque', 400, 'bricolage-grotesque-latin-400-normal'], ['Bricolage Grotesque', 600, 'bricolage-grotesque-latin-600-normal'], ['Bricolage Grotesque', 800, 'bricolage-grotesque-latin-800-normal'],
+  ['Syne', 700, 'syne-latin-700-normal'], ['Syne', 800, 'syne-latin-800-normal'],
+  ['Unbounded', 500, 'unbounded-latin-500-normal'], ['Unbounded', 800, 'unbounded-latin-800-normal'],
+  ['Space Mono', 400, 'space-mono-latin-400-normal'], ['Space Mono', 700, 'space-mono-latin-700-normal'],
+  ['Poiret One', 400, 'poiret-one-latin-400-normal'], ['Marcellus', 400, 'marcellus-latin-400-normal'],
+  ['Alfa Slab One', 400, 'alfa-slab-one-latin-400-normal'], ['Graduate', 400, 'graduate-latin-400-normal'],
+  ['Barlow Condensed', 500, 'barlow-condensed-latin-500-normal'], ['Barlow Condensed', 600, 'barlow-condensed-latin-600-normal'], ['Barlow Condensed', 700, 'barlow-condensed-latin-700-normal'],
+  ['Cormorant Garamond', 400, 'cormorant-garamond-latin-400-normal'], ['Cormorant Garamond', 500, 'cormorant-garamond-latin-500-normal'], ['Cormorant Garamond', 600, 'cormorant-garamond-latin-600-normal'], ['Cormorant Garamond', 500, 'cormorant-garamond-latin-500-italic', 'italic'],
+  ['DM Serif Display', 400, 'dm-serif-display-latin-400-normal'], ['DM Serif Display', 400, 'dm-serif-display-latin-400-italic', 'italic'],
+  ['Bebas Neue', 400, 'bebas-neue-latin-400-normal'],
+  ['Old Standard TT', 400, 'old-standard-tt-latin-400-normal'], ['Old Standard TT', 700, 'old-standard-tt-latin-700-normal'], ['Old Standard TT', 400, 'old-standard-tt-latin-400-italic', 'italic'],
 ];
 const fontCss = (root) => FONT_FILES.map(([f, w, file, st]) => `@font-face{font-family:'${f}';font-weight:${w};font-style:${st || 'normal'};src:url('${root}fonts/${file}.woff2') format('woff2');}`).join('\n');
 
@@ -32,7 +45,7 @@ const FIT = (W, maxH, mode, cap, pre = '') => `
 document.fonts.ready.then(()=>{
   const els=[...document.querySelectorAll('#t .ln')];
   let s=els.map(e=>{e.style.fontSize='100px';return 100*${W}/e.getBoundingClientRect().width;});
-  s=s.map(x=>Math.min(x,${cap}));
+  s=s.map((x,i)=>Math.min(x,+els[i].dataset.cap||${cap}));
   if('${mode}'==='shared'){const m=Math.min(...s);s=s.map(()=>m);}
   els.forEach((e,i)=>e.style.fontSize=s[i]+'px');
   const t=document.getElementById('t');const h=t.getBoundingClientRect().height;
@@ -406,5 +419,5 @@ ${e.sched.length ? `<div class="L"><div class="lab">Program</div><div class="box
 };
 
 
-window.PosterStyles = { STYLES, fontCss };
+window.PosterStyles = { STYLES, fontCss, _h: { BASE, FIT, qr, lines, lum } };
 })();

@@ -43,6 +43,15 @@ input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(3
 .thumbrow{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--muted)}
 .thumbrow img{width:54px;height:54px;object-fit:cover;border-radius:8px}
 .linkbtn{background:none;border:0;color:var(--blue);font:inherit;font-size:13px;cursor:pointer;padding:0;text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--navy);font:600 13px Poppins,system-ui,sans-serif;padding:7px 13px 7px 10px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip i{width:16px;height:16px;border-radius:5px;border:1.5px solid #b9c1d3;display:inline-block;position:relative;flex:none}
+.chip.on{border-color:var(--green);background:#effaf4}
+.chip.on i{background:var(--green);border-color:var(--green)}
+.chip.on i:after{content:'';position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.always{font-size:12.5px;color:var(--muted);margin:0}
+.count{font-size:13px;color:var(--muted);margin:0 0 10px}.count b{color:var(--navy)}
+.sty[hidden]{display:none}
 .note{font-size:13px;color:var(--muted);background:var(--cloud);border-radius:10px;padding:10px 12px;margin-top:10px}
 .styles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 @media(max-width:560px){.styles{grid-template-columns:repeat(3,1fr)}}
@@ -91,22 +100,32 @@ input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(3
       <div><label for="f-time">Time</label><input id="f-time" type="time" value="11:00"></div>
     </div>
     <label for="f-address">Address</label><input id="f-address" maxlength="48" value="880 Baker St, Costa Mesa">
-    <label for="f-note">Short note <small>(optional)</small></label><input id="f-note" maxlength="44" value="Free to attend">
-    <label for="f-details">More details <small>(optional, one per line. Start a line with a time to make a schedule)</small></label><textarea id="f-details" rows="6" maxlength="700" placeholder="10:30 AM Kids belts&#10;11:30 AM Adult belts&#10;Bring a dish to share">10:00 AM Doors open and check-in
+    <h2 style="margin-top:20px">What goes on your poster?</h2>
+    <p class="ch">Tick what you need. We only show styles that fit all of it.</p>
+    <div class="chips" id="chips"></div>
+    <p class="always">Name, date, time and place are always on the poster.</p>
+    <div data-d="photo"><label>Photo</label>
+    <div class="drop" id="photoDrop"><b>Add a photo</b>Your space, your team, last year's event<input type="file" id="photoFile" accept="image/*" hidden></div>
+    <div class="thumbrow" id="photoRow" hidden><img id="photoThumb" alt=""><span>Photo added.</span><button type="button" class="linkbtn" id="photoClear">Remove</button></div></div>
+    <div data-d="note"><label for="f-note">Short note</label><input id="f-note" maxlength="44" value="Family and friends welcome"></div>
+    <div data-d="price"><label for="f-price">Price or offer <small>(Free, $10, 50% off)</small></label><input id="f-price" maxlength="18" value="Free"></div>
+    <div data-d="sched"><label for="f-sched">Schedule <small>(one per line, start each line with a time)</small></label><textarea id="f-sched" rows="4" maxlength="600" placeholder="10:30 AM Kids belts&#10;11:30 AM Adult belts">10:00 AM Doors open and check-in
 10:30 AM Kids belt promotions
 11:30 AM Adult belt promotions
-12:30 PM Group photo and potluck
-Family and friends welcome
-Bring a dish to share
-Free parking behind the gym</textarea>
-    <label for="f-link">Link for the QR code <small>(optional)</small></label><input id="f-link" type="url" maxlength="200" value="https://ironsidejj.com" placeholder="https://">
-    <label>Photo <small>(optional)</small></label>
-    <div class="drop" id="photoDrop"><b>Add a photo</b>Your space, your team, last year's event<input type="file" id="photoFile" accept="image/*" hidden></div>
-    <div class="thumbrow" id="photoRow" hidden><img id="photoThumb" alt=""><span>Photo added.</span><button type="button" class="linkbtn" id="photoClear">Remove</button></div>
+12:30 PM Group photo and potluck</textarea></div>
+    <div data-d="extra"><label for="f-extra">Extra notes <small>(one per line)</small></label><textarea id="f-extra" rows="3" maxlength="500" placeholder="Bring a dish to share">Bring a dish to share
+Free parking behind the gym
+Kids welcome on the mats after</textarea></div>
+    <div data-d="lineup"><label for="f-lineup">Lineup <small>(one per line. Add a role after a comma)</small></label><textarea id="f-lineup" rows="3" maxlength="500" placeholder="Coach Dana Ruiz, Head instructor">Coach Dana Ruiz, Head instructor
+Marcus Lee, Kids program
+Priya Shah, Guest black belt</textarea></div>
+    <div data-d="contact"><label for="f-contact">Contact <small>(phone or email)</small></label><input id="f-contact" maxlength="40" value="(949) 555-0142"></div>
+    <div data-d="sponsors"><label for="f-sponsors">Sponsors <small>(separate with commas)</small></label><input id="f-sponsors" maxlength="120" value="Baker Street Coffee, Mesa Print Co"></div>
+    <div data-d="qr"><label for="f-link">Link for the QR code</label><input id="f-link" type="url" maxlength="200" value="https://ironsidejj.com" placeholder="https://"></div>
   </section>
   <section class="card">
     <h2>Style</h2>
-    <p class="ch">Every style is built on a real grid with real fonts.</p>
+    <p class="count" id="count"></p>
     <div class="styles" id="styles"></div>
     <div class="opts">
       <div class="seg" id="modeSeg"><button type="button" class="on" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></div>
@@ -125,14 +144,19 @@ Free parking behind the gym</textarea>
 </main>
 <script src="/poster/vendor/qrcode.js"></script>
 <script src="/poster/styles.js"></script>
+<script src="/poster/styles2.js"></script>
 <script>
 (function () {
-  const { STYLES, fontCss } = window.PosterStyles;
+  const { STYLES, fontCss, META, fitsStyle } = window.PosterStyles;
   const ROOT = location.origin + '/poster/';
-  const ORDER = [['cards', 'Cards'], ['agenda', 'Agenda'], ['bento', 'Bento'], ['program', 'Program'], ['gig', 'Gig'], ['editorial', 'Editorial'], ['night', 'Night'], ['community', 'Community'], ['ceremony', 'Ceremony'], ['arena', 'Arena']];
+  const LEGACY = ['cards', 'agenda', 'bento', 'program', 'gig', 'editorial', 'night', 'community', 'ceremony', 'arena'];
+  const ORDER = ['cards', 'cover', 'studio', 'split', 'ticket', 'paperback', 'bauhaus', 'rays', 'invite', 'echo', 'deco', 'broadside', 'deal', 'daybook', 'trail', 'varsity', 'lineup', 'menu', 'transit', 'gazette', 'receipt', 'agenda', 'bento', 'program', 'gig', 'editorial', 'night', 'community', 'ceremony', 'arena'].map((k) => [k, META[k].name]);
+  // the details a visitor can tick. Styles that cannot hold a ticked detail are hidden.
+  const DETAILS = [['photo', 'Photo'], ['note', 'Short note'], ['price', 'Price or offer'], ['sched', 'Schedule'], ['extra', 'Extra notes'], ['lineup', 'Lineup'], ['contact', 'Contact'], ['sponsors', 'Sponsors'], ['qr', 'QR code']];
+  const on = { photo: true, note: true, price: false, sched: false, extra: false, lineup: false, contact: false, sponsors: false, qr: true };
   // swatch: [accent, deep ink partner]
   const SWATCHES = [['#E5341D', '#1A1414'], ['#FF5A1F', '#0E2A47'], ['#F2C230', '#3A0F4F'], ['#1FB264', '#0F2A1E'], ['#1F6F6B', '#10201F'], ['#1F4BFF', '#0B1033'], ['#5B3DF5', '#160F33'], ['#FF3D8B', '#22102A']];
-  const DEFAULT_SW = { agenda: 5, bento: 3, program: 0, cards: 6, gig: 2, editorial: 0, night: 7, community: 1, ceremony: 0, arena: 0 };
+  const DEFAULT_SW = { agenda: 5, bento: 3, program: 0, cards: 6, gig: 2, editorial: 0, night: 7, community: 1, ceremony: 0, arena: 0, paperback: 4, echo: 0, invite: 4, rays: 1, bauhaus: 5, deal: 2, menu: 0, cover: 0, split: 6, studio: 1, broadside: 0, ticket: 5, deco: 2, lineup: 7, varsity: 5, trail: 3, daybook: 0, transit: 5, gazette: 0, receipt: 3 };
   const state = { style: 'cards', dark: false, sw: null, photo: null };
 
   // ---------- colour helpers
@@ -157,15 +181,15 @@ Free parking behind the gym</textarea>
   const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  function splitTitle(raw) {
+  function splitTitle(raw, maxLines) {
     const t = raw.trim() || 'Your Event';
     if (t.includes('\n')) return t.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 3);
     const w = t.split(/\s+/);
     if (w.length === 1) return w;
-    const n = w.length <= 4 ? 2 : 3;
+    const n = w.length <= 4 ? 2 : (maxLines >= 4 && t.length > 30 ? 4 : 3);
     let best = null;
     const tryCuts = (cuts) => { const parts = []; let p = 0; for (const c of [...cuts, w.length]) { parts.push(w.slice(p, c).join(' ')); p = c; } const m = Math.max(...parts.map((x) => x.length)); if (!best || m < best.m) best = { m, parts }; };
-    for (let i = 1; i < w.length; i++) { if (n === 2) tryCuts([i]); else for (let j = i + 1; j < w.length; j++) tryCuts([i, j]); }
+    for (let i = 1; i < w.length; i++) { if (n === 2) tryCuts([i]); else for (let j = i + 1; j < w.length; j++) { if (n === 3) tryCuts([i, j]); else for (let k = j + 1; k < w.length; k++) tryCuts([i, j, k]); } }
     return best.parts;
   }
   function timeLabel(v) {
@@ -180,18 +204,26 @@ Free parking behind the gym</textarea>
   // details: lines that start with a time become schedule rows, the rest are notes
   const TIME_RE = /^((?:\d{1,2}:\d{2}\s*(?:[ap]\.?m\.?)?|\d{1,2}\s*[ap]\.?m\.?)(?:\s*(?:-|to|\u2013)\s*(?:\d{1,2}(?::\d{2})?\s*(?:[ap]\.?m\.?)?))?|noon|midnight)\s*(?:[-|:.\u2013]\s*)?(.+)$/i;
   const fixWhen = (w) => w.replace(/\s*([ap])\.?m\.?/gi, (m, x) => ' ' + x.toUpperCase() + 'M').replace(/\s*(?:-|to|\u2013)\s*/i, '-').replace(/^noon$/i, 'Noon').replace(/^midnight$/i, 'Midnight').trim();
+  const rowsOf = (id, max) => $(id).value.split('\n').map((l) => l.trim().replace(/^[-*\u2022]\s*/, '')).filter(Boolean).slice(0, max);
   function details() {
-    const sched = [], extra = [];
-    $('f-details').value.split('\n').map((l) => l.trim().replace(/^[-*\u2022]\s*/, '')).filter(Boolean).slice(0, 14).forEach((l) => {
-      const m = TIME_RE.exec(l);
-      if (m && m[2]) sched.push({ when: esc(fixWhen(m[1])), what: esc(m[2].slice(0, 70)) }); else extra.push(esc(l.slice(0, 80)));
-    });
-    return { sched, extra };
+    const sched = on.sched ? rowsOf('f-sched', 10).map((l) => { const m = TIME_RE.exec(l); return m && m[2] ? { when: esc(fixWhen(m[1])), what: esc(m[2].slice(0, 70)) } : { when: '', what: esc(l.slice(0, 70)) }; }) : [];
+    const extra = on.extra ? rowsOf('f-extra', 8).map((l) => esc(l.slice(0, 80))) : [];
+    const lineup = on.lineup ? rowsOf('f-lineup', 14).map((l) => { const i = l.indexOf(','); return { name: esc((i < 0 ? l : l.slice(0, i)).trim().slice(0, 40)), role: esc(i < 0 ? '' : l.slice(i + 1).trim().slice(0, 40)) }; }) : [];
+    const sponsors = on.sponsors ? $('f-sponsors').value.split(',').map((x) => esc(x.trim().slice(0, 40))).filter(Boolean).slice(0, 6) : [];
+    return { sched, extra, lineup, sponsors };
   }
-  function eventData(swIdx) {
-    const title = splitTitle($('f-title').value).map(esc);
+  // what the picker asks of a style: ticked details, with row counts for the lists
+  function want() {
+    const d = details();
+    return { photo: on.photo, note: on.note, price: on.price, contact: on.contact, sponsors: on.sponsors, qr: on.qr, sched: on.sched ? Math.max(1, d.sched.length) : 0, extra: on.extra ? Math.max(1, d.extra.length) : 0, lineup: on.lineup ? Math.max(1, d.lineup.length) : 0 };
+  }
+  function eventData(swIdx, styleKey) {
+    const title = splitTitle($('f-title').value, (META[styleKey] || {}).lines || 3).map(esc);
     const d = $('f-date').value ? new Date($('f-date').value + 'T12:00:00') : new Date();
-    const link = $('f-link').value.trim();
+    const link = on.qr ? $('f-link').value.trim() : '';
+    const price = on.price ? esc($('f-price').value.trim()) : '';
+    let note = on.note ? esc($('f-note').value) : '';
+    if (price && LEGACY.includes(styleKey)) note = [note, price].filter(Boolean).join(' \u00b7 ');
     let url = '';
     try { if (link) url = new URL(/^https?:/.test(link) ? link : 'https://' + link).hostname.replace(/^www\./, ''); } catch (e) { url = ''; }
     const c = palette(swIdx);
@@ -199,15 +231,15 @@ Free parking behind the gym</textarea>
       kicker: esc($('f-kicker').value) || 'Event', host: esc($('f-host').value) || 'Your business',
       title, titleEm: title.length > 1 ? 1 : 0,
       dow: DOW[d.getDay()], dowS: DOW[d.getDay()].slice(0, 3), mon: MON[d.getMonth()], monS: MON[d.getMonth()].slice(0, 3), day: String(d.getDate()),
-      time: timeLabel($('f-time').value), address: esc($('f-address').value), note: esc($('f-note').value),
+      time: timeLabel($('f-time').value), address: esc($('f-address').value), note, price, contact: on.contact ? esc($('f-contact').value.trim()) : '',
       url: esc(url), link: url ? (/^https?:/.test(link) ? link : 'https://' + link) : '',
-      photo: state.photo || placeholderPhoto(SWATCHES[swIdx][0]), pos: '50% 45%', c, ...details(),
+      photo: (on.photo && state.photo) || placeholderPhoto(SWATCHES[swIdx][0]), hasPhoto: !!(on.photo && state.photo), pos: state.pos || '50% 45%', c, ...details(),
     };
   }
 
   // ---------- rendering into isolated iframes
   async function docFor(styleKey, swIdx, withExporter) {
-    const body = await STYLES[styleKey](eventData(swIdx), state.dark);
+    const body = await STYLES[styleKey](eventData(swIdx, styleKey), state.dark);
     return `<!doctype html><html><head><meta charset="utf-8"><style>${fontCss(ROOT)}</style></head><body style="margin:0">${body}</body></html>`;
   }
   function fit(frame, holder) { frame.style.transform = `scale(${holder.clientWidth / 1080})`; }
@@ -250,8 +282,20 @@ Free parking behind the gym</textarea>
 
   let bigFrame = null, gen = 0;
   async function renderBig() { const my = ++gen; const f = await render($('bigFrame'), state.style, swFor(state.style), true); if (my === gen) bigFrame = f; }
-  async function renderThumbs() { for (const b of stylesEl.children) await render(b.querySelector('.fr'), b.dataset.k, swFor(b.dataset.k), false); }
-  function renderAll() { renderBig(); renderThumbs(); }
+  let tgen = 0;
+  async function renderThumbs() { const my = ++tgen; for (const b of stylesEl.children) { if (my !== tgen) return; if (!b.hidden) await render(b.querySelector('.fr'), b.dataset.k, swFor(b.dataset.k), false); } }
+  // hide styles that cannot hold the ticked details, and move off a style that just got hidden
+  function applyFilter() {
+    const w = want(); let shown = 0, first = null;
+    for (const b of stylesEl.children) { const ok = fitsStyle(b.dataset.k, w); b.hidden = !ok; if (ok) { shown++; first = first || b; } }
+    $('count').innerHTML = shown ? `<b>${shown} of ${ORDER.length} styles</b> fit what you ticked.` : '<b>No style holds all of that.</b> Untick a detail or shorten a list.';
+    const cur = [...stylesEl.children].find((x) => x.dataset.k === state.style);
+    if (cur && cur.hidden && first) { state.style = first.dataset.k; [...stylesEl.children].forEach((x) => x.classList.toggle('on', x === first)); paintSwatches(); }
+  }
+  const chipsEl = $('chips');
+  function paintDetails() { [...chipsEl.children].forEach((b) => b.classList.toggle('on', on[b.dataset.d])); document.querySelectorAll('[data-d]:not(.chip)').forEach((el) => { el.hidden = !on[el.dataset.d]; }); }
+  DETAILS.forEach(([k, n]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.d = k; b.innerHTML = `<i></i>${n}`; b.onclick = () => { on[k] = !on[k]; paintDetails(); renderAll(); }; chipsEl.appendChild(b); });
+  function renderAll() { applyFilter(); renderBig(); renderThumbs(); }
   let deb; document.querySelectorAll('main input:not([type=file]), main textarea').forEach((el) => el.addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(renderAll, 450); }));
   window.addEventListener('resize', () => document.querySelectorAll('.fr iframe').forEach((f) => fit(f, f.parentElement)));
 
@@ -291,8 +335,11 @@ Free parking behind the gym</textarea>
       if (!r.ok || !j.fields) return say(j.error || 'Could not read that poster. Fill in the details below.');
       const F = j.fields;
       for (const [k, id] of [['title', 'f-title'], ['kicker', 'f-kicker'], ['host', 'f-host'], ['date', 'f-date'], ['time', 'f-time'], ['address', 'f-address'], ['note', 'f-note'], ['link', 'f-link']]) $(id).value = F[k] || '';
-      $('f-details').value = Array.isArray(F.details) ? F.details.join('\n') : '';
-      const btn = j.style && [...stylesEl.children].find((x) => x.dataset.k === j.style);
+      const dl = Array.isArray(F.details) ? F.details.map((x) => String(x).trim()).filter(Boolean) : [];
+      $('f-sched').value = dl.filter((l) => TIME_RE.test(l)).join('\n'); $('f-extra').value = dl.filter((l) => !TIME_RE.test(l)).join('\n');
+      Object.assign(on, { note: !!F.note, qr: !!F.link, sched: !!$('f-sched').value, extra: !!$('f-extra').value, price: false, lineup: false, contact: false, sponsors: false });
+      paintDetails(); applyFilter();
+      const btn = j.style && [...stylesEl.children].find((x) => x.dataset.k === j.style && !x.hidden);
       if (btn) btn.click();
       renderAll();
       say('Done. Check the details below, then pick a style and color.');
@@ -347,13 +394,13 @@ Free parking behind the gym</textarea>
     } catch (e) { alert('Something went wrong making the file. Please try again.'); console.error(e); }
     btn.disabled = false; btn.textContent = label;
   }
-    if (/[?&]debug=1/.test(location.search)) window.__poster = { exportPng: (sc) => exportPng(bigFrame, sc) };
+    if (/[?&]debug=1/.test(location.search)) window.__poster = { exportPng: (sc) => exportPng(bigFrame, sc), docFor, state, on, paintDetails, renderAll, swFor };
   $('dl').onclick = () => download(false);
   $('dlStory').onclick = () => download(true);
 
   // start: default date two weeks out
   const d = new Date(Date.now() + 14 * 864e5); $('f-date').value = d.toISOString().slice(0, 10);
-  paintSwatches(); renderAll();
+  paintDetails(); paintSwatches(); renderAll();
 })();
 </script>
 </body></html>
