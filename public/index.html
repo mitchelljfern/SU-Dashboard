@@ -7220,7 +7220,7 @@ class Component extends DCLogic {
     const S=this.state;
     if(!isTeam || sectionNow!=='emaillists') return {secMail:false};
     const norm=e=>String(e||'').trim().toLowerCase();
-    const SRC={client:'Client',consult:'Booked a call',inquiry:'Inquiry',trial:'Free trial',manual:'Added by hand'};
+    const SRC={client:'Client',consult:'Booked a call',inquiry:'Inquiry',trial:'Free trial',manual:'Added by hand',website:'Website popup'};
     const STAGE={new:'New',researched:'Researched',drafted:'Email drafted',sent:'Emailed',replied:'Replied',notnow:'Not now',skip:'Skipped'};
     // Outreach pipeline addresses. A free trial signup is an inbound customer,
     // so it does not hold.
