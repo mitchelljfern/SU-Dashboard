@@ -14,6 +14,9 @@
     // empty lists back. lead_emails is written by the nightly outreach run and
     // only ever read here.
     'leads', 'lead_notes', 'lead_emails',
+    // Newsletter and other list contacts. Team-only, so a client load gets an
+    // empty list. Outreach leads are never copied in: see migration 046.
+    'mailing_contacts',
     // Metricool snapshots for the team Content Map. Team-only in Postgres, so a
     // client load gets an empty list. Written by the daily social agent.
     'content_stats',
