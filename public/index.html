@@ -5952,6 +5952,64 @@
         </div>
       </sc-if>
 
+      <sc-if value="{{ secMail }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="font-size:13.5px;color:var(--text-muted);line-height:1.55;max-width:760px">Who gets the weekly newsletter. Only people who came to us or work with us go on the list. Businesses in cold outreach are held, and client website leads never appear here.</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <sc-for list="{{ mailTiles }}" as="t" hint-placeholder-count="4">
+              <button onClick="{{ t.select }}" style="{{ t.style }}"><span style="{{ t.numStyle }}">{{ t.n }}</span><span style="{{ t.labStyle }}">{{ t.label }}</span></button>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input value="{{ mailQ }}" onChange="{{ onMailQ }}" placeholder="Search name, email or company" style="flex:1;min-width:220px;border:1px solid var(--gray-200);border-radius:10px;padding:9px 11px;font-size:13px;font-family:var(--font-body)">
+            <button onClick="{{ mailExport }}" style="background:transparent;border:1px solid var(--ink-40);color:var(--navy);border-radius:10px;padding:8px 13px;font-size:13px;cursor:pointer;font-family:var(--font-body)">{{ mailExportLabel }}</button>
+          </div>
+          <sc-if value="{{ mailIsHeld }}" hint-placeholder-val="{{ false }}">
+            <div style="background:rgba(214,143,46,.10);border:1px solid rgba(214,143,46,.35);border-radius:10px;padding:10px 12px;font-size:13px;color:#7a4f12">{{ mailHeldNote }}</div>
+          </sc-if>
+          <div style="background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:2px">
+            <sc-if value="{{ mailEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:13.5px;color:var(--text-muted);padding:16px 12px">{{ mailEmptyText }}</div>
+            </sc-if>
+            <sc-for list="{{ mailRows }}" as="r" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;border-bottom:1px solid var(--border-hairline)">
+                <div onClick="{{ r.toggle }}" style="{{ r.rowStyle }}">
+                  <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                    <span style="font-size:14.5px;font-weight:700;color:var(--navy)">{{ r.name }}</span>
+                    <span style="font-size:12.5px;color:var(--text-muted);overflow-wrap:anywhere">{{ r.sub }}</span>
+                  </div>
+                  <span style="{{ r.pillStyle }}">{{ r.pill }}</span>
+                </div>
+                <sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}">
+                  <div style="padding:4px 16px 16px;display:flex;flex-direction:column;gap:12px">
+                    <sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ true }}">
+                      <div style="font-size:13px;color:var(--navy);line-height:1.5">{{ r.note }}</div>
+                    </sc-if>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                      <sc-for list="{{ r.actions }}" as="a" hint-placeholder-count="3">
+                        <button onClick="{{ a.run }}" style="{{ a.style }}">{{ a.label }}</button>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <div style="background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+            <span style="font-size:13px;font-weight:700;color:var(--navy)">Add someone</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <input value="{{ mailNewEmail }}" onChange="{{ onMailNewEmail }}" placeholder="Email" style="flex:1.4;min-width:200px;border:1px solid var(--gray-200);border-radius:10px;padding:9px 11px;font-size:13px;font-family:var(--font-body)">
+              <input value="{{ mailNewName }}" onChange="{{ onMailNewName }}" placeholder="Name" style="flex:1;min-width:140px;border:1px solid var(--gray-200);border-radius:10px;padding:9px 11px;font-size:13px;font-family:var(--font-body)">
+              <input value="{{ mailNewCompany }}" onChange="{{ onMailNewCompany }}" placeholder="Company" style="flex:1;min-width:140px;border:1px solid var(--gray-200);border-radius:10px;padding:9px 11px;font-size:13px;font-family:var(--font-body)">
+              <button onClick="{{ mailAdd }}" style="background:var(--green);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font-body)">Add to the list</button>
+            </div>
+            <sc-if value="{{ hasMailMsg }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:12.5px;color:var(--text-muted)">{{ mailMsg }}</div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+
       <sc-if value="{{ secGrowth }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:14px">
           <div style="font-size:13.5px;color:var(--text-muted);line-height:1.55;max-width:760px">How Social Upgrades is finding new customers, last 30 days. Email, leads and content are live. Ads, social and SEO come from the daily sync with Meta, Metricool and Ahrefs.</div>
@@ -6632,7 +6690,7 @@ class Component extends DCLogic {
     };
   }
   emptyData(){
-    return {clients:[],todos:[],work:[],requests:[],updates:[],messages:[],files:[],invoices:[],log:[],strategy:[],report_docs:[],chatbot_intake:[],leads:[],lead_notes:[],lead_emails:[],site_leads:[],reports:{},team:[],payments:[],time:[],rates:[],people:[],reads:[],team_chats:[],chatsReady:false};
+    return {clients:[],todos:[],work:[],requests:[],updates:[],messages:[],files:[],invoices:[],log:[],strategy:[],report_docs:[],chatbot_intake:[],leads:[],lead_notes:[],lead_emails:[],mailing_contacts:[],site_leads:[],reports:{},team:[],payments:[],time:[],rates:[],people:[],reads:[],team_chats:[],chatsReady:false};
   }
   componentDidMount(){
     window.SUBoot.ready.then(({profile,data})=>{
@@ -7150,6 +7208,92 @@ class Component extends DCLogic {
     });
     return {secTrials:true, trialTiles:tiles, trialRows:rows, trialEmpty:!rows.length,
       trialEmptyText: all.length? 'Nothing in this view.' : 'No free trials yet. They show up here the moment someone checks out.'};
+  }
+  // Email lists: who Social Upgrades may email as a list, the weekly
+  // newsletter first. Contacts live in mailing_contacts. Two groups never go
+  // in there: a client's own website leads (site_leads), and anyone in the
+  // outreach pipeline (leads). Outreach leads show here as Held, read straight
+  // from leads, so they cannot be made active by accident. The database view
+  // newsletter_recipients applies the same rule for anything that sends.
+  mailVals(ctx){
+    const {isTeam, sectionNow, D, saveCsv, me} = ctx;
+    const S=this.state;
+    if(!isTeam || sectionNow!=='emaillists') return {secMail:false};
+    const norm=e=>String(e||'').trim().toLowerCase();
+    const SRC={client:'Client',consult:'Booked a call',inquiry:'Inquiry',trial:'Free trial',manual:'Added by hand'};
+    const STAGE={new:'New',researched:'Researched',drafted:'Email drafted',sent:'Emailed',replied:'Replied',notnow:'Not now',skip:'Skipped'};
+    // Outreach pipeline addresses. A free trial signup is an inbound customer,
+    // so it does not hold.
+    const heldMap=new Map();
+    (D.leads||[]).forEach(l=>{ const e=norm(l.email); if(!e || l.source==='trial' || l.stage==='test') return; if(!heldMap.has(e)) heldMap.set(e,l); });
+    const all=(D.mailing_contacts||[]).slice().sort((a,b)=>String(a.name||a.email).localeCompare(String(b.name||b.email)));
+    const stateOf=c=> (c.status==='active' && heldMap.has(norm(c.email))) ? 'held' : (c.status||'review');
+    const counts={active:0,review:0,unsubscribed:0,bounced:0};
+    all.forEach(c=>{ const st=stateOf(c); if(counts[st]!=null) counts[st]++; });
+    const mf=S.mailFilter||'active';
+    const q=norm(S.mailQ);
+    const hit=(...xs)=>!q || xs.some(x=>norm(x).includes(q));
+    const tiles=[['active','On the list',counts.active],['review','Needs your OK',counts.review],['held','Held, in outreach',heldMap.size],
+      ['off','Unsubscribed or bounced',counts.unsubscribed+counts.bounced]].map(([k,lab,n])=>{ const on=mf===k;
+      return {label:lab,n,select:()=>this.setState({mailFilter:k,mailOpen:null}),
+        style:{background:on?'var(--navy)':'var(--surface-card)',border:'1px solid '+(on?'var(--navy)':'var(--border-card)'),borderRadius:12,
+          padding:'10px 16px',display:'flex',flexDirection:'column',alignItems:'flex-start',gap:3,cursor:'pointer',minWidth:110,fontFamily:'var(--font-body)'},
+        numStyle:{fontFamily:'var(--font-display)',fontWeight:800,fontSize:22,lineHeight:1,color:on?'#fff':'var(--navy)'},
+        labStyle:{fontSize:10.5,fontWeight:700,letterSpacing:'.06em',textTransform:'uppercase',color:on?'#fff':'var(--navy)'}}; });
+    const setStatus=(id,status,word)=>this.set(x=>{ const c=(x.mailing_contacts||[]).find(y=>y.id===id); if(!c) return x;
+      c.status=status; c.statusAt=new Date().toISOString();
+      this.logEv(x,'', 'Email list: '+(c.name||c.email)+' '+word); return x; });
+    const rowBase={display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,padding:'13px 16px',borderRadius:10,flexWrap:'wrap'};
+    const btn={background:'transparent',border:'1px solid var(--ink-40)',color:'var(--navy)',borderRadius:10,padding:'8px 13px',fontSize:13,cursor:'pointer',fontFamily:'var(--font-body)'};
+    const btnGo=Object.assign({},btn,{background:'var(--green)',border:'1px solid var(--green)',color:'#fff',fontWeight:700});
+    let rows;
+    if(mf==='held'){
+      rows=Array.from(heldMap.entries()).filter(([e,l])=>hit(e,l.name,l.city,l.niche))
+        .sort((a,b)=>String(a[1].name||'').localeCompare(String(b[1].name||''))).slice(0,300).map(([e,l])=>({
+          name:l.name||e, sub:[e, l.industry||l.niche, l.city||l.county].filter(Boolean).join(' · '),
+          pill:'Outreach: '+(STAGE[l.stage]||l.stage||'in pipeline'), pillStyle:this.badge('gray'),
+          open:false, toggle:()=>{}, rowStyle:rowBase, hasNote:false, note:'', actions:[] }));
+    } else {
+      rows=all.filter(c=>{ const st=stateOf(c); return (mf==='off'? (st==='unsubscribed'||st==='bounced') : st===mf) && hit(c.email,c.name,c.company,c.note); }).map(c=>{
+        const st=stateOf(c), open=S.mailOpen===c.id;
+        const [pill,tone]= st==='active'?['On the list','green'] : st==='review'?['Needs your OK','amber'] : st==='unsubscribed'?['Unsubscribed','gray'] : ['Bounced','red'];
+        const actions=[];
+        if(st==='review') actions.push({label:'Add to the list',style:btnGo,run:()=>setStatus(c.id,'active','added to the newsletter list')});
+        if(st==='active') actions.push({label:'Move to review',style:btn,run:()=>setStatus(c.id,'review','moved to review')});
+        if(st==='active'||st==='review') actions.push({label:'Unsubscribe',style:btn,run:()=>setStatus(c.id,'unsubscribed','unsubscribed')});
+        if(st==='active') actions.push({label:'Mark bounced',style:btn,run:()=>setStatus(c.id,'bounced','marked bounced')});
+        if(st==='unsubscribed'||st==='bounced') actions.push({label:'Move to review',style:btn,run:()=>setStatus(c.id,'review','moved to review')});
+        if(st==='review') actions.push({label:'Remove',style:Object.assign({},btn,{border:'none',color:'var(--text-muted)',textDecoration:'underline'}),
+          run:()=>this.set(x=>{ x.mailing_contacts=(x.mailing_contacts||[]).filter(y=>y.id!==c.id); this.logEv(x,'', 'Email list: removed '+(c.name||c.email)); return x; })});
+        return { name:c.name||c.email, sub:[c.email, c.company, SRC[c.source]||c.source].filter(Boolean).join(' · '),
+          pill, pillStyle:this.badge(tone), open, toggle:()=>this.setState({mailOpen:open?null:c.id}),
+          rowStyle:Object.assign({},rowBase,{cursor:'pointer',background:open?'rgba(31,178,100,.06)':'transparent'}),
+          hasNote:!!(c.note||c.addedBy), note:[c.note, c.addedBy? 'Added: '+c.addedBy : ''].filter(Boolean).join(' '), actions };
+      });
+    }
+    // Add by hand. An address in the outreach pipeline is refused, and so is
+    // one already here.
+    const nw=S.mailNew||{};
+    const setNew=k=>e=>{ const val=e.target.value; this.setState(s=>({mailNew:Object.assign({},s.mailNew||{},{[k]:val}),mailMsg:''})); };
+    const add=()=>{ const email=norm(nw.email);
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ this.setState({mailMsg:'That does not look like an email address.'}); return; }
+      if(all.some(c=>norm(c.email)===email)){ this.setState({mailMsg:'That address is already here.'}); return; }
+      if(heldMap.has(email)){ this.setState({mailMsg:'That address is in the outreach pipeline, so it stays held.',mailFilter:'held',mailQ:email}); return; }
+      this.set(x=>{ (x.mailing_contacts=x.mailing_contacts||[]).push({id:this.uid(),clientId:'',ts:Date.now(),email,
+          name:String(nw.name||'').trim(),company:String(nw.company||'').trim(),status:'active',source:'manual',lists:['newsletter'],
+          note:'',addedAt:new Date().toISOString(),addedBy:String((me&&(me.name||me.email))||'Team')});
+        this.logEv(x,'', 'Email list: added '+email); return x; });
+      this.setState({mailNew:{},mailMsg:'Added.',mailFilter:'active'}); };
+    const sendable=all.filter(c=>stateOf(c)==='active');
+    const EMPTY={active:'Nobody on the list yet.',review:'Nothing waiting on you.',held:'No outreach leads with an email address.',off:'No unsubscribes or bounces.'};
+    return {secMail:true, mailTiles:tiles, mailRows:rows, mailEmpty:!rows.length, mailEmptyText:q?'Nothing matches that search.':EMPTY[mf],
+      mailQ:S.mailQ||'', onMailQ:e=>this.setState({mailQ:e.target.value}),
+      mailIsHeld:mf==='held', mailHeldNote:'These businesses are in the outreach pipeline, so they are already getting emails from us. They stay off every list until you say otherwise. Manage them on the Leads page.',
+      mailNewEmail:nw.email||'', mailNewName:nw.name||'', mailNewCompany:nw.company||'',
+      onMailNewEmail:setNew('email'), onMailNewName:setNew('name'), onMailNewCompany:setNew('company'), mailAdd:add,
+      mailMsg:S.mailMsg||'', hasMailMsg:!!S.mailMsg,
+      mailExport:()=>saveCsv('newsletter-list.csv',['Email','Name','Company','Source'],sendable.map(c=>[c.email,c.name||'',c.company||'',SRC[c.source]||c.source||''])),
+      mailExportLabel:'Export the list ('+sendable.length+')'};
   }
   // Growth: one screen for how Social Upgrades itself is finding customers,
   // and a details page per channel behind it.
@@ -9383,7 +9527,7 @@ class Component extends DCLogic {
       ['g-work','Work',[['board','Workboard'],['todos','To-Dos'],['time','Hours'],['workreports','Reports']]],
       ['messages','Messages'],
       ['g-clients','Clients',[['clients','All Clients'],['brand','Brand Kits'],['chatbot','AI Chatbots'],['reports','Reports'],['siteleads','Website Leads'],['shows','Shows'],['invoicing','Invoicing']]],
-      ['g-growth','Growth',[['growth','Overview'],['channels','Channel Details'],['leads','Leads'],['trials','Free Trials'],['content','Content Map']]],
+      ['g-growth','Growth',[['growth','Overview'],['channels','Channel Details'],['leads','Leads'],['trials','Free Trials'],['emaillists','Email Lists'],['content','Content Map']]],
       ['g-team','Team',[['activity','Activity Log'],['team','People'],['payments','Team Pay']]]
     ].map(([id,label,kids])=> kids ? [id,label,kids.filter(([k])=>k!=='invoicing'||canBilling)] : [id,label]);
     const teamGroupOf = sid => TEAM_TREE.find(([,,kids])=>kids&&kids.some(([k])=>k===sid)) || null;
@@ -9523,6 +9667,8 @@ class Component extends DCLogic {
       // A website lead nobody has contacted yet. The client counts their own,
       // the team counts every client's.
       if(id==='siteleads'){ const n=siteLeadsAll.filter(l=>(isTeam||l.clientId===client.id)&&String(l.status||'new')==='new').length; if(n) return n; }
+      // A contact waiting on a yes or no before it can join a list.
+      if(isTeam && id==='emaillists'){ const n=(D.mailing_contacts||[]).filter(c=>c.status==='review').length; if(n) return n; }
       // A trial whose details are in is a draft on the clock.
       if(isTeam && id==='trials'){ const n=(D.leads||[]).filter(l=>l.source==='trial'&&l.formDone&&l.stage!=='trial-delivered'&&l.stage!=='trial-cancelled'&&l.stage!=='test'&&!l.deliveredAt).length; if(n) return n; }
       // An idea with a date inside the week needs a yes or a no before it can
@@ -9585,7 +9731,7 @@ class Component extends DCLogic {
     const ICON_FOR = isTeam
       ? {overview:'home','g-work':'work',board:'board',todos:'check',time:'clock',workreports:'chart',messages:'msg',
          'g-clients':'building',clients:'users',brand:'drop',chatbot:'bot',reports:'chart',siteleads:'inbox',shows:'play',invoicing:'card',
-         'g-growth':'trend',growth:'chart',channels:'pulse',leads:'target',trials:'zap',content:'cal','g-team':'users',activity:'pulse',team:'user',payments:'dollar'}
+         'g-growth':'trend',growth:'chart',channels:'pulse',leads:'target',trials:'zap',emaillists:'users',content:'cal','g-team':'users',activity:'pulse',team:'user',payments:'dollar'}
       : {home:'home',shows:'play',siteleads:'target','g-work':'work',updates:'bell',requests:'inbox',todos:'check',messages:'msg',
          'g-growth':'trend',strategy:'cal',reports:'chart',chatbot:'bot','g-brand':'drop',brand:'drop',files:'folder',
          'g-account':'user',team:'users',billing:'card'};
@@ -9632,7 +9778,7 @@ class Component extends DCLogic {
       icoCollapse:ico('panel',16), icoExpand:ico('panel',18), icoOut:ico('out',18), icoBack:ico('back',18), icoCall:ico('phone',18), icoMore:ico('more',18),
       toggleNav:()=>this.setState(s2=>{ const v=!s2.navMin; try{ localStorage.setItem('su_nav_min',v?'1':'0'); }catch(e){} return {navMin:v}; })};
     const headings = isTeam
-      ? {overview:['Internal Dashboard','Overview'],board:['Internal Dashboard','Workboard'],clients:['Internal Dashboard','All Clients'],leads:['Internal Dashboard','Leads'],trials:['Growth','Free Trials'],growth:['Growth','Overview'],channels:['Growth','Channel Details'],activity:['Team','Activity Log'],content:['Internal Dashboard','Content Map'],requests:['Internal Dashboard','Requests'],todos:['Internal Dashboard','To-Dos'],messages:['Internal Dashboard','Messages'],time:['Internal Dashboard','Hours'],workreports:['Internal Dashboard','Reports'],reports:['Internal Dashboard','Reports'],shows:['Internal Dashboard','Shows · Slipstream'],invoicing:['Internal Dashboard','Invoicing'],payments:['Internal Dashboard','Team Pay'],team:['Internal Dashboard','People']}
+      ? {overview:['Internal Dashboard','Overview'],board:['Internal Dashboard','Workboard'],clients:['Internal Dashboard','All Clients'],leads:['Internal Dashboard','Leads'],trials:['Growth','Free Trials'],emaillists:['Growth','Email Lists'],growth:['Growth','Overview'],channels:['Growth','Channel Details'],activity:['Team','Activity Log'],content:['Internal Dashboard','Content Map'],requests:['Internal Dashboard','Requests'],todos:['Internal Dashboard','To-Dos'],messages:['Internal Dashboard','Messages'],time:['Internal Dashboard','Hours'],workreports:['Internal Dashboard','Reports'],reports:['Internal Dashboard','Reports'],shows:['Internal Dashboard','Shows · Slipstream'],invoicing:['Internal Dashboard','Invoicing'],payments:['Internal Dashboard','Team Pay'],team:['Internal Dashboard','People']}
       : {home:[client.name,'Dashboard'],updates:[client.name,'Latest Updates'],requests:[client.name,'Requests'],todos:[client.name,client.name+' To-Dos'],strategy:[client.name,'Content Map · '+chan.label],messages:[client.name,'Messages'],schedule:[client.name,'Meet with Social Upgrades'],files:[client.name,'Files & Content'],team:[client.name,'Team'],reports:[client.name,'Reports'],billing:[client.name,'Billing'],shows:[client.name,'Shows']};
     headings.brand = isTeam ? ['Clients','Brand Kits'] : ['Logos · Colors · Rules','Brand Kit'];
     headings.siteleads = isTeam ? ['Clients','Website Leads'] : [client.name,'Leads'];
@@ -13824,6 +13970,7 @@ class Component extends DCLogic {
     const cbv = this.chatbotVals({isTeam, client, sectionNow, D0, portalBizs, curBiz, bizList, me,
       saveCsv, copyFallback, downloadFile, startUploads, takeFiles, clientColor});
     const trv = this.trialsVals({isTeam, sectionNow, D, copyText});
+    const mlv = this.mailVals({isTeam, sectionNow, D, saveCsv, me});
     const grv = this.growthVals({isTeam, sectionNow, D, ico, openSection});
     return {
       ...leadVals,
@@ -13833,6 +13980,7 @@ class Component extends DCLogic {
       openActivityLog:openSection('activity'),
       ...cbv,
       ...trv,
+      ...mlv,
       ...grv,
       isTeam, isClient:!isTeam, clients:D.clients, viewClient:S.viewClient, portalName:curBiz? curBiz.name : client.name,
       // Umbrella accounts (e.g. Double Ops + Bravo Boxing) list every business
