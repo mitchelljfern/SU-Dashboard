@@ -703,6 +703,7 @@ ${CREDIT}</div>${FIT(952, 176, 'shared', 116)}`;
 .lede{font:400 44px/1.15 'Playfair Display';font-style:italic}
 .r{display:flex;gap:.7em;padding:.36em 0;border-bottom:1px solid ${line};line-height:1.22}
 .r b{font-weight:700;color:${ac};white-space:nowrap}
+.box:not(.ex) .r b:first-child{min-width:4.7em}
 .dt{border:2px solid ${fg};padding:16px 18px 18px;margin-bottom:20px;flex:none}
 .dt b{display:block;font:700 15px 'Old Standard TT';letter-spacing:.2em;text-transform:uppercase;color:${ac}}
 .dt span{display:block;font:700 27px/1.15 'Playfair Display';margin:4px 0 12px}
@@ -722,7 +723,7 @@ ${(e.extra.length || feat) && e.note ? `<div class="deck">${e.note}</div>` : '<d
 ${right}${right ? '' : '<div class="box"></div>'}
 ${e.link || e.contact ? `<div class="qw">${await qrBox(e, fg, bg)}<span>${[e.url, e.contact].filter(Boolean).join('<br>')}</span></div>` : ''}</div></div>
 ${e.sponsors.length ? `<div class="sp">Sponsors: ${e.sponsors.join(' &middot; ')}</div>` : ''}
-${CREDIT}</div>${FIT(940, e.title.length > 2 ? 280 : 225, 'shared', 132, MAST(952, 96))}`;
+${CREDIT}</div>${FIT(940, e.title.length > 2 ? 280 : 225, 'shared', 132, MAST(952, 96) + `document.querySelector('.cols').style.top=(document.querySelector('.deck').getBoundingClientRect().bottom)+'px';`)}`;
   },
 
   // RECEIPT: everything as line items on a till receipt

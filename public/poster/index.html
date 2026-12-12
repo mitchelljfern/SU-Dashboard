@@ -13,14 +13,39 @@
 [hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--cloud);color:var(--navy);font:15px/1.55 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.top{background:var(--navy);padding:14px 18px}
-.top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.top img{height:34px;width:auto;display:block}
-.top .tag{font:600 12px Poppins,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px}
-.hero{background:var(--navy);color:#fff;padding:18px 18px 34px}
-.hero .in{max-width:1180px;margin:0 auto}
-h1{font:800 34px/1.1 Outfit,sans-serif;margin:0 0 8px;letter-spacing:-.01em}
-.hero p{margin:0;color:rgba(255,255,255,.8);max-width:560px}
+.top{background:var(--navy);padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+.top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:28px}
+.top .brand img{height:24px;width:auto;display:block}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{color:rgba(255,255,255,.82);text-decoration:none;font:500 14px Poppins,system-ui,sans-serif}
+.nav a:hover{color:#fff}
+.cta{background:var(--green);color:#fff;text-decoration:none;font:600 14px Poppins,system-ui,sans-serif;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.cta:hover{background:var(--green-d)}
+.menu{display:none;background:none;border:1px solid rgba(255,255,255,.25);color:#fff;font:600 13px Poppins,system-ui,sans-serif;padding:8px 13px;border-radius:999px;cursor:pointer;margin-left:auto}
+.drawer{display:none;background:var(--navy);padding:0 18px 14px}
+.drawer a{display:block;color:#fff;text-decoration:none;font:500 15px Poppins,system-ui,sans-serif;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+@media(max-width:900px){.nav{display:none}.menu{display:inline-block}.top .cta{display:none}.drawer.open{display:block}}
+.hero{background:var(--navy);color:#fff;padding:34px 18px 50px;text-align:center}
+h1{font:800 40px/1.1 Outfit,sans-serif;margin:0;letter-spacing:.04em;text-transform:uppercase}
+@media(max-width:560px){h1{font-size:28px}.top .brand img{height:19px}}
+.more{max-width:1180px;margin:0 auto;padding:10px 18px 70px}
+.more h2{font:800 26px Outfit,sans-serif;text-transform:uppercase;letter-spacing:.04em;text-align:center;margin:0 0 22px}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.svc{grid-template-columns:1fr 1fr}}
+.svc a{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--navy);display:block}
+.svc a:hover{border-color:var(--green)}
+.svc b{display:block;font:700 18px Outfit,sans-serif;margin-bottom:4px}
+.svc span{font-size:14px;color:var(--muted)}
+.svc i{display:block;font-style:normal;font-weight:600;font-size:13.5px;color:var(--green-d);margin-top:12px}
+.more .go{text-align:center;margin-top:24px}
+.more .go a{display:inline-block}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.sizes button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 8px;cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left;font:600 13.5px Poppins,system-ui,sans-serif;color:var(--navy);line-height:1.25}
+.sizes button small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.sizes button i{flex:none;border:2px solid currentColor;border-radius:3px;display:block}
+.sizes button.on{border-color:var(--green);background:#effaf4}
+.lg-row{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--muted)}
+.lg-row img{height:40px;max-width:120px;object-fit:contain;background:repeating-conic-gradient(#e9ecf2 0 25%,#fff 0 50%) 0 0/12px 12px;border-radius:6px;padding:4px}
 main{max-width:1180px;margin:-18px auto 0;padding:0 18px 60px;display:grid;grid-template-columns:400px 1fr;gap:22px;align-items:start}
 @media(max-width:900px){main{grid-template-columns:1fr}}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
@@ -67,6 +92,8 @@ input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(3
 .sw button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
 .sw button.on{box-shadow:0 0 0 2px var(--navy)}
 .stage{position:sticky;top:16px}
+.pv.story{aspect-ratio:9/16;width:min(100%,calc((100vh - 210px) * 9 / 16));margin:0 auto}
+.pv.print{aspect-ratio:8.5/11;width:min(100%,calc((100vh - 210px) * 8.5 / 11));margin:0 auto}
 .pv{position:relative;width:100%;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#e3e6ed;box-shadow:0 18px 50px rgba(15,22,51,.16)}
 .wm{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;overflow:hidden}
 .wm span{font:800 clamp(28px,7vw,74px) Outfit;color:rgba(255,255,255,.55);letter-spacing:.12em;transform:rotate(-28deg);text-shadow:0 1px 8px rgba(0,0,0,.25);white-space:nowrap}
@@ -78,8 +105,11 @@ input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(3
 .fine{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
 </style></head>
 <body>
-<div class="top"><div class="in"><a href="https://socialupgrades.com"><img src="/assets/logo-on-dark.svg" alt="Social Upgrades"></a><span class="tag">Free tool</span></div></div>
-<div class="hero"><div class="in"><h1>Free event poster maker</h1><p>Clean, real typography. No garbled AI text. Add your details, pick a style, download.</p></div></div>
+<header class="top"><div class="in"><a class="brand" href="https://socialupgrades.com"><img src="/assets/lockup-on-dark.png" alt="Social Upgrades"></a>
+<nav class="nav"><a href="https://socialupgrades.com/websites">Websites</a><a href="https://socialupgrades.com/ecommerce">E-Commerce</a><a href="https://socialupgrades.com/ai-agent-website-chatbot/">AI Chatbots</a><a href="https://socialupgrades.com/marketing-strategy">Marketing</a><a href="https://socialupgrades.com/content-production">Content</a></nav>
+<a class="cta" href="https://socialupgrades.com/contact">Book a demo</a><button class="menu" id="menuBtn" type="button">Menu</button></div></header>
+<div class="drawer" id="drawer"><a href="https://socialupgrades.com/websites">Websites</a><a href="https://socialupgrades.com/ecommerce">E-Commerce</a><a href="https://socialupgrades.com/ai-agent-website-chatbot/">AI Chatbots</a><a href="https://socialupgrades.com/marketing-strategy">Marketing</a><a href="https://socialupgrades.com/content-production">Content</a><a href="https://socialupgrades.com/contact">Book a demo</a></div>
+<div class="hero"><h1>Free event poster maker</h1></div>
 <main>
 <div>
   <section class="card">
@@ -95,6 +125,9 @@ input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(3
       <div><label for="f-kicker">Type of event</label><input id="f-kicker" maxlength="24" value="Belt promotion" placeholder="Live music"></div>
       <div><label for="f-host">Hosted by</label><input id="f-host" maxlength="32" value="Ironside Jiu Jitsu" placeholder="Your business"></div>
     </div>
+    <label>Logo <small>(optional, a PNG with a clear background looks best)</small></label>
+    <div class="drop" id="logoDrop" style="padding:12px"><b>Add your logo</b><input type="file" id="logoFile" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden></div>
+    <div class="lg-row" id="logoRow" hidden><img id="logoThumb" alt=""><span>Logo added. It replaces your business name.</span><button type="button" class="linkbtn" id="logoClear">Remove</button></div>
     <div class="row">
       <div><label for="f-date">Date</label><input id="f-date" type="date"></div>
       <div><label for="f-time">Time</label><input id="f-time" type="time" value="11:00"></div>
@@ -134,30 +167,45 @@ Priya Shah, Guest black belt</textarea></div>
   </section>
 </div>
 <div class="stage">
+  <div class="sizes" id="sizes">
+    <button type="button" class="on" data-s="post"><i style="width:16px;height:20px"></i><span>Instagram post<small>4:5</small></span></button>
+    <button type="button" data-s="story"><i style="width:13px;height:23px"></i><span>Instagram story<small>9:16</small></span></button>
+    <button type="button" data-s="print"><i style="width:17px;height:22px"></i><span>Print<small>8.5 x 11 in</small></span></button>
+  </div>
   <div class="pv" id="pv"><div class="fr" id="bigFrame" style="position:absolute;inset:0"></div><div class="wm"><span>PREVIEW</span></div></div>
   <div class="bar">
-    <button class="btn" id="dl" type="button">Download poster</button>
-    <button class="btn ghost" id="dlStory" type="button">Story size</button>
+    <button class="btn" id="dl" type="button">Download Instagram post</button>
   </div>
   <p class="fine">Free to use. Made by <a href="https://socialupgrades.com">Social Upgrades</a>, the team that builds websites and marketing for local businesses.</p>
 </div>
 </main>
+<section class="more"><h2>Need more than a poster?</h2>
+<div class="svc">
+<a href="https://socialupgrades.com/websites"><b>Websites</b><span>Built, hosted and kept updated every month.</span><i>See websites</i></a>
+<a href="https://socialupgrades.com/ecommerce"><b>E-Commerce</b><span>Shopify stores that are easy to run.</span><i>See e-commerce</i></a>
+<a href="https://socialupgrades.com/ai-agent-website-chatbot/"><b>AI Chatbots</b><span>Answers questions and books customers 24/7.</span><i>See chatbots</i></a>
+<a href="https://socialupgrades.com/marketing-strategy"><b>Marketing</b><span>Ads, content and a plan that brings people in.</span><i>See marketing</i></a>
+</div>
+<div class="go"><a class="btn" href="https://socialupgrades.com" style="flex:none;text-decoration:none">Explore Social Upgrades</a></div>
+</section>
 <script src="/poster/vendor/qrcode.js"></script>
 <script src="/poster/styles.js"></script>
 <script src="/poster/styles2.js"></script>
+<script src="/poster/styles3.js"></script>
 <script>
 (function () {
   const { STYLES, fontCss, META, fitsStyle } = window.PosterStyles;
   const ROOT = location.origin + '/poster/';
   const LEGACY = ['cards', 'agenda', 'bento', 'program', 'gig', 'editorial', 'night', 'community', 'ceremony', 'arena'];
-  const ORDER = ['cards', 'cover', 'studio', 'split', 'ticket', 'paperback', 'bauhaus', 'rays', 'invite', 'echo', 'deco', 'broadside', 'deal', 'daybook', 'trail', 'varsity', 'lineup', 'menu', 'transit', 'gazette', 'receipt', 'agenda', 'bento', 'program', 'gig', 'editorial', 'night', 'community', 'ceremony', 'arena'].map((k) => [k, META[k].name]);
+  const ORDER = ['cards', 'riso', 'cover', 'gallery', 'studio', 'cutout', 'split', 'slices', 'ticket', 'duo', 'paperback', 'numbers', 'bauhaus', 'orbit', 'rays', 'initial', 'invite', 'diploma', 'echo', 'spine', 'deco', 'border', 'broadside', 'checker', 'deal', 'pill', 'letterboard', 'letter', 'bulletin', 'daybook', 'month', 'trail', 'varsity', 'scoreboard', 'lineup', 'menu', 'transit', 'index', 'block', 'gazette', 'receipt', 'agenda', 'bento', 'program', 'gig', 'editorial', 'night', 'community', 'ceremony', 'arena'].map((k) => [k, META[k].name]);
   // the details a visitor can tick. Styles that cannot hold a ticked detail are hidden.
   const DETAILS = [['photo', 'Photo'], ['note', 'Short note'], ['price', 'Price or offer'], ['sched', 'Schedule'], ['extra', 'Extra notes'], ['lineup', 'Lineup'], ['contact', 'Contact'], ['sponsors', 'Sponsors'], ['qr', 'QR code']];
   const on = { photo: true, note: true, price: false, sched: false, extra: false, lineup: false, contact: false, sponsors: false, qr: true };
   // swatch: [accent, deep ink partner]
   const SWATCHES = [['#E5341D', '#1A1414'], ['#FF5A1F', '#0E2A47'], ['#F2C230', '#3A0F4F'], ['#1FB264', '#0F2A1E'], ['#1F6F6B', '#10201F'], ['#1F4BFF', '#0B1033'], ['#5B3DF5', '#160F33'], ['#FF3D8B', '#22102A']];
-  const DEFAULT_SW = { agenda: 5, bento: 3, program: 0, cards: 6, gig: 2, editorial: 0, night: 7, community: 1, ceremony: 0, arena: 0, paperback: 4, echo: 0, invite: 4, rays: 1, bauhaus: 5, deal: 2, menu: 0, cover: 0, split: 6, studio: 1, broadside: 0, ticket: 5, deco: 2, lineup: 7, varsity: 5, trail: 3, daybook: 0, transit: 5, gazette: 0, receipt: 3 };
-  const state = { style: 'cards', dark: false, sw: null, photo: null };
+  const DEFAULT_SW = { agenda: 5, bento: 3, program: 0, cards: 6, gig: 2, editorial: 0, night: 7, community: 1, ceremony: 0, arena: 0, paperback: 4, echo: 0, invite: 4, rays: 1, bauhaus: 5, deal: 2, menu: 0, cover: 0, split: 6, studio: 1, broadside: 0, ticket: 5, deco: 2, lineup: 7, varsity: 5, trail: 3, daybook: 0, transit: 5, gazette: 0, receipt: 3, letterboard: 0, riso: 7, gallery: 4, orbit: 1, numbers: 5, pill: 6, block: 2, cutout: 0, index: 1, diploma: 2, bulletin: 3, scoreboard: 2, initial: 0, checker: 0, letter: 4, border: 1, month: 5, duo: 6, spine: 3, slices: 5 };
+  const state = { style: 'cards', dark: false, sw: null, photo: null, logo: null, logoLum: 0, logoAlpha: false, size: 'post', edges: null };
+  const HOST = '\u0001HOST\u0001';
 
   // ---------- colour helpers
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -228,9 +276,9 @@ Priya Shah, Guest black belt</textarea></div>
     try { if (link) url = new URL(/^https?:/.test(link) ? link : 'https://' + link).hostname.replace(/^www\./, ''); } catch (e) { url = ''; }
     const c = palette(swIdx);
     return {
-      kicker: esc($('f-kicker').value) || 'Event', host: esc($('f-host').value) || 'Your business',
+      kicker: esc($('f-kicker').value) || 'Event', host: HOST, hostName: esc($('f-host').value) || 'Your business',
       title, titleEm: title.length > 1 ? 1 : 0,
-      dow: DOW[d.getDay()], dowS: DOW[d.getDay()].slice(0, 3), mon: MON[d.getMonth()], monS: MON[d.getMonth()].slice(0, 3), day: String(d.getDate()),
+      dow: DOW[d.getDay()], dowS: DOW[d.getDay()].slice(0, 3), mon: MON[d.getMonth()], monS: MON[d.getMonth()].slice(0, 3), monN: String(d.getMonth() + 1).padStart(2, '0'), year: String(d.getFullYear()), day: String(d.getDate()),
       time: timeLabel($('f-time').value), address: esc($('f-address').value), note, price, contact: on.contact ? esc($('f-contact').value.trim()) : '',
       url: esc(url), link: url ? (/^https?:/.test(link) ? link : 'https://' + link) : '',
       photo: (on.photo && state.photo) || placeholderPhoto(SWATCHES[swIdx][0]), hasPhoto: !!(on.photo && state.photo), pos: state.pos || '50% 45%', c, ...details(),
@@ -239,10 +287,47 @@ Priya Shah, Guest black belt</textarea></div>
 
   // ---------- rendering into isolated iframes
   async function docFor(styleKey, swIdx, withExporter) {
-    const body = await STYLES[styleKey](eventData(swIdx, styleKey), state.dark);
+    let body = await STYLES[styleKey](eventData(swIdx, styleKey), state.dark);
+    const name = esc($('f-host').value) || 'Your business';
+    if (state.logo) {
+      // the logo takes the first place the business name shows; any later mentions stay as text
+      body = body.replace(HOST, `<img class="lg" src="${state.logo}" alt="${name}" data-l="${state.logoLum.toFixed(3)}" data-a="${state.logoAlpha ? 1 : 0}">`);
+      body = `<style>${LOGO_CSS}</style>` + body + LOGO_JS;
+    }
+    body = body.split(HOST).join(name);
     return `<!doctype html><html><head><meta charset="utf-8"><style>${fontCss(ROOT)}</style></head><body style="margin:0">${body}</body></html>`;
   }
-  function fit(frame, holder) { frame.style.transform = `scale(${holder.clientWidth / 1080})`; }
+  // logo: sized to the text it replaces, with a backing chip when it would vanish into the background
+  const LOGO_CSS = `img.lg{display:inline-block;height:max(1.8em,46px);width:auto;max-width:340px;object-fit:contain;vertical-align:middle;margin:.05em 0}#m img.lg{height:.8em;max-width:none;margin:0}#m img.lg.chip-l,#m img.lg.chip-d{padding:.1em .22em;border-radius:.12em}img.lg.chip-l{background:#fff;padding:.25em .45em;border-radius:.3em}img.lg.chip-d{background:#141414;padding:.25em .45em;border-radius:.3em}`;
+  const LOGO_JS = `<script>(function(){var L=function(c){c=c.map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};document.querySelectorAll('img.lg').forEach(function(im){if(im.dataset.a!=='1')return;var el=im.parentElement,bg=null;while(el){var cs=getComputedStyle(el);var m=cs.backgroundColor.match(/[\\d.]+/g);if(m&&(m.length<4||+m[3]>.5)){bg=m.slice(0,3).map(Number);break;}if(cs.backgroundImage!=='none')break;el=el.parentElement;}if(!bg)bg=[255,255,255];var lb=L(bg),ll=+im.dataset.l;if((Math.max(lb,ll)+.05)/(Math.min(lb,ll)+.05)<3.2)im.classList.add(ll<.35?'chip-l':'chip-d');});})();<\/script>`;
+  // the poster is designed at 1080x1350 (4:5). Story and print sizes add bands above and below in the poster's own edge colours.
+  const SIZES = { post: { w: 1080, h: 1350, label: 'Instagram post', scale: 2, file: 'post' }, story: { w: 1080, h: 1920, label: 'Instagram story', scale: 2, file: 'story' }, print: { w: 1080, h: 1080 * 11 / 8.5, label: 'Print', scale: 2.5, file: 'print' } };
+  function fit(frame, holder) { const k = holder.clientWidth / 1080; frame.style.transform = `translateY(${(holder.clientHeight - 1350 * k) / 2}px) scale(${k})`; }
+  function edgeColors(doc) {
+    const pick = (y) => {
+      const cs = [30, 540, 1050].map((x) => {
+        let el = doc.elementFromPoint(x, y);
+        while (el && el !== doc.documentElement) {
+          const st = doc.defaultView.getComputedStyle(el);
+          if (el.tagName === 'IMG' || el.tagName === 'svg' || st.backgroundImage !== 'none') return null;
+          const m = st.backgroundColor.match(/[\d.]+/g);
+          if (m && (m.length < 4 || +m[3] > .9)) return `rgb(${m[0]},${m[1]},${m[2]})`;
+          el = el.parentElement;
+        }
+        return null;
+      });
+      if (cs.every((c) => c && c === cs[0])) return cs[0];
+      const p = doc.querySelector('.p'); return p ? doc.defaultView.getComputedStyle(p).backgroundColor : '#111111';
+    };
+    return { top: pick(2), bot: pick(1347) };
+  }
+  function paintBands() {
+    const pv = $('pv'); pv.className = 'pv' + (state.size === 'post' ? '' : ' ' + state.size);
+    const f = bigFrame; if (!f || !f.contentDocument) return;
+    state.edges = edgeColors(f.contentDocument);
+    pv.style.background = `linear-gradient(${state.edges.top} 50%, ${state.edges.bot} 50%)`;
+    fit(f, $('bigFrame'));
+  }
   async function render(holder, styleKey, swIdx, exporter) {
     const html = await docFor(styleKey, swIdx, exporter);
     const old = holder.querySelector('iframe');
@@ -281,7 +366,9 @@ Priya Shah, Guest black belt</textarea></div>
   $('modeSeg').onclick = (ev) => { const v = ev.target.dataset.v; if (!v) return; state.dark = v === 'dark'; [...ev.currentTarget.children].forEach((x) => x.classList.toggle('on', x.dataset.v === v)); renderAll(); };
 
   let bigFrame = null, gen = 0;
-  async function renderBig() { const my = ++gen; const f = await render($('bigFrame'), state.style, swFor(state.style), true); if (my === gen) bigFrame = f; }
+  async function renderBig() { const my = ++gen; const f = await render($('bigFrame'), state.style, swFor(state.style), true); if (my === gen) { bigFrame = f; paintBands(); } }
+  $('sizes').onclick = (ev) => { const b = ev.target.closest('button'); if (!b) return; state.size = b.dataset.s; [...$('sizes').children].forEach((x) => x.classList.toggle('on', x === b)); $('dl').textContent = 'Download ' + SIZES[state.size].label.replace('Print', 'print file'); paintBands(); };
+  $('menuBtn').onclick = () => $('drawer').classList.toggle('open');
   let tgen = 0;
   async function renderThumbs() { const my = ++tgen; for (const b of stylesEl.children) { if (my !== tgen) return; if (!b.hidden) await render(b.querySelector('.fr'), b.dataset.k, swFor(b.dataset.k), false); } }
   // hide styles that cannot hold the ticked details, and move off a style that just got hidden
@@ -321,6 +408,26 @@ Priya Shah, Guest black belt</textarea></div>
   dropZone($('photoDrop'), $('photoFile'), async (f) => {
     try { state.photo = await readImage(f, 1600); $('photoThumb').src = state.photo; $('photoRow').hidden = false; $('photoDrop').hidden = true; renderAll(); } catch (e) { alert('That file could not be read. Try a JPG or PNG.'); }
   });
+  // logo: keep PNG transparency, note how light it is so posters can back it with a chip when needed
+  function readLogo(file) {
+    return new Promise((res, rej) => {
+      if (!file || !/^image\//.test(file.type) || file.size > 8e6) return rej(new Error('bad file'));
+      const img = new Image(); const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const w0 = img.naturalWidth || 600, h0 = img.naturalHeight || 300, k = Math.min(1, 900 / Math.max(w0, h0));
+        const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w0 * k)); c.height = Math.max(1, Math.round(h0 * k));
+        const x = c.getContext('2d'); x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        const d = x.getImageData(0, 0, c.width, c.height).data; let n = 0, sum = 0, clear = 0;
+        for (let i = 0; i < d.length; i += 16) { if (d[i + 3] < 200) { clear++; continue; } const v = [d[i], d[i + 1], d[i + 2]].map((q) => { q /= 255; return q <= .03928 ? q / 12.92 : Math.pow((q + .055) / 1.055, 2.4); }); sum += .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; n++; }
+        res({ src: c.toDataURL('image/png'), lum: n ? sum / n : .5, alpha: clear > d.length / 16 * .05 });
+      };
+      img.onerror = rej; img.src = url;
+    });
+  }
+  dropZone($('logoDrop'), $('logoFile'), async (f) => {
+    try { const r = await readLogo(f); state.logo = r.src; state.logoLum = r.lum; state.logoAlpha = r.alpha; $('logoThumb').src = r.src; $('logoRow').hidden = false; $('logoDrop').hidden = true; renderAll(); } catch (e) { alert('That file could not be read. Try a PNG or JPG.'); }
+  });
+  $('logoClear').onclick = () => { state.logo = null; $('logoRow').hidden = true; $('logoDrop').hidden = false; $('logoFile').value = ''; renderAll(); };
   $('photoClear').onclick = () => { state.photo = null; $('photoRow').hidden = true; $('photoDrop').hidden = false; $('photoFile').value = ''; renderAll(); };
   // Redesign: send the old poster (downsized on the device) to the poster reader and fill the form
   const READER = 'https://tiefkbutqnrttpdcsmiy.supabase.co/functions/v1/poster-extract';
@@ -378,25 +485,26 @@ Priya Shah, Guest black belt</textarea></div>
     return c.toDataURL('image/png');
   }
 
-  // download
-  async function download(story) {
-    const btn = story ? $('dlStory') : $('dl'); const label = btn.textContent; btn.disabled = true; btn.textContent = 'Preparing...';
+  // download: the chosen size, bands painted in the poster's edge colours
+  async function download() {
+    const btn = $('dl'), label = btn.textContent, S = SIZES[state.size]; btn.disabled = true; btn.textContent = 'Preparing...';
     try {
-      const png = await exportPng(bigFrame, 2);
+      const png = await exportPng(bigFrame, S.scale);
       let out = png;
-      if (story) { // 1080x1920 story: poster centred on a blurred copy of itself
-        const img = await new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = png; });
-        const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d');
-        x.filter = 'blur(40px) brightness(.7)'; x.drawImage(img, -400, -200, 1880, 2350); x.filter = 'none';
-        x.drawImage(img, 60, 285, 960, 1200); out = c.toDataURL('image/png');
+      if (state.size !== 'post') {
+        const img = await loadImg(png);
+        const W = 1080 * S.scale, H = Math.round(S.h * S.scale), ph = 1350 * S.scale, top = Math.round((H - ph) / 2);
+        const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+        const ed = state.edges || { top: '#111', bot: '#111' };
+        x.fillStyle = ed.top; x.fillRect(0, 0, W, top + 2); x.fillStyle = ed.bot; x.fillRect(0, top + ph - 2, W, H - top - ph + 2);
+        x.drawImage(img, 0, top, W, ph); out = c.toDataURL('image/png');
       }
-      const a = document.createElement('a'); a.href = out; a.download = (($('f-title').value.trim() || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'event') + (story ? '-story' : '-poster') + '.png'; a.click();
+      const a = document.createElement('a'); a.href = out; a.download = (($('f-title').value.trim() || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'event') + '-' + S.file + '.png'; a.click();
     } catch (e) { alert('Something went wrong making the file. Please try again.'); console.error(e); }
     btn.disabled = false; btn.textContent = label;
   }
-    if (/[?&]debug=1/.test(location.search)) window.__poster = { exportPng: (sc) => exportPng(bigFrame, sc), docFor, state, on, paintDetails, renderAll, swFor };
-  $('dl').onclick = () => download(false);
-  $('dlStory').onclick = () => download(true);
+    if (/[?&]debug=1/.test(location.search)) window.__poster = { exportPng: (sc) => exportPng(bigFrame, sc), docFor, state, on, paintDetails, renderAll, swFor, download };
+  $('dl').onclick = () => download();
 
   // start: default date two weeks out
   const d = new Date(Date.now() + 14 * 864e5); $('f-date').value = d.toISOString().slice(0, 10);
