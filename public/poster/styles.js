@@ -321,14 +321,14 @@ ${beltStrip(14, 0, dark ? 'rgba(255,255,255,.3)' : 'rgba(0,0,0,.25)')}
 .la{font:500 23px/1.4 'DM Sans';color:${sub};margin-top:6px}
 .qrc{display:flex;align-items:center;gap:26px;padding:0 38px}
 .qr{width:140px;height:140px;flex:none}
-.url{font:600 22px/1.35 'DM Sans';color:${sub}}.url b{display:block;color:${fg};font-size:28px;margin-bottom:6px}
+.url{font:600 22px/1.35 'DM Sans';color:${sub};min-width:0}.url b{display:block;color:${fg};font-size:28px;margin-bottom:6px}
 .credit{color:${fg};bottom:16px}
 </style><div class="p"><div class="g">
 <div class="c head"><span class="pill">${e.kicker}</span><span class="host">${e.host}</span><div id="t">${lines(e.title)}</div></div>
 <div class="c sch"><div class="lab">${e.sched.length ? 'Schedule' : 'Details'}</div><div class="box" data-fit="${fz(e.sched.length + e.extra.length, 46, 40, 34)}">${schedRows(e)}${extraList(e, e.sched.length > 0)}</div></div>
 <div class="c date"><div class="lab">${e.mon}</div><div class="day">${e.day}</div><div class="dt">${e.dow}<br><span>${e.time}</span></div></div>
 <div class="c loc"><div class="lab">Where</div><div class="lh">${e.host}</div><div class="la">${e.address}</div></div>
-<div class="c qrc">${e.link ? `<div class="qr">${await qr(e.link, fg, card)}</div><div class="url"><b>Scan for info</b>${e.url}</div>` : `<div class="url"><b>${e.note || e.host}</b>${e.address}</div>`}</div>
+<div class="c qrc">${e.link ? `<div class="qr">${await qr(e.link, fg, card)}</div><div class="url"><b>Scan for info</b>${e.url.length > 15 ? '' : e.url}</div>` : `<div class="url"><b>${e.note || e.host}</b>${e.address}</div>`}</div>
 </div><div class="credit">Made free at socialupgrades.com</div>
 </div>${FIT(900, 200, 'shared', 150)}`;
   },
@@ -362,7 +362,7 @@ ${beltStrip(14, 0, dark ? 'rgba(255,255,255,.3)' : 'rgba(0,0,0,.25)')}
 .qrc{background:${a};color:${lum(a) > .4 ? '#111' : '#fff'};display:flex;flex-direction:column;justify-content:space-between}
 .qrc .lab{color:inherit;opacity:.8}
 .qr{width:200px;height:200px;background:#fff;padding:14px;border-radius:16px}
-.u{font:700 24px/1.25 'Space Grotesk';word-break:break-all}
+.u{font:700 ${e.url.length > 18 ? Math.max(15, Math.round(24 * 18 / e.url.length)) : 24}px/1.25 'Space Grotesk';overflow-wrap:anywhere}
 .credit{color:${fg};bottom:16px}
 </style><div class="p"><div class="g">
 <div class="c head"><div class="k">${e.kicker}</div><div class="host">${e.host}</div><div id="t">${lines(e.title)}</div></div>
