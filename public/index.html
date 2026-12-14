@@ -147,7 +147,7 @@
     ::placeholder{color:var(--gray-400)}
     .su-bottom{display:none}
     /* Leads list: a table on a desktop, a two-line row on a phone. */
-    .su-ldgrid{display:grid;grid-template-columns:minmax(220px,2.4fr) 112px 104px 84px 52px 96px minmax(120px,1.1fr) 40px;gap:14px;align-items:center;padding:0 20px}
+    .su-ldgrid{display:grid;grid-template-columns:minmax(220px,2.4fr) 112px 104px 84px 52px 96px minmax(120px,1.1fr) 112px;gap:14px;align-items:center;padding:0 20px}
     .su-ldhead{background:var(--gray-100);border-bottom:1px solid var(--border-hairline);padding-top:4px;padding-bottom:4px}
     .su-ldd{display:flex;align-items:center;min-width:0}
     .su-ldm{display:none}
@@ -527,7 +527,7 @@
     <sc-if value="{{ navFull }}" hint-placeholder-val="{{ true }}">
     <div style="padding:16px 22px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:10px">
       <button onClick="{{ toggleNav }}" style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.85);border-radius:12px;padding:9px 12px;font-weight:600;font-size:12.5px;cursor:pointer" style-hover="background:rgba(255,255,255,.14)"><span style="{{ icoCollapse }}"></span>Collapse</button>
-      <sc-if value="{{ isTeam }}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{ canPortalPreview }}" hint-placeholder-val="{{ true }}">
         <div style="font-size:10px;letter-spacing:var(--ls-wide);text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:600">Preview portal as</div>
         <select value="{{ viewClient }}" onChange="{{ onViewClient }}" style="background:var(--navy-800);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:8px 10px;font-size:13px">
           <sc-for list="{{ clients }}" as="c" hint-placeholder-count="2"><option value="{{ c.id }}">{{ c.name }}</option></sc-for>
@@ -607,7 +607,7 @@
         </sc-if>
       </sc-for>
       <div style="border-top:1px solid rgba(255,255,255,.12);margin-top:10px;padding-top:12px">
-        <sc-if value="{{ isTeam }}" hint-placeholder-val="{{ true }}">
+        <sc-if value="{{ canPortalPreview }}" hint-placeholder-val="{{ true }}">
           <div style="font-size:10px;letter-spacing:var(--ls-wide);text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:600;padding-bottom:6px">Preview portal as</div>
           <select value="{{ viewClient }}" onChange="{{ onViewClient }}" style="width:100%;box-sizing:border-box;background:var(--navy-800);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:10px;font-size:13px;margin-bottom:8px">
             <sc-for list="{{ clients }}" as="c" hint-placeholder-count="2"><option value="{{ c.id }}">{{ c.name }}</option></sc-for>
@@ -1331,12 +1331,21 @@
                 </div>
               </div>
             </sc-if>
+            <sc-if value="{{ loTaken }}" hint-placeholder-val="{{ false }}">
+              <div role="status" style="display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px;font-size:13.5px;font-weight:600">{{ loTakenText }}</div>
+            </sc-if>
+            <sc-if value="{{ loCanClaim }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:rgba(31,178,100,.09);border:1px solid rgba(31,178,100,.3);border-radius:14px;padding:10px 14px">
+                <span style="font-size:13.5px;font-weight:600;color:var(--navy)">Nobody has claimed this lead.</span>
+                <button onClick="{{ loClaim }}" style="background:#158a4d;color:#fff;border:none;border-radius:10px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font-body)" style-hover="filter:brightness(1.08)">Claim this lead</button>
+              </div>
+            </sc-if>
             <div class="su-ldm3" style="background:var(--gray-100);border-radius:16px;padding:12px">
               <label style="display:flex;flex-direction:column;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);min-width:0">Stage
                 <select value="{{ loStage }}" onChange="{{ onLoStage }}" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:9px 10px;font-size:13.5px;font-weight:600;color:var(--navy);background:var(--surface-card);font-family:var(--font-body)"><sc-for list="{{ loStageOpts }}" as="o" hint-placeholder-count="9"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
               </label>
               <label style="display:flex;flex-direction:column;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);min-width:0">Assigned to
-                <select value="{{ loAssignee }}" onChange="{{ onLoAssignee }}" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:9px 10px;font-size:13.5px;font-weight:600;color:var(--navy);background:var(--surface-card);font-family:var(--font-body)"><sc-for list="{{ loTeamOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+                <sc-if value="{{ loCanAssign }}" hint-placeholder-val="{{ true }}"><select value="{{ loAssignee }}" onChange="{{ onLoAssignee }}" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:9px 10px;font-size:13.5px;font-weight:600;color:var(--navy);background:var(--surface-card);font-family:var(--font-body)"><sc-for list="{{ loTeamOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></sc-if><sc-if value="{{ loLocked }}" hint-placeholder-val="{{ false }}"><span style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:9px 10px;font-size:13.5px;font-weight:600;color:var(--text-muted);background:var(--gray-100);text-transform:none;letter-spacing:0">{{ loOwnerName }}</span></sc-if>
               </label>
               <label style="display:flex;flex-direction:column;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);min-width:0">Next follow-up
                 <input type="date" value="{{ loNext }}" onChange="{{ onLoNext }}" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:9px 10px;font-size:13.5px;font-weight:600;color:var(--navy);background:var(--surface-card);font-family:var(--font-body)">
@@ -1658,7 +1667,7 @@
               <div style="position:relative;z-index:20">
                 <div style="{{ ovSearchBox }}">
                   <span style="{{ ovIcoSearch }}"></span>
-                  <input value="{{ ovQ }}" onChange="{{ onOvQ }}" onKeyDown="{{ onOvQKey }}" placeholder="Search clients, work, requests, to-dos, leads and pages" aria-label="Search the dashboard" autocomplete="off" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:15px;color:#0F1633;padding:0">
+                  <input value="{{ ovQ }}" onChange="{{ onOvQ }}" onKeyDown="{{ onOvQKey }}" placeholder="{{ ovSearchPh }}" aria-label="Search the dashboard" autocomplete="off" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:15px;color:#0F1633;padding:0">
                   <sc-if value="{{ ovHasQ }}" hint-placeholder-val="{{ false }}"><button onClick="{{ ovClearQ }}" aria-label="Clear search" style="background:#EEF0F6;border:none;border-radius:10px;padding:5px 10px;font-size:12px;font-weight:600;color:#5b6283;cursor:pointer">Clear</button></sc-if>
                 </div>
                 <sc-if value="{{ ovHasQ }}" hint-placeholder-val="{{ false }}">
@@ -1686,8 +1695,8 @@
             </div>
             <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:14px;min-width:0">
               <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
-                <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)">Work pipeline</div>
-                <button onClick="{{ goBoard }}" style="background:none;border:none;color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;padding:0;opacity:.85" style-hover="opacity:1">Workboard →</button>
+                <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)">{{ ovPipeTitle }}</div>
+                <button onClick="{{ ovWorkGo }}" style="background:none;border:none;color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;padding:0;opacity:.85" style-hover="opacity:1">{{ ovPipeLink }}</button>
               </div>
               <div style="display:flex;align-items:baseline;gap:8px"><span style="font-family:var(--font-display);font-weight:800;font-size:40px;line-height:1;color:#fff">{{ ovPipeTotal }}</span><span style="font-size:13px;color:rgba(255,255,255,.65)">{{ ovPipeLabel }}</span></div>
               <div style="display:flex;gap:3px;height:12px;border-radius:7px;overflow:hidden;background:rgba(255,255,255,.1)">
@@ -1728,9 +1737,9 @@
             <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
                 <div style="display:flex;align-items:center;gap:12px;min-width:0">
                   <span style="{{ ovChipWork }}"><span style="{{ ovIcWork }}"></span></span>
-                  <div style="min-width:0"><h3 style="font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--navy);margin:0">Work in motion</h3><div class="su-ovsub" style="font-size:12.5px;color:var(--text-muted)">Pick a stage. Open any row, or move it forward right here.</div></div>
+                  <div style="min-width:0"><h3 style="font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--navy);margin:0">{{ ovWorkTitle }}</h3><div class="su-ovsub" style="font-size:12.5px;color:var(--text-muted)">{{ ovWorkSub }}</div></div>
                 </div>
-                <button onClick="{{ goBoard }}" style="background:none;border:none;color:var(--blue);font-size:12.5px;font-weight:600;cursor:pointer;padding:0;white-space:nowrap">Open Workboard →</button>
+                <button onClick="{{ ovWorkGo }}" style="background:none;border:none;color:var(--blue);font-size:12.5px;font-weight:600;cursor:pointer;padding:0;white-space:nowrap">{{ ovWorkLink }}</button>
               </div>
             <div class="su-ovseg" style="display:flex;gap:4px;background:var(--gray-100);border-radius:14px;padding:4px;align-self:flex-start;max-width:100%;overflow-x:auto;box-sizing:border-box">
               <sc-for list="{{ ovTabs }}" as="tb" hint-placeholder-count="4"><button onClick="{{ tb.select }}" style="{{ tb.style }}">{{ tb.label }} <span style="{{ tb.count }}">{{ tb.n }}</span></button></sc-for>
@@ -1748,7 +1757,7 @@
                 </div>
               </sc-for>
               <sc-if value="{{ ovRowsEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:26px 12px;border:1px dashed var(--gray-200);border-radius:14px;font-size:13.5px;color:var(--text-muted);text-align:center">{{ ovRowsEmptyText }}</div></sc-if>
-              <sc-if value="{{ ovRowsMore }}" hint-placeholder-val="{{ false }}"><button onClick="{{ goBoard }}" style="align-self:flex-start;background:none;border:none;color:var(--blue);font-size:12.5px;font-weight:600;cursor:pointer;padding:0;white-space:nowrap;padding:6px 4px 0">{{ ovRowsMore }}</button></sc-if>
+              <sc-if value="{{ ovRowsMore }}" hint-placeholder-val="{{ false }}"><button onClick="{{ ovWorkGo }}" style="align-self:flex-start;background:none;border:none;color:var(--blue);font-size:12.5px;font-weight:600;cursor:pointer;padding:0;white-space:nowrap;padding:6px 4px 0">{{ ovRowsMore }}</button></sc-if>
             </div>
           </div>
           <div style="background:var(--surface-card);border:1px solid var(--border-card);border-radius:22px;box-shadow:0 1px 2px rgba(15,22,51,.04),0 8px 24px rgba(15,22,51,.04);padding:22px 24px;display:flex;flex-direction:column;gap:12px;min-width:0">
@@ -1775,6 +1784,7 @@
             </div>
           </div>
         </div>
+        <sc-if value="{{ ovFull }}" hint-placeholder-val="{{ true }}">
         <div class="su-ovtri">
           <div style="background:var(--surface-card);border:1px solid var(--border-card);border-radius:22px;box-shadow:0 1px 2px rgba(15,22,51,.04),0 8px 24px rgba(15,22,51,.04);padding:22px 24px;display:flex;flex-direction:column;gap:12px;min-width:0">
             <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
@@ -1939,6 +1949,7 @@
             </div>
           </div>
         </div>
+        </sc-if>
       </sc-if>
 
       <sc-if value="{{ secBoard }}" hint-placeholder-val="{{ false }}">
@@ -2029,14 +2040,16 @@
       </sc-if>
 
       <sc-if value="{{ secClients }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ clHeadOn }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
           <div role="tablist" aria-label="Client status" style="display:flex;gap:6px;flex-wrap:wrap">
             <sc-for list="{{ clientTabs }}" as="ct" hint-placeholder-count="4">
               <button role="tab" onClick="{{ ct.select }}" style="{{ ct.style }}" style-hover="border-color:var(--navy)">{{ ct.label }}<span style="{{ ct.countStyle }}">{{ ct.n }}</span></button>
             </sc-for>
           </div>
-          <button onClick="{{ toggleNewClient }}" style="background:var(--cta-bg);color:#fff;border:none;padding:10px 20px;font-family:var(--font-display);font-weight:600;font-size:13px;cursor:pointer" style-hover="background:#000">+ New client</button>
+          <sc-if value="{{ canNewClient }}" hint-placeholder-val="{{ true }}"><button onClick="{{ toggleNewClient }}" style="background:var(--cta-bg);color:#fff;border:none;padding:10px 20px;font-family:var(--font-display);font-weight:600;font-size:13px;cursor:pointer" style-hover="background:#000">+ New client</button></sc-if>
         </div>
+        </sc-if>
         <sc-if value="{{ newClientOpen }}" hint-placeholder-val="{{ true }}">
           <div style="background:var(--surface-card);border:1px solid var(--border-card);padding:24px;display:flex;flex-direction:column;gap:16px;border-radius:12px">
             <h3 style="font-family:var(--font-display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--navy);margin:0">New client</h3>
@@ -2130,6 +2143,8 @@
                       <select value="{{ ecStatus }}" onChange="{{ onEcStatus }}" style="border:1px solid var(--gray-200);border-radius:12px;padding:9px 12px;font-size:13px;background:var(--surface-card)">
                         <option value="active">Active</option><option value="stalled">Stale · no active work</option><option value="inactive">Not Active</option>
                       </select></div>
+                    <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Managed by</label>
+                      <select value="{{ ecManager }}" onChange="{{ onEcManager }}" style="border:1px solid var(--gray-200);border-radius:12px;padding:9px 12px;font-size:13px;background:var(--surface-card)"><sc-for list="{{ ecManagerOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></div></sc-if>
                     <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Plan</label><input value="{{ ecPlan }}" onChange="{{ onEcPlan }}" style="border:1px solid var(--gray-200);border-radius:12px;padding:9px 12px;font-size:13px"></div>
                     <sc-if value="{{ canBilling }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Monthly price</label><input value="{{ ecPrice }}" onChange="{{ onEcPrice }}" type="number" style="border:1px solid var(--gray-200);border-radius:12px;padding:9px 12px;font-size:13px"></div></sc-if>
                     <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Billing</label>
@@ -2680,6 +2695,9 @@
                 <span style="{{ leadIcoSearch }}"></span>
                 <input value="{{ dLeadQ }}" onChange="{{ onLeadQ }}" placeholder="Search company, owner, email or notes" aria-label="Search leads" autocomplete="off" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:14px;padding:0">
               </div>
+              <div role="tablist" aria-label="Who holds the lead" style="display:flex;gap:3px;background:var(--gray-100);border-radius:14px;padding:4px">
+                <sc-for list="{{ leadOwnSegs }}" as="o" hint-placeholder-count="3"><button role="tab" onClick="{{ o.select }}" style="{{ o.style }}">{{ o.label }}<span style="{{ o.count }}">{{ o.n }}</span></button></sc-for>
+              </div>
               <button onClick="{{ toggleLeadFilt }}" style="{{ leadFiltBtn }}"><span style="{{ leadIcoFilt }}"></span>Filters<sc-if value="{{ leadFiltN }}" hint-placeholder-val="{{ false }}"><span style="background:var(--green);color:#fff;border-radius:10px;font-size:11px;font-weight:700;padding:0 7px;line-height:18px">{{ leadFiltN }}</span></sc-if></button>
               <div role="tablist" aria-label="View" style="display:flex;gap:3px;background:var(--gray-100);border-radius:14px;padding:4px">
                 <sc-for list="{{ leadViews }}" as="v" hint-placeholder-count="2"><button role="tab" onClick="{{ v.select }}" style="{{ v.style }}"><span style="{{ v.icon }}"></span>{{ v.label }}</button></sc-for>
@@ -2695,7 +2713,6 @@
                   <label style="display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);min-width:0">County<select value="{{ dLeadCounty }}" onChange="{{ onLeadCounty }}" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:10px;font-size:13px;background:var(--surface-card)"><sc-for list="{{ leadCountyOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
                   <label style="display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);min-width:0">Campaign<select value="{{ dLeadCamp }}" onChange="{{ onLeadCamp }}" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:10px;font-size:13px;background:var(--surface-card)"><sc-for list="{{ leadCampOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
                   <label style="display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);min-width:0">Quality<select value="{{ dLeadQmin }}" onChange="{{ onLeadQmin }}" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:10px;font-size:13px;background:var(--surface-card)"><sc-for list="{{ leadQminOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
-                  <label style="display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);min-width:0">Assigned<select value="{{ dLeadWho }}" onChange="{{ onLeadWho }}" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:10px;font-size:13px;background:var(--surface-card)"><sc-for list="{{ leadWhoOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
                   <label style="display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);min-width:0">Sort<select value="{{ dLeadSort }}" onChange="{{ onLeadSort }}" style="width:100%;box-sizing:border-box;border:1px solid var(--gray-200);border-radius:12px;padding:10px;font-size:13px;background:var(--surface-card)"><sc-for list="{{ leadSortOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
                 </div>
                 <sc-if value="{{ leadFiltered }}" hint-placeholder-val="{{ false }}">
@@ -2757,7 +2774,7 @@
                     <span style="display:flex;flex-direction:column;gap:2px;min-width:0">
                       <span style="display:flex;align-items:center;gap:7px;min-width:0"><span style="font-size:14px;font-weight:600;color:var(--navy);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ l.name }}</span><sc-if value="{{ l.hasTag }}" hint-placeholder-val="{{ false }}"><span style="{{ l.tagStyle }}">{{ l.tag }}</span></sc-if></span>
                       <span style="font-size:12px;color:var(--text-muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ l.meta }}</span>
-                      <span class="su-ldm" style="align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px"><span style="{{ l.stageStyle }}">{{ l.stageLabel }}</span><sc-if value="{{ l.hasRoute }}" hint-placeholder-val="{{ true }}"><span style="{{ l.routeStyle }}">{{ l.routeShort }}</span></sc-if><sc-if value="{{ l.hasNext }}" hint-placeholder-val="{{ false }}"><span style="{{ l.nextStyle }}">{{ l.next }}</span></sc-if></span>
+                      <span class="su-ldm" style="align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px"><span title="{{ l.ownTitle }}" style="{{ l.ownStyle }}">{{ l.ownLabel }}</span><span style="{{ l.stageStyle }}">{{ l.stageLabel }}</span><sc-if value="{{ l.hasRoute }}" hint-placeholder-val="{{ true }}"><span style="{{ l.routeStyle }}">{{ l.routeShort }}</span></sc-if><sc-if value="{{ l.hasNext }}" hint-placeholder-val="{{ false }}"><span style="{{ l.nextStyle }}">{{ l.next }}</span></sc-if></span>
                     </span>
                   </span>
                   <span class="su-ldd"><span style="{{ l.stageStyle }}">{{ l.stageLabel }}</span></span>
@@ -2769,7 +2786,7 @@
                   <span class="su-ldd" style="font-size:13px;color:var(--text-body)">{{ l.site }}</span>
                   <span class="su-ldd"><sc-if value="{{ l.hasCamp }}" hint-placeholder-val="{{ false }}"><span style="{{ l.campStyle }}">{{ l.campShort }}</span></sc-if></span>
                   <span class="su-ldd" style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="{{ l.nextStyle }}">{{ l.next }}</span></span>
-                  <span class="su-ldd" style="justify-content:flex-end"><sc-if value="{{ l.hasWho }}" hint-placeholder-val="{{ false }}"><span title="{{ l.whoTitle }}" style="min-width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">{{ l.who }}</span></sc-if></span>
+                  <span class="su-ldd" style="justify-content:flex-start"><span title="{{ l.ownTitle }}" style="{{ l.ownStyle }}">{{ l.ownLabel }}</span></span>
                 </button>
               </sc-for>
               <sc-if value="{{ leadRowsNone }}" hint-placeholder-val="{{ false }}"><div style="padding:40px 20px;text-align:center;font-size:13.5px;color:var(--text-muted)">No leads match. Try another stage or clear the filters.</div></sc-if>
@@ -2793,7 +2810,7 @@
                       <button onClick="{{ l.open }}" style="{{ l.cardStyle }}" style-hover="box-shadow:0 10px 24px rgba(15,22,51,.14);transform:translateY(-2px);border-color:var(--navy)">
                         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;width:100%">
                           <div style="font-size:14px;font-weight:600;color:var(--navy);line-height:1.35;overflow-wrap:anywhere">{{ l.name }}</div>
-                          <sc-if value="{{ l.hasWho }}" hint-placeholder-val="{{ false }}"><span title="{{ l.whoTitle }}" style="min-width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">{{ l.who }}</span></sc-if>
+                          <span title="{{ l.ownTitle }}" style="{{ l.ownStyle }}">{{ l.ownLabel }}</span>
                         </div>
                         <div style="font-size:12px;color:var(--text-muted)">{{ l.meta }}</div>
                         <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -2824,7 +2841,7 @@
                 <button onClick="{{ l.open }}" style="{{ l.cardStyle }}" style-hover="box-shadow:0 10px 24px rgba(15,22,51,.14);transform:translateY(-2px);border-color:var(--navy)">
                   <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;width:100%">
                     <div style="font-size:14px;font-weight:600;color:var(--navy);line-height:1.35;overflow-wrap:anywhere">{{ l.name }}</div>
-                    <sc-if value="{{ l.hasWho }}" hint-placeholder-val="{{ false }}"><span title="{{ l.whoTitle }}" style="min-width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">{{ l.who }}</span></sc-if>
+                    <span title="{{ l.ownTitle }}" style="{{ l.ownStyle }}">{{ l.ownLabel }}</span>
                   </div>
                   <div style="font-size:12px;color:var(--text-muted)">{{ l.meta }}</div>
                   <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -2992,7 +3009,7 @@
                   <sc-if value="{{ r.unread }}" hint-placeholder-val="{{ false }}"><span style="background:var(--green);color:#fff;border-radius:12px;font-size:11px;font-weight:700;padding:1px 8px;flex:none">{{ r.unread }}</span></sc-if>
                 </button>
               </sc-for>
-              <sc-if value="{{ msgNoClients }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:var(--text-muted);padding:8px">No conversations match.</div></sc-if>
+              <sc-if value="{{ msgNoClients }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:var(--text-muted);padding:8px">{{ msgNoClientsText }}</div></sc-if>
             </div>
           </div>
           <div class="su-mpane">
@@ -4061,6 +4078,7 @@
                   <div style="font-size:12px;color:var(--text-muted)">{{ m.email }}</div>
                 </div>
                 <span style="background:var(--gray-100);color:var(--text-body);border-radius:12px;font-size:11px;font-weight:600;padding:3px 11px">{{ m.role }}</span>
+                <sc-if value="{{ m.canSales }}" hint-placeholder-val="{{ false }}"><label title="Sales people get a shorter dashboard: Overview, Leads, Free Trials, Messages and the clients they manage." style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-body);cursor:pointer"><input type="checkbox" checked="{{ m.isSales }}" onChange="{{ m.onSales }}"> Sales view</label></sc-if>
                 <!-- Rates render only for an admin. Previously this was a
                      disabled attribute bound to a value, which HTML treats as
                      disabled whatever the value is, so the field never saved. -->
@@ -4087,6 +4105,9 @@
                   <input value="{{ dMemberRate }}" onChange="{{ onMemberRate }}" type="number" placeholder="Rate" style="width:90px;border:1px solid var(--gray-200);border-radius:12px;padding:9px 12px;font-size:13px">
                   <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-body)">
                     <input type="checkbox" checked="{{ dMemberAcct }}" onChange="{{ onMemberAcct }}"> Accountant
+                  </label>
+                  <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-body)">
+                    <input type="checkbox" checked="{{ dMemberSales }}" onChange="{{ onMemberSales }}"> Sales
                   </label>
                   <button onClick="{{ addMember }}" style="background:var(--cta-bg);color:#fff;border:none;padding:9px 18px;font-family:var(--font-display);font-weight:600;font-size:13px;cursor:pointer" style-hover="background:#000">Add</button>
                 </div>
@@ -5889,6 +5910,9 @@
       <sc-if value="{{ secTrials }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:14px">
           <div style="font-size:13.5px;color:var(--text-muted);line-height:1.55;max-width:760px">Every 7-day free trial checkout lands here. The draft clock starts when they send the details form: 24 hours for website and chat trials, 1 business day for musicians and creators. You both get an email when a trial starts, when the form comes in, and 3 hours before a draft is due.</div>
+          <div role="tablist" aria-label="Who holds the trial" style="display:flex;gap:3px;background:var(--gray-100);border-radius:14px;padding:4px;align-self:flex-start">
+            <sc-for list="{{ trialWhoSegs }}" as="o" hint-placeholder-count="3"><button role="tab" onClick="{{ o.select }}" style="{{ o.style }}">{{ o.label }}<span style="{{ o.count }}">{{ o.n }}</span></button></sc-for>
+          </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <sc-for list="{{ trialTiles }}" as="t" hint-placeholder-count="5">
               <button onClick="{{ t.select }}" style="{{ t.style }}"><span style="{{ t.numStyle }}">{{ t.n }}</span><span style="{{ t.labStyle }}">{{ t.label }}</span></button>
@@ -5905,11 +5929,17 @@
                     <span style="font-size:14.5px;font-weight:700;color:var(--navy)">{{ r.name }}</span>
                     <span style="font-size:12.5px;color:var(--text-muted)">{{ r.sub }}</span>
                   </div>
-                  <span style="{{ r.pillStyle }}">{{ r.pill }}</span>
+                  <span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span title="{{ r.ownTitle }}" style="{{ r.ownStyle }}">{{ r.ownLabel }}</span><span style="{{ r.pillStyle }}">{{ r.pill }}</span></span>
                 </div>
                 <sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}">
                   <div style="padding:6px 16px 18px;display:flex;flex-direction:column;gap:14px">
                     <div style="font-size:13px;color:var(--navy)"><b>{{ r.deliv }}</b> · {{ r.contact }}</div>
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--text-muted)">
+                      <span style="font-weight:600">Assigned to</span>
+                      <sc-if value="{{ r.canAssign }}" hint-placeholder-val="{{ true }}"><select value="{{ r.assignee }}" onChange="{{ r.onAssignee }}" style="border:1px solid var(--gray-200);border-radius:10px;padding:7px 10px;font-size:13px;font-weight:600;color:var(--navy);background:var(--surface-card);font-family:var(--font-body)"><sc-for list="{{ r.teamOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></sc-if>
+                      <sc-if value="{{ r.locked }}" hint-placeholder-val="{{ false }}"><span style="font-weight:700;color:var(--navy)">{{ r.ownerName }}. Not available.</span></sc-if>
+                      <sc-if value="{{ r.canClaim }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.claim }}" style="background:#158a4d;color:#fff;border:none;border-radius:10px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--font-body)">Claim this trial</button></sc-if>
+                    </div>
                     <sc-if value="{{ r.hasWaitingNote }}" hint-placeholder-val="{{ false }}">
                       <div style="background:rgba(214,143,46,.10);border:1px solid rgba(214,143,46,.35);border-radius:10px;padding:10px 12px;font-size:13px;color:#7a4f12">{{ r.waitingNote }}</div>
                     </sc-if>
@@ -7123,7 +7153,7 @@ class Component extends DCLogic {
   // due 24 hours later (1 business day for musicians and creators), and the
   // team marks it delivered here.
   trialsVals(ctx){
-    const {isTeam, sectionNow, D, copyText} = ctx;
+    const {isTeam, sectionNow, D, copyText, me, isSales, ownPill, whoAmI, leadTeamOpts} = ctx;
     const S=this.state;
     if(!isTeam || sectionNow!=='trials') return {secTrials:false};
     const LABELS={business:'Name',contactName:'Contact name',role:'Role',phone:'Best phone',currentSite:'Current website',
@@ -7142,7 +7172,15 @@ class Component extends DCLogic {
       if(t.stage==='trial-cancelled') return 'cancelled';
       if(!t.formDone) return 'waiting';
       return 'building'; };
-    const all=(D.leads||[]).filter(l=>l.source==='trial' && l.stage!=='test')
+    // Everyone, mine, unassigned: the same cut the Leads page has.
+    const tw=S.trialWho||'';
+    const allWho=(D.leads||[]).filter(l=>l.source==='trial' && l.stage!=='test');
+    const whoSegs=[['','Everyone',allWho.length],['me','My trials',allWho.filter(t=>t.assignee===me.id).length],['none','Unassigned',allWho.filter(t=>!t.assignee).length]]
+      .map(([k,label,n])=>{ const on=tw===k;
+        return {label, n, select:()=>this.setState({trialWho:k,trialOpen:null}),
+          style:{display:'inline-flex',alignItems:'center',gap:6,background:on?'var(--navy)':'transparent',color:on?'#fff':'var(--text-body)',border:'none',borderRadius:10,padding:'7px 12px',fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:'var(--font-body)',whiteSpace:'nowrap'},
+          count:{fontSize:11,fontWeight:700,borderRadius:8,padding:'0 6px',lineHeight:'17px',background:on?'rgba(255,255,255,.2)':'rgba(15,22,51,.08)',color:on?'#fff':'var(--text-muted)'}}; });
+    const all=allWho.filter(t=> tw==='me' ? t.assignee===me.id : tw==='none' ? !t.assignee : true)
       .sort((a,b)=>(Date.parse(b.trialStartedAt||0)||b.ts||0)-(Date.parse(a.trialStartedAt||0)||a.ts||0));
     const tf=S.trialFilter||'open';
     const counts={waiting:0,building:0,done:0,cancelled:0};
@@ -7185,11 +7223,22 @@ class Component extends DCLogic {
         l.stage=l.formDone?'trial-form':'trial-started'; delete l.deliveredAt; return x; });
       const sub=[t.niche, t.plan, st==='waiting'? 'Signed up '+this.fmt(Date.parse(t.trialStartedAt)||t.ts)+(t.reminderSentAt?' · reminder sent':'')
         : st==='building'? 'Due '+(t.dueAt?fmtDue(t.dueAt):'') : st==='done'? 'Delivered '+this.fmt(Date.parse(t.deliveredAt)) : ''].filter(Boolean).join(' · ');
+      const op=ownPill(t);
+      const setWho=v2=>this.set(x=>{ const l=(x.leads||[]).find(y=>y.id===t.id); if(!l) return x;
+        l.assignee=v2; l.updatedAt=new Date().toISOString(); l.updatedBy=me.id||'';
+        if(v2){ const nm=(leadTeamOpts.find(o=>o.v===v2)||{}).l||'a teammate';
+          this.logEv(x,'', v2===me.id ? whoAmI+' claimed the trial for '+(l.name||l.email||'a signup') : whoAmI+' assigned the trial for '+(l.name||l.email||'a signup')+' to '+nm, {leadId:l.id}); }
+        return x; });
       return {
+        ownLabel:op.ownLabel, ownTitle:op.ownTitle, ownStyle:op.ownStyle,
+        assignee:t.assignee||'', onAssignee:e=>setWho(e.target.value),
+        teamOpts: isSales ? [{v:'',l:'Unassigned'},{v:me.id||'',l:'Me'}] : leadTeamOpts,
+        canAssign: !(isSales && op.taken), locked: isSales && op.taken, ownerName:op.ownerName,
+        canClaim: !t.assignee, claim:e=>{ if(e&&e.stopPropagation) e.stopPropagation(); setWho(me.id||''); },
         name:t.name||t.email||'Unnamed', sub, pill, pillStyle:this.badge(tone), deliv:DELIV[v],
         open, toggle:()=>this.setState({trialOpen:open?null:t.id}),
         rowStyle:{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,padding:'13px 16px',cursor:'pointer',
-          background:open?'rgba(31,178,100,.06)':'transparent',borderRadius:10,flexWrap:'wrap'},
+          background:open?'rgba(31,178,100,.06)':'transparent',borderRadius:10,flexWrap:'wrap',opacity:op.dim&&!open?.55:1},
         contact:[t.owner||f.contactName, t.email, t.phone||f.phone].filter(Boolean).join(' · '),
         hasAnswers:answers.length>0, noAnswers:!answers.length, answers,
         waitingNote: st==='waiting'? 'They haven\'t sent the form yet.'+(t.reminderSentAt?' The 1-hour reminder went out '+this.fmt(Date.parse(t.reminderSentAt))+'.':' A reminder goes out 1 hour after signup.')+' A call or text usually gets it done fastest.' : '',
@@ -7206,7 +7255,7 @@ class Component extends DCLogic {
         previewLink:t.previewUrl||'', hasPreviewLink:!!t.previewUrl,
         markDone, reopen };
     });
-    return {secTrials:true, trialTiles:tiles, trialRows:rows, trialEmpty:!rows.length,
+    return {secTrials:true, trialWhoSegs:whoSegs, trialTiles:tiles, trialRows:rows, trialEmpty:!rows.length,
       trialEmptyText: all.length? 'Nothing in this view.' : 'No free trials yet. They show up here the moment someone checks out.'};
   }
   // Email lists: who Social Upgrades may email as a list, the weekly
@@ -9021,7 +9070,7 @@ class Component extends DCLogic {
     const pvRow = (realIsAdmin && S.previewAs) ? ((S.data.team||[]).find(t=>t.id===S.previewAs && t.id!==realMe.id && !t.isAgent) || null) : null;
     const previewing = !!pvRow;
     const pvBilling = !!(pvRow && (pvRow.isAdmin || pvRow.isAccountant));
-    const D0 = previewing ? Object.assign({}, S.data, {
+    const D0raw = previewing ? Object.assign({}, S.data, {
       invoices: pvBilling ? (S.data.invoices||[]) : [],
       payments: pvBilling ? (S.data.payments||[]) : (S.data.payments||[]).filter(p=>p.profileId===pvRow.id),
       rates: pvRow.isAdmin ? (S.data.rates||[]) : (S.data.rates||[]).filter(r=>r.profileId===pvRow.id),
@@ -9043,19 +9092,27 @@ class Component extends DCLogic {
     // depend on it, and several of those are computed well before the
     // people section further down.
     const me = previewing
-      ? {id:pvRow.id, name:pvRow.name||'', email:pvRow.email||'', role:'team', is_admin:!!pvRow.isAdmin, is_accountant:!!pvRow.isAccountant}
+      ? {id:pvRow.id, name:pvRow.name||'', email:pvRow.email||'', role:'team', is_admin:!!pvRow.isAdmin, is_accountant:!!pvRow.isAccountant, is_sales:!!pvRow.isSales}
       : realMe;
     // Cross-checked against the staff directory as well as the session profile:
     // if either says admin, treat as admin. A single missing column here
     // silently strips approvals, rate editing and the billing panel, and that
     // failure is invisible — the controls simply are not drawn.
-    const meRow = (D0.team||[]).find(t=>t.id===me.id) || {};
+    const meRow = (D0raw.team||[]).find(t=>t.id===me.id) || {};
     const isAdmin = !!(me.is_admin || meRow.isAdmin);
+    // ===== the Sales role =====
+    // A sales person is staff with a shorter dashboard: Overview (their own
+    // lead pipeline), Growth (Leads and Free Trials), Messages and Clients.
+    // They only see the clients they manage (clients.manager_id), so every
+    // list built from D.clients below is already theirs. An admin is never
+    // narrowed, whatever the flag says.
+    const isSales = isStaff && !isAdmin && !!(me.is_sales || meRow.isSales);
+    const D0 = isSales ? Object.assign({}, D0raw, {clients:(D0raw.clients||[]).filter(c=>c.managerId===me.id)}) : D0raw;
     // Who a super admin may preview as: every active human on the team but
     // themselves. Agents have no view of their own to look at.
     const pvMembers = realIsAdmin ? (S.data.team||[]).filter(t=>t.active!==false && !t.isAgent && t.id!==realMe.id)
       .sort((a,b)=>String(a.name||a.email||'').localeCompare(String(b.name||b.email||'')))
-      .map(t=>({id:t.id, name:(t.name||t.email||'')+(t.isAdmin?' (admin)':(t.isAccountant?' (accountant)':''))})) : [];
+      .map(t=>({id:t.id, name:(t.name||t.email||'')+(t.isAdmin?' (admin)':(t.isSales?' (sales)':(t.isAccountant?' (accountant)':'')))})) : [];
     const pvPickId = pvMembers.some(m=>m.id===S.pvPick) ? S.pvPick : ((pvMembers[0]||{}).id||'');
     // Finance visibility: owner or accountant. Ordinary staff never see client
     // invoices or anyone else's pay. The database enforces this too — these
@@ -9520,7 +9577,12 @@ class Component extends DCLogic {
     // site has sent one, so nobody else gets an empty page.
     const siteLeadsAll = D0.site_leads||[];
     const hasSiteLeads = siteLeadsAll.some(l=>l.clientId===client.id);
-    const TEAM_TREE = [
+    const TEAM_TREE = (isSales ? [
+      ['overview','Overview'],
+      ['g-growth','Growth',[['leads','Leads'],['trials','Free Trials']]],
+      ['messages','Messages'],
+      ['clients','Clients']
+    ] : [
       ['overview','Overview'],
       // Requests live on the Workboard (their own column, with approve and
       // decline), so the team has no separate Requests page: one place to work.
@@ -9529,7 +9591,7 @@ class Component extends DCLogic {
       ['g-clients','Clients',[['clients','All Clients'],['brand','Brand Kits'],['chatbot','AI Chatbots'],['reports','Reports'],['siteleads','Website Leads'],['shows','Shows'],['invoicing','Invoicing']]],
       ['g-growth','Growth',[['growth','Overview'],['channels','Channel Details'],['leads','Leads'],['trials','Free Trials'],['emaillists','Email Lists'],['content','Content Map']]],
       ['g-team','Team',[['activity','Activity Log'],['team','People'],['payments','Team Pay']]]
-    ].map(([id,label,kids])=> kids ? [id,label,kids.filter(([k])=>k!=='invoicing'||canBilling)] : [id,label]);
+    ]).map(([id,label,kids])=> kids ? [id,label,kids.filter(([k])=>k!=='invoicing'||canBilling)] : [id,label]);
     const teamGroupOf = sid => TEAM_TREE.find(([,,kids])=>kids&&kids.some(([k])=>k===sid)) || null;
     // The client portal mirrors it: Work is the queue and approvals, Growth is
     // the plan next to its results, Brand is the client's own material, Account
@@ -9663,7 +9725,7 @@ class Component extends DCLogic {
         if(n) return n; }
       // A reply is the one moment in the pipeline that needs a person, so that
       // is what the Leads tab counts.
-      if(isTeam && id==='leads'){ const n=(D.leads||[]).filter(l=>l.stage==='replied').length; if(n) return n; }
+      if(isTeam && id==='leads'){ const n=(D.leads||[]).filter(l=>l.stage==='replied'&&(!isSales||l.assignee===me.id)).length; if(n) return n; }
       // A website lead nobody has contacted yet. The client counts their own,
       // the team counts every client's.
       if(id==='siteleads'){ const n=siteLeadsAll.filter(l=>(isTeam||l.clientId===client.id)&&String(l.status||'new')==='new').length; if(n) return n; }
@@ -9783,6 +9845,7 @@ class Component extends DCLogic {
     headings.brand = isTeam ? ['Clients','Brand Kits'] : ['Logos · Colors · Rules','Brand Kit'];
     headings.siteleads = isTeam ? ['Clients','Website Leads'] : [client.name,'Leads'];
     headings.chatbot = isTeam ? ['Clients','AI Chatbots'] : [client.name,'AI Chatbot'];
+    if(isTeam && isSales){ headings.overview=['Sales Dashboard','Overview']; headings.clients=['Sales Dashboard','Clients']; if(headings.messages) headings.messages=['Sales Dashboard','Messages']; }
     if(headings.strategy) headings.strategy=[client.name, cmOverview? 'Content Map' : 'Content Map · '+chan.label];
     // Inside a company, the kicker says which one; the organization overview
     // is the dashboard's own heading.
@@ -9803,18 +9866,22 @@ class Component extends DCLogic {
     const mine = l => !!l.by && l.by===me.id;
     // Agents write one summary row per run for the bell plus quiet per-lead
     // rows for the audit trail. The quiet ones would bury everything else.
-    const notifSrc = (isTeam? D.log : D.log.filter(l=>l.clientId===client.id)).filter(l=>!mine(l)&&!l.quiet);
+    const notifSrc = (isTeam? (isSales? D.log.filter(l=>l.leadId || D.clients.some(c=>c.id===l.clientId)) : D.log) : D.log.filter(l=>l.clientId===client.id)).filter(l=>!mine(l)&&!l.quiet);
     // Who did it. Team members see every profile; a client only sees its own
     // people, so for them an unknown author simply shows no name.
     const logWho = l => { const p=(D.people||[]).find(x=>x.id===l.by)||(D.team||[]).find(x=>x.id===l.by);
       return {name:p?String(p.name||p.email||'').trim():'', isAgent:!!(p&&p.isAgent)}; };
     const unseenN = notifSrc.filter(l=>l.ts>S.seenTs).length;
     // messages
-    const msgChatId = isTeam && String(S.msgClient||'').indexOf('chat:')===0 ? String(S.msgClient).slice(5) : '';
+    // A sales person only has the boards of clients they manage. A board
+    // that is not theirs falls back to the first team chat.
+    const msgSel = (isTeam && isSales && String(S.msgClient||'').indexOf('chat:')!==0 && !D.clients.some(c=>c.id===S.msgClient))
+      ? (teamChats[0] ? 'chat:'+teamChats[0].id : ((D.clients[0]||{}).id||'')) : S.msgClient;
+    const msgChatId = isTeam && String(msgSel||'').indexOf('chat:')===0 ? String(msgSel).slice(5) : '';
     const curChat = msgChatId ? teamChats.find(c=>c.id===msgChatId) : null;
     // A chat that is gone (deleted, or this person was taken out of it) falls
     // back to the first client board rather than an empty page.
-    const msgCid = isTeam? ((msgChatId && !curChat) ? ((D.clients[0]||{}).id||'') : S.msgClient) : client.id;
+    const msgCid = isTeam? ((msgChatId && !curChat) ? ((D.clients[0]||{}).id||'') : msgSel) : client.id;
     // Older messages stored the company alone. Where the sender is known they
     // are signed properly on the way out; where they are not, the company is
     // still better than nothing.
@@ -10160,6 +10227,7 @@ class Component extends DCLogic {
           border:'1px solid '+(on?'var(--pill-bg)':'var(--gray-200)'),borderRadius:12,padding:'7px 14px',fontSize:13,fontWeight:500,cursor:'pointer'},
         countStyle:{fontSize:11,fontWeight:700,minWidth:18,textAlign:'center',padding:'1px 6px',borderRadius:10,
           background:on?'rgba(255,255,255,.22)':'rgba(15,22,51,.07)',color:on?'var(--pill-fg)':'var(--text-muted)'}}; });
+    const leadTeamNameEarly=id=>{ const t=(D.team||[]).find(x=>x.id===id); return t?String(t.name||t.email||''):''; };
     const clientsShown=D.clients.filter(c=> clTab==='all' || clStatusOf(c)===clTab);
     const clientCards=clientsShown.map(c=>{
       const st=clStatusOf(c);
@@ -10169,7 +10237,7 @@ class Component extends DCLogic {
       const act=liveWork.find(w=>w.clientId===c.id&&w.status==='progress');
       const hourly=c.billingType==='hourly';
       return {name:c.name,domain:c.domain,service:c.service,plan:c.plan, hasPlan:!!(c.plan||'').trim(),
-        subline:[c.domain,c.service].filter(v=>(v||'').trim()).join(' · ') || 'No domain or service set',
+        subline:([c.domain,c.service].filter(v=>(v||'').trim()).join(' · ') || 'No domain or service set')+((!isSales&&c.managerId&&leadTeamNameEarly(c.managerId))?' · Managed by '+leadTeamNameEarly(c.managerId):''),
         statusLabel:CL_STATUS[st][0], statusPill:this.badge(CL_STATUS[st][1]),
         cardStyle:{background:'var(--surface-card)',border:'1px solid var(--border-card)',borderTop:'4px solid '+clientColor(c.id),
           padding:'18px 20px',display:'flex',flexDirection:'column',gap:12,borderRadius:12,opacity:st==='inactive'?.72:1},
@@ -10179,7 +10247,7 @@ class Component extends DCLogic {
           name:c.name||'', domain:c.domain||'', service:c.service||'', plan:c.plan||'',
           price:c.price||0, hoursUsed:c.hoursUsed||0, hoursTotal:c.hoursTotal||0,
           billingType:c.billingType||'retainer', hourlyRate:c.hourlyRate||0,
-          status:clStatusOf(c),
+          status:clStatusOf(c), managerId:c.managerId||'',
           color:c.color||clientColor(c.id),
           brands:(c.businesses||[]).map(b=>b.name).join(', ')
         }}),
@@ -12664,7 +12732,11 @@ class Component extends DCLogic {
       return {
         name:m.name||m.email,
         email:m.isAgent?'Automation. Signs its changes in the logs and cannot sign in.':(m.email||''),
-        role: m.isAgent?'Agent':(m.isAdmin?'Admin':(m.isAccountant?'Accountant':'Team')),
+        role: m.isAgent?'Agent':(m.isAdmin?'Admin':(m.isSales?'Sales':(m.isAccountant?'Accountant':'Team'))),
+        // An admin can move a member in and out of the Sales view.
+        canSales: isAdmin&&!m.isAgent&&!m.isAdmin, isSales:!!m.isSales,
+        onSales: e=>{ const v=!!e.target.checked; this.set(x=>{ const t=(x.team||[]).find(y=>y.id===m.id); if(t) t.isSales=v;
+          const pp=(x.people||[]).find(y=>y.id===m.id); if(pp) pp.isSales=v; return x; }); },
         rate: r?r.hourlyRate:0,
         payType: r?(r.payType||'hourly'):'hourly',
         showRate: isAdmin&&!m.isAgent,
@@ -13042,6 +13114,16 @@ class Component extends DCLogic {
     const leadMailsFor=id=>(D.lead_emails||[]).filter(e=>e.leadId===id).sort((a,b)=>(b.ts||0)-(a.ts||0));
     const leadTeamName=id=>{ const t=(D.team||[]).find(x=>x.id===id); return t?String(t.name||t.email||''):''; };
     const leadInitials=n=>String(n||'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+    // Who holds a lead, said the same way on every list, board and popup:
+    // "Yours", "Taken" with the owner's name, or "Open". Anyone but an admin
+    // sees a lead someone else holds dimmed, so it reads as not available.
+    const ownPill=l=>{ const who=leadTeamName(l.assignee), own=!!l.assignee&&l.assignee===me.id, taken=!!l.assignee&&!own;
+      const first=String(who||'a teammate').split(/\s+/)[0];
+      const base={flex:'none',display:'inline-flex',alignItems:'center',borderRadius:999,padding:'3px 10px',fontSize:11,fontWeight:700,whiteSpace:'nowrap',lineHeight:'16px',fontFamily:'var(--font-body)'};
+      return {own, taken, dim:taken&&!isAdmin, ownerName:who||'a teammate',
+        ownLabel:own?'Yours':taken?((isAdmin?'':'Taken \u00b7 ')+first):'Open',
+        ownTitle:own?'Assigned to you':taken?('Assigned to '+(who||'a teammate')+(isAdmin?'':'. Not available.')):'Unassigned. Open to claim.',
+        ownStyle:Object.assign(base, own?{background:'#158a4d',color:'#fff'}:taken?{background:'var(--navy)',color:'#fff'}:{background:'transparent',color:'var(--text-muted)',border:'1px dashed var(--gray-400)',padding:'2px 9px'})}; };
     const whoAmI=String(me.name||meRow.name||me.email||'Someone').trim();
     // ----- the audit trail -----
     // Every change to a lead is logged with who made it: a person in the
@@ -13117,9 +13199,9 @@ class Component extends DCLogic {
       nav.forEach(([id,label])=>{ if(ovHit(label)) add('Page',ICON_FOR[id]||'home',label,'Go to '+label,openSection(id)); });
       D.clients.forEach(c=>{ if(ovHit(c.name,c.domain,c.service)) add('Client','building',c.name,[c.domain,c.plan].filter(Boolean).join(' · ')||'Client',
         ()=>this.setState({section:'clients',viewClient:c.id,msgClient:c.id,ovClient:c.id})); });
-      liveWork.forEach(w=>{ if(ovHit(w.title,w.category)) add('Work','board',w.title,orgLabel(w)+' · '+(stageName[w.status]||w.status||''),openDetail('work',w.id)); });
-      liveReqs.forEach(r=>{ if(ovHit(r.title,r.category)) add('Request','inbox',r.title,orgLabel(r)+' · '+this.fmt(r.ts),openDetail('request',r.id)); });
-      D.todos.filter(t=>!t.done).forEach(t=>{ if(ovHit(t.title)) add('To-do','check',t.title,orgLabel(t)+(t.assigneeName?' · '+t.assigneeName:''),openSection('todos')); });
+      if(!isSales) liveWork.forEach(w=>{ if(ovHit(w.title,w.category)) add('Work','board',w.title,orgLabel(w)+' · '+(stageName[w.status]||w.status||''),openDetail('work',w.id)); });
+      if(!isSales) liveReqs.forEach(r=>{ if(ovHit(r.title,r.category)) add('Request','inbox',r.title,orgLabel(r)+' · '+this.fmt(r.ts),openDetail('request',r.id)); });
+      if(!isSales) D.todos.filter(t=>!t.done).forEach(t=>{ if(ovHit(t.title)) add('To-do','check',t.title,orgLabel(t)+(t.assigneeName?' · '+t.assigneeName:''),openSection('todos')); });
       if(nav.some(([k])=>k==='leads')) (D.leads||[]).forEach(l=>{ if(ovHit(l.name,l.email)) add(l.source==='trial'?'Trial':'Lead','target',l.name||l.email,[l.email,l.stage].filter(Boolean).join(' · '),
         ()=>this.setState(s2=>({section:l.source==='trial'?'trials':'leads',leadOpen:l.id,leadDelNote:null,d:{...s2.d,leadNote:''}}))); });
     }
@@ -13146,7 +13228,18 @@ class Component extends DCLogic {
     const plural = (n,w)=> n+' '+w+(n===1?'':'s');
     // What is late or stuck, worst first.
     const attn = [];
-    if(isTeam){
+    const myLeads = leadsAll.filter(l=>l.assignee===me.id);
+    const slOpen = l=>()=>this.setState(s2=>({section:'leads',leadOpen:l.id,leadDelNote:null,d:{...s2.d,leadNote:''}}));
+    const goLeads = (who,stage)=>()=>this.setState(s2=>({section:'leads',leadStage:stage||'active',leadListN:50,notifOpen:false,d:{...s2.d,leadWho:who}}));
+    if(isTeam && isSales){
+      myLeads.filter(l=>l.stage==='replied').forEach(l=>attn.push({rank:0,tone:'green',title:l.name||l.email||'Lead',why:'Replied and needs an answer',open:slOpen(l)}));
+      myLeads.filter(leadDue).filter(l=>l.stage!=='replied').forEach(l=>attn.push({rank:1,tone:'amber',title:l.name||l.email||'Lead',why:'Follow-up due '+leadDay(l.nextTouch),open:slOpen(l)}));
+      (D.leads||[]).filter(l=>l.source==='trial'&&l.formDone&&l.stage!=='trial-delivered'&&l.stage!=='trial-cancelled'&&l.stage!=='test'&&!l.deliveredAt&&(!l.assignee||l.assignee===me.id))
+        .forEach(l=>attn.push({rank:1,tone:'blue',title:l.name||l.email||'Free trial',why:'Trial draft on the clock',open:()=>this.setState({section:'trials',trialOpen:l.id})}));
+      leadsAll.filter(l=>leadWarm(l)&&!l.assignee&&LEAD_PIPE.indexOf(l.stage)>-1&&l.stage!=='won').forEach(l=>attn.push({rank:2,tone:'green',title:l.name||'Warm lead',why:'Warm lead, open to claim',open:slOpen(l)}));
+      attn.sort((a,b)=>a.rank-b.rank);
+    }
+    if(isTeam && !isSales){
       const ovToday = new Date(); ovToday.setHours(0,0,0,0);
       liveWork.filter(w=>w.status==='queued'||w.status==='progress').filter(ovMatch).forEach(w=>{
         if(w.needBy){ const dd=Math.round((new Date(w.needBy+'T00:00:00')-ovToday)/OV_DAY);
@@ -13166,8 +13259,12 @@ class Component extends DCLogic {
     const toneCol = {red:'var(--danger-line)',amber:'#E0A12B',blue:'var(--blue)',green:'var(--green)'};
     const ovAttn = attn.slice(0,7).map(a=>Object.assign({},a,{bar:{width:4,alignSelf:'stretch',minHeight:26,borderRadius:3,background:toneCol[a.tone],flex:'none'}}));
     // The four stages of client work. Picking one shows its list underneath.
-    const ovTab = ['req','queue','prog','appr'].indexOf(S.ovTab)>=0 ? S.ovTab : (teamReqCards.length? 'req' : 'prog');
-    const STAGE_COL = {req:'#E0A12B',queue:'#2E3FD6',prog:'#1FB264',appr:'#189D99'};
+    const SL_STAGES = {todo:['new','researched','drafted'],sent:['sent'],replied:['replied'],meeting:['meeting'],won:['won']};
+    const slIn = k=>myLeads.filter(l=>SL_STAGES[k].indexOf(l.stage)>-1);
+    const ovTab = isSales
+      ? (SL_STAGES[S.ovTab] ? S.ovTab : (['replied','todo','sent','meeting','won'].find(k=>slIn(k).length) || 'todo'))
+      : (['req','queue','prog','appr'].indexOf(S.ovTab)>=0 ? S.ovTab : (teamReqCards.length? 'req' : 'prog'));
+    const STAGE_COL = {req:'#E0A12B',queue:'#2E3FD6',prog:'#1FB264',appr:'#189D99',todo:'#E0A12B',sent:'#2E3FD6',replied:'#1FB264',meeting:'#189D99',won:'#8A6FE0'};
     const tint = (hex,a)=>{ const n=parseInt(hex.slice(1),16); return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'; };
     const initialsOf = name=>{ const p=String(name||'').replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/).filter(Boolean);
       return ((p[0]||'?').charAt(0)+(p.length>1?p[1].charAt(0):'')).toUpperCase(); };
@@ -13181,7 +13278,21 @@ class Component extends DCLogic {
     const urgChip = u=> u==='Urgent' ? {label:'Urgent',style:chipSt(...RED)} : u==='High' ? {label:'High',style:chipSt(...AMB)} : null;
     const rowOf = (rec,meta,extra)=>Object.assign({title:rec.title||'Untitled',meta,open:null,hasAct:false,
       initials:initialsOf(orgLabel(rec)),avatar:avatarOf(rec.clientId),chips:[urgChip(rec.urgency),dueChip(rec.needBy)].filter(Boolean)},extra);
-    const ovStages = {
+    // A sales person's overview is the same page about their own leads: the
+    // pipeline card, the tiles and the list all read these five stages.
+    const slRow = l=>({title:l.name||'Untitled lead',
+      meta:[l.city?(l.city+(l.state?', '+l.state:'')):l.county, l.niche, (l.nextTouch&&!leadDue(l))?'Follow up '+leadDay(l.nextTouch):''].filter(Boolean).join(' \u00b7 '),
+      open:slOpen(l), hasAct:false, initials:initialsOf(l.name),
+      avatar:Object.assign(avatarOf('',36),{background:'var(--gray-100)',color:'var(--navy)'}),
+      chips:[leadWarm(l)?{label:'Warm',style:chipSt('rgba(31,178,100,.14)','#158a4d')}:null, leadDue(l)?{label:'Follow-up due',style:chipSt(...AMB)}:null].filter(Boolean)});
+    const slStage = (k,label,short,empty)=>({label,short,list:slIn(k).sort(leadOrder).map(slRow),empty});
+    const ovStages = isSales ? {
+      todo:   slStage('todo','To contact','To contact','No leads waiting on a first touch. Claim an open lead to get started.'),
+      sent:   slStage('sent','Contacted','Contacted','Nothing sent yet.'),
+      replied:slStage('replied','Replied','Replied','No replies waiting on you.'),
+      meeting:slStage('meeting','Meeting booked','Meeting','No meetings booked yet.'),
+      won:    slStage('won','Won','Won','No wins yet. The first one is close.')
+    } : {
       req:  {label:'New requests', short:'New', list:teamReqOrder.map((r,i)=>rowOf(r,[orgLabel(r),r.category||'General',this.fmt(r.ts)].join(' · '),{open:teamReqCards[i].open})), empty:'No new requests. The queue is clear.'},
       queue:{label:'Queued', short:'Queued', list:teamQueue.map((w,i)=>rowOf(w,[orgLabel(w),Number(w.hours)?Number(w.hours)+'h est.':'No estimate'].join(' · '),{open:teamQueueCards[i].open,hasAct:true,act:teamQueueCards[i].start,actLabel:'Start'})), empty:'Nothing queued.'},
       prog: {label:'In progress', short:'In progress', list:teamProg.map((w,i)=>rowOf(w,[orgLabel(w),teamProgCards[i].commentsLabel].filter(Boolean).join(' · '),{open:teamProgCards[i].open,hasAct:true,act:teamProgCards[i].submit,actLabel:'Send for approval'})), empty:'Nothing in progress. Start something from Queued.'},
@@ -13210,7 +13321,19 @@ class Component extends DCLogic {
     const trialsN = Number(badgeFor('trials'))||0;
     const myTodoN = D.todos.filter(t=>t.who==='team'&&!t.done&&t.assigneeId===me.id).length;
     const hasPage = k=>nav.some(([n])=>n===k);
-    const ovTiles = [
+    const slUnassigned = leadsAll.filter(l=>!l.assignee&&LEAD_PIPE.indexOf(l.stage)>-1).length;
+    const slMyActive = myLeads.filter(l=>LEAD_PIPE.indexOf(l.stage)>-1).length;
+    const slMyDue = myLeads.filter(leadDue).length;
+    const ovTiles = isSales ? [
+      ovTile('My leads',slMyActive,'Assigned to you','target','#2E3FD6',goLeads('me'),false,'Open your leads'),
+      ovTile('Follow-ups due',slMyDue,slMyDue?'Due today or earlier':'Nothing due','clock','#E0A12B',goLeads('me','due'),false,'Open your follow-ups'),
+      ovTile('Replies',slIn('replied').length,'Need an answer','inbox','#D8564E',goLeads('me','replied'),false,'Open your replies'),
+      ovTile('Unassigned leads',slUnassigned,'Open to claim','users','#189D99',goLeads('none'),false,'Show leads nobody has claimed'),
+      ovTile('Free trials',trialsN,'Drafts on the clock','zap','#8A6FE0',openSection('trials'),false,'Open Free Trials'),
+      ovTile('Meetings booked',slIn('meeting').length,'On your calendar','cal','#6b4bd1',goLeads('me','meeting'),false,'Open your booked meetings'),
+      ovTile('Unread messages',unreadTotal||0,'Team and clients','msg','#1FB264',openSection('messages'),false,'Open Messages'),
+      ovTile('My clients',D.clients.length,D.clients.length?'Accounts you manage':'None yet','building','#2E3FD6',openSection('clients'),false,'Open Clients')
+    ] : [
       ovTile('New requests',ovStages.req.list.length,'Review and approve','inbox',STAGE_COL.req,ovPick('req'),ovTab==='req','Show new requests below'),
       ovTile('Queued',ovStages.queue.list.length,'Ready to start','board',STAGE_COL.queue,ovPick('queue'),ovTab==='queue','Show queued work below'),
       ovTile('In progress',ovStages.prog.list.length,'Being worked on now','zap',STAGE_COL.prog,ovPick('prog'),ovTab==='prog','Show work in progress below'),
@@ -13324,8 +13447,15 @@ class Component extends DCLogic {
         background:'radial-gradient(500px 240px at 100% 0%, rgba(46,63,214,.5), transparent 60%), var(--chrome)',boxShadow:'0 14px 30px rgba(15,22,51,.18)'},
       ovDate:new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}),
       ovHello:(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+(firstName?', '+firstName:''),
-      ovSummary: attn.length ? plural(attn.length,'thing')+' need'+(attn.length===1?'s':'')+' attention today.' : 'Nothing is late. You are clear to build.',
-      ovPipeTotal:pipeTotal, ovPipeLabel:'open item'+(pipeTotal===1?'':'s')+' across '+plural(loadRaw.length,'client'), ovPipe,
+      ovSummary: attn.length ? plural(attn.length,'thing')+' need'+(attn.length===1?'s':'')+' attention today.' : (isSales ? 'You are caught up. Claim an open lead to keep the pipeline moving.' : 'Nothing is late. You are clear to build.'),
+      ovPipeTotal:pipeTotal, ovPipe,
+      ovPipeLabel: isSales ? 'lead'+(pipeTotal===1?'':'s')+' assigned to you' : 'open item'+(pipeTotal===1?'':'s')+' across '+plural(loadRaw.length,'client'),
+      ovPipeTitle: isSales?'Sales pipeline':'Work pipeline', ovPipeLink: isSales?'Leads \u2192':'Workboard \u2192',
+      ovWorkGo: isSales ? goLeads('me') : ()=>this.setState({section:'board',notifOpen:false,moreOpen:false}),
+      ovWorkTitle: isSales?'My leads':'Work in motion', ovWorkSub: isSales?'Pick a stage. Open any lead to work it.':'Pick a stage. Open any row, or move it forward right here.',
+      ovWorkLink: isSales?'Open Leads \u2192':'Open Workboard \u2192',
+      ovFull: !isSales,
+      ovSearchPh: isSales?'Search leads, clients and pages':'Search clients, work, requests, to-dos, leads and pages',
       ovQ, onOvQ:this.draft('ovQ'), ovHasQ, ovClearQ, ovResults,
       onOvQKey:e=>{ if(e.key==='Enter' && ovResults.length){ e.preventDefault(); ovResults[0].open(); } else if(e.key==='Escape'){ ovClearQ(); } },
       ovNoResults: ovHasQ && ovResults.length===0, ovNoResultsText:'No matches for "'+ovQ.trim()+'". '+(isTeam?'Try a client name or a word from the title.':'Try a word from the title.'),
@@ -13334,7 +13464,7 @@ class Component extends DCLogic {
       ovSearchBox:{display:'flex',alignItems:'center',gap:12,background:'#fff',border:'2px solid '+(ovHasQ?'var(--blue)':'transparent'),borderRadius:16,padding:'13px 16px',boxShadow:'0 10px 24px rgba(0,0,0,.18)'},
       ovLinks: ovLinkIds.filter(([k])=>hasPage(k)).map(([k,label])=>({label,open:openSection(k),icon:Object.assign(icoFor(k,14),{opacity:.8})})),
       ovTiles, ovTabs, ovRows:ovList.slice(0,7), ovRowsEmpty:ovList.length===0, ovRowsEmptyText:ovStages[ovTab].empty,
-      ovRowsMore: ovList.length>7 ? '+'+(ovList.length-7)+' more on the Workboard →' : false,
+      ovRowsMore: ovList.length>7 ? '+'+(ovList.length-7)+(isSales?' more in Leads →':' more on the Workboard →') : false,
       ovAttn:ovAttn2, ovAttnCount:attn.length, ovAttnNone:attn.length===0, ovAttnMore: attn.length>6 ? '+'+(attn.length-6)+' more' : false,
       ovChev:Object.assign(ico('right',14),{color:'var(--text-muted)',opacity:.6}),
       ovAttnBadge:{background:attn.length?'var(--danger-line)':'var(--green)',color:'#fff',borderRadius:12,fontSize:12,fontWeight:700,padding:'2px 10px',flex:'none'},
@@ -13351,9 +13481,9 @@ class Component extends DCLogic {
     const leadBoard=lf.stage==='active';
     const leadCard=l=>{
       const nN=leadNotesFor(l.id).length, nM=leadMailsFor(l.id).length, due=leadDue(l);
-      const who=leadTeamName(l.assignee);
+      const who=leadTeamName(l.assignee), op=ownPill(l);
       const hasScore=l.siteScore!==undefined && l.siteScore!=='';
-      return {id:l.id, name:l.name||'Untitled lead', open:openLead(l.id),
+      return {ownLabel:op.ownLabel, ownTitle:op.ownTitle, ownStyle:op.ownStyle, ownDim:op.dim, id:l.id, name:l.name||'Untitled lead', open:openLead(l.id),
         meta:[l.city?(l.city+(l.state?', '+l.state:'')):l.county, l.niche].filter(Boolean).join(' · '),
         hook:leadWarm(l)&&l.ask?l.ask:(l.hook||''), hasHook:!!(l.hook||l.ask),
         hasTag:leadWarm(l)||leadEnt(l), tag:leadWarm(l)?('Warm'+(l.platform?' · '+l.platform:'')):'Enterprise',
@@ -13376,7 +13506,7 @@ class Component extends DCLogic {
         hasWho:!!who, who:leadInitials(who), whoTitle:'Assigned to '+who,
         cardStyle:{background:'var(--surface-card)',border:'1px solid '+(due?'#E8C58E':'var(--border-card)'),
           boxShadow:'0 2px 8px rgba(15,22,51,.06)',padding:'14px 16px',display:'flex',flexDirection:'column',gap:7,
-          textAlign:'left',cursor:'pointer',width:'100%',boxSizing:'border-box',borderRadius:12,transition:'all .15s ease',fontFamily:'var(--font-body)'}};
+          textAlign:'left',cursor:'pointer',width:'100%',boxSizing:'border-box',borderRadius:12,transition:'all .15s ease',fontFamily:'var(--font-body)',opacity:op.dim?.55:1}};
     };
     const leadsNoRoute=leadsAll.filter(l=>{ const r=lf.route; lf.route=''; const ok=leadMatch(l); lf.route=r; return ok; })
       .filter(l=>l.stage!=='skip' && l.stage!=='test');
@@ -13584,7 +13714,14 @@ class Component extends DCLogic {
             this.logEv(x,'',whoAmI+' moved '+(l.name||'a lead')+' to '+(LEAD_LABEL[v]||v),{leadId:l.id});
           }); },
         loAssignee:LO.assignee||'',
-        loTeamOpts:leadTeamOpts,
+        loTeamOpts: isSales ? [{v:'',l:'Unassigned'},{v:me.id||'',l:'Me'}] : leadTeamOpts,
+        // A sales person can claim an open lead or hand their own back. One
+        // that a teammate holds is locked for them: an admin reassigns it.
+        loTaken: ownPill(LO).dim && !LF,
+        loTakenText:'Assigned to '+ownPill(LO).ownerName+'. This lead is not available.',
+        loCanClaim: !LO.assignee && !LF,
+        loClaim:()=>setLead(LO.id,(l,x)=>{ l.assignee=me.id||''; this.logEv(x,'',whoAmI+' claimed '+(l.name||'a lead'),{leadId:l.id}); }),
+        loCanAssign: !(isSales && ownPill(LO).taken), loLocked: isSales && ownPill(LO).taken, loOwnerName:ownPill(LO).ownerName,
         onLoAssignee:e=>{ const v=e.target.value;
           setLead(LO.id,(l,x)=>{ l.assignee=v;
             if(v) this.logEv(x,'',whoAmI+' assigned '+(l.name||'a lead')+' to '+leadTeamName(v),{leadId:l.id}); }); },
@@ -13741,9 +13878,9 @@ class Component extends DCLogic {
         next, hasNext:!!next, nextStyle:{fontSize:12.5,fontWeight:due?700:500,color:due?'#a2691a':'var(--text-muted)'},
         rowStyle:{width:'100%',textAlign:'left',background:'transparent',border:'none',borderBottom:'1px solid var(--border-hairline)',
           boxShadow:due?'inset 3px 0 0 #E0A12B':l.stage==='replied'?'inset 3px 0 0 var(--green)':'none',
-          paddingTop:12,paddingBottom:12,cursor:'pointer',fontFamily:'var(--font-body)'}});
+          paddingTop:12,paddingBottom:12,cursor:'pointer',fontFamily:'var(--font-body)',opacity:c.ownDim?.55:1}});
     }) : [];
-    const leadHeadDef = [['name','Company'],['stage','Stage'],['','Reach by'],['quality','Quality'],['site','Site'],['','Campaign'],['next','Next step'],['','']];
+    const leadHeadDef = [['name','Company'],['stage','Stage'],['','Reach by'],['quality','Quality'],['site','Site'],['','Campaign'],['next','Next step'],['','Owner']];
     const leadHeads = leadHeadDef.map(([k,label])=>{ const on=lsort&&lsort.k===k&&k;
       return {label, tip:k?'Sort by '+label.toLowerCase():'',
         sort:()=>{ if(!k) return; this.setState(s2=>{ const cur=s2.leadListSort;
@@ -13758,7 +13895,16 @@ class Component extends DCLogic {
         count:{fontSize:11,fontWeight:700,borderRadius:9,padding:'1px 7px',
           background:hot?(t.label==='Replied'?'rgba(31,178,100,.14)':'rgba(214,143,46,.18)'):(on?'var(--navy)':'var(--gray-100)'),
           color:hot?(t.label==='Replied'?'#158a4d':'#a2691a'):(on?'#fff':'var(--text-muted)')}}; });
-    const leadFiltN = [lf.route,lf.county,lf.camp,lf.who,lf.qmin,lf.region,lf.ind].filter(Boolean).length;
+    const leadFiltN = [lf.route,lf.county,lf.camp,lf.qmin,lf.region,lf.ind].filter(Boolean).length;
+    // Everyone, mine, unassigned: one tap, always on screen. Counts follow
+    // every other filter and the stage that is open.
+    const leadsNoWho=leadsAll.filter(l=>{ const w=lf.who; lf.who=''; const ok=leadMatch(l); lf.who=w; return ok; })
+      .filter(l=> lf.stage==='active' ? LEAD_PIPE.indexOf(l.stage)>-1 : lf.stage==='due' ? leadDue(l) : l.stage===lf.stage);
+    const leadOwnSegs=[['','Everyone',leadsNoWho.length],['me','My leads',leadsNoWho.filter(l=>l.assignee===me.id).length],['none','Unassigned',leadsNoWho.filter(l=>!l.assignee).length]]
+      .map(([k,label,n])=>{ const on=lf.who===k;
+        return {label, n, select:()=>this.setState(s2=>({leadListN:50,d:{...s2.d,leadWho:k}})),
+          style:{display:'inline-flex',alignItems:'center',gap:6,background:on?'var(--navy)':'transparent',color:on?'#fff':'var(--text-body)',border:'none',borderRadius:10,padding:'7px 12px',fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:'var(--font-body)',whiteSpace:'nowrap'},
+          count:{fontSize:11,fontWeight:700,borderRadius:8,padding:'0 6px',lineHeight:'17px',background:on?'rgba(255,255,255,.2)':'rgba(15,22,51,.08)',color:on?'#fff':'var(--text-muted)'}}; });
     const leadSeg = on=>({display:'inline-flex',alignItems:'center',gap:6,background:on?'var(--surface-card)':'transparent',color:on?'var(--navy)':'var(--text-muted)',border:'none',borderRadius:10,padding:'7px 12px',fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:'var(--font-body)',boxShadow:on?'0 1px 3px rgba(15,22,51,.14)':'none'});
     const setLeadView = v=>()=>{ try{ localStorage.setItem('su_lead_view',v); }catch(e){} this.setState({leadView:v}); };
     const leadListVals = {
@@ -13824,12 +13970,12 @@ class Component extends DCLogic {
       this.setState({chatForm:null,msgClient:'chat:'+id,msgBiz:'',msgOpen:true}); };
     const msgVals = {
       msgWrap:{'--ml':S.msgOpen?'none':'flex','--mp':S.msgOpen?'flex':'none'},
-      msgTeamRows:chatRows, msgHasTeam:chatRows.length>0 || canChats, msgClientRows:clientRows, msgNoClients:clientRows.length===0,
+      msgTeamRows:chatRows, msgHasTeam:chatRows.length>0 || canChats, msgClientRows:clientRows, msgNoClients:clientRows.length===0, msgNoClientsText: (isSales && D.clients.length===0) ? 'You currently manage no clients.' : 'No conversations match.',
       dMsgQ:d.msgQ||'', onMsgQ:this.draft('msgQ'), msgIcoSearch:Object.assign(ico('search',16),{color:'var(--text-muted)'}),
       msgCanNew:canChats, msgNewChat:()=>this.setState({chatForm:{id:null,name:'',members:[me.id]},msgOpen:true}),
       msgBack:()=>this.setState({msgOpen:false,chatForm:null}), msgIcoBack:ico('back',17),
       msgHeadName: curChat ? (curChat.name||'Team chat') : (isMultiOrg(msgOrg)&&teamMsgBiz ? orgLabel({clientId:msgCid,businessId:teamMsgBiz}) : cname(msgCid)),
-      msgHeadSub: curChat ? (curChat.everyone ? 'Internal. Everyone on the team is in this chat.' : 'Internal. '+((curChat.members||[]).map(pName).filter(Boolean).join(', ')||'No one added yet'))
+      msgHeadSub: curChat ? (curChat.everyone ? 'Internal team chat.' : 'Internal. '+((curChat.members||[]).map(pName).filter(Boolean).join(', ')||'No one added yet'))
         : 'Client board. '+cname(msgCid)+' can read everything here.',
       msgHeadAvatar: curChat ? mAv('var(--chrome)','#fff') : mAv(clientColor(msgCid),'#fff'),
       msgHeadInitials: curChat ? '' : msgInitials(cname(msgCid)), msgHeadIcon: curChat ? ico('users',17) : {display:'none'},
@@ -13871,8 +14017,7 @@ class Component extends DCLogic {
       leadRegionOpts:[{v:'',l:'All regions'}].concat(LEAD_REGIONS.map(r=>({v:r,l:r+' ('+leadsAll.filter(l=>leadRegion(l)===r&&l.stage!=='skip').length+')'}))),
       dLeadInd:lf.ind, onLeadInd:this.draft('leadInd'),
       leadIndOpts:[{v:'',l:'All industries'}].concat(LEAD_INDUSTRIES.map(x=>({v:x,l:x+' ('+leadsAll.filter(l=>leadIndustry(l)===x&&l.stage!=='skip').length+')'}))),
-      dLeadWho:d.leadWho||'', onLeadWho:this.draft('leadWho'),
-      leadWhoOpts:[{v:'',l:'Everyone'},{v:'me',l:'Assigned to me'},{v:'none',l:'Unassigned'}],
+      leadOwnSegs,
       leadFiltered, openAddLead,
       leadLogOpen:!!S.leadLogOpen,
       leadLogBtn:S.leadLogOpen?'Hide activity log':'View activity log',
@@ -13969,7 +14114,7 @@ class Component extends DCLogic {
     const alv = this.activityVals({isTeam, sectionNow, D, cname, clientDot, openSection, ico});
     const cbv = this.chatbotVals({isTeam, client, sectionNow, D0, portalBizs, curBiz, bizList, me,
       saveCsv, copyFallback, downloadFile, startUploads, takeFiles, clientColor});
-    const trv = this.trialsVals({isTeam, sectionNow, D, copyText});
+    const trv = this.trialsVals({isTeam, sectionNow, D, copyText, me, isSales, ownPill, whoAmI, leadTeamOpts});
     const mlv = this.mailVals({isTeam, sectionNow, D, saveCsv, me});
     const grv = this.growthVals({isTeam, sectionNow, D, ico, openSection});
     return {
@@ -14318,15 +14463,16 @@ class Component extends DCLogic {
       dMemberEmail:d.memberEmail||'', onMemberEmail:this.draft('memberEmail'),
       dMemberRate:d.memberRate===undefined?20:d.memberRate, onMemberRate:this.draft('memberRate'),
       dMemberAcct:!!d.memberAcct, onMemberAcct:this.draft('memberAcct'),
+      dMemberSales:!!d.memberSales, onMemberSales:this.draft('memberSales'),
       addMember:()=>{
         const nm=(d.memberName||'').trim(), em=(d.memberEmail||'').trim();
         if(!nm||!em) return this.setState({syncError:'Name and email are required to add a team member.'});
         this.setState({syncError:null,flash:'Sending an invitation to '+em+'\u2026'});
-        window.SUData.createTeamMember(em,nm,Number(d.memberRate)||20,!!d.memberAcct)
+        window.SUData.createTeamMember(em,nm,Number(d.memberRate)||20,!!d.memberAcct,!!d.memberSales)
           .then(()=>window.SUData.load())
           .then(data=>{ this.__synced=structuredClone(data);
             this.setState({data,flash:'Invitation sent to '+em+'. They set their own password from the link.',
-              d:{...this.state.d,memberName:'',memberEmail:'',memberRate:20,memberAcct:false}}); })
+              d:{...this.state.d,memberName:'',memberEmail:'',memberRate:20,memberAcct:false,memberSales:false}}); })
           .catch(err=>this.setState({flash:null,syncError:'Could not add team member: '+(err.message||err)}));
       },
 
@@ -14342,6 +14488,8 @@ class Component extends DCLogic {
       ecHoursTotal:(S.ecDraft||{}).hoursTotal===undefined?'':(S.ecDraft||{}).hoursTotal, onEcHoursTotal:this.clientDraft('hoursTotal'),
       ecBillingType:(S.ecDraft||{}).billingType||'retainer', onEcBillingType:this.clientDraft('billingType'),
       ecStatus:(S.ecDraft||{}).status||'active', onEcStatus:this.clientDraft('status'),
+      ecManager:(S.ecDraft||{}).managerId||'', onEcManager:this.clientDraft('managerId'),
+      ecManagerOpts:[{v:'',l:'No one yet'}].concat((D.team||[]).filter(t=>t.active!==false&&!t.isAgent).map(t=>({v:t.id,l:String(t.name||t.email||'')+(t.isSales?' (sales)':'')}))),
       ecHourlyRate:(S.ecDraft||{}).hourlyRate===undefined?'':(S.ecDraft||{}).hourlyRate, onEcHourlyRate:this.clientDraft('hourlyRate'),
       ecBrands:(S.ecDraft||{}).brands||'', onEcBrands:this.clientDraft('brands'),
       ecColor:(S.ecDraft||{}).color||'', onEcColor:this.clientDraft('color'),
@@ -14362,6 +14510,9 @@ class Component extends DCLogic {
           c.hoursTotal=Number(dr.hoursTotal)||0;
           c.billingType=dr.billingType||'retainer'; c.hourlyRate=Number(dr.hourlyRate)||0;
           if(['active','stalled','inactive'].indexOf(dr.status)>-1) c.status=dr.status;
+          // Who on the team manages the account. A sales person only sees
+          // the clients they manage. null clears it (the column is a uuid).
+          if(isAdmin && dr.managerId!==undefined && (dr.managerId||null)!==(c.managerId||null)) c.managerId=dr.managerId||null;
           if(dr.color) c.color=dr.color;
           // Keep the ids of businesses that survive the rename, so anything
           // already tagged to one does not lose its reference.
@@ -14504,6 +14655,7 @@ class Component extends DCLogic {
       // Offered to a super admin on the team view; hidden once a preview is
       // on, where an Exit button and a banner take its place.
       canPreviewTeam: isTeam && realIsAdmin && !previewing && pvMembers.length>0,
+      canPortalPreview: isTeam && D.clients.length>0,
       pvMembers, pvPick: pvPickId,
       onPvPick: e=>this.setState({pvPick:e.target.value}),
       previewTeam: ()=>{ if(!realIsAdmin || !pvPickId) return;
@@ -14630,8 +14782,8 @@ class Component extends DCLogic {
         this.set(x=>{ x.work.unshift({id:this.uid(),clientId:d.workClient,title,
           status:'queued',hours:Math.max(0,Number(d.workHours)||0),ts:Date.now()}); return x; });
         this.setState(s=>({d:{...s.d,work:'',workHours:''}})); },
-      clientCards, clientTabs, noClientCards:clientCards.length===0,
-      noClientCardsText:({active:'No active clients.',stalled:'No stale clients.',inactive:'No inactive clients.'}[S.clientTab||'active']||'No clients yet.'), newRequests, noNewRequests:newRequests.length===0,
+      clientCards, clientTabs, noClientCards:clientCards.length===0, clHeadOn:!(isSales && D.clients.length===0), canNewClient:!isSales,
+      noClientCardsText: (isSales && D.clients.length===0) ? 'You currently manage no clients.' : ({active:'No active clients.',stalled:'No stale clients.',inactive:'No inactive clients.'}[S.clientTab||'active']||'No clients yet.'), newRequests, noNewRequests:newRequests.length===0,
       teamCurrentReqs, noTeamCurrentReqs:teamCurrentReqs.length===0,
       teamDoneReqs, noTeamDoneReqs:teamDoneReqs.length===0,
       ...msgVals,
