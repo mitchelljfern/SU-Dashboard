@@ -45,7 +45,10 @@
     // Team-only to change; the database pins it on a client's own update.
     badges: 'badges',
     // Where the client stands: active | stalled | inactive. Team-only.
-    status: 'status'
+    status: 'status',
+    // The team member who manages the account (profile id, or null). A sales
+    // person only sees the clients they manage (migration 047).
+    managerId: 'manager_id'
   };
 
   // Per-reader marker for message threads. Composite key, so the app-side id
@@ -62,14 +65,16 @@
   // Pay rates deliberately live in their own table — see RATE_COLS.
   const TEAM_COLS = {
     name: 'name', email: 'email', isAdmin: 'is_admin',
-    isAccountant: 'is_accountant', active: 'active', isAgent: 'is_agent'
+    isAccountant: 'is_accountant', active: 'active', isAgent: 'is_agent',
+    // Sales people get the short Sales dashboard (migration 047).
+    isSales: 'is_sales'
   };
 
   // Everyone with a login, team and client alike, for the member lists.
   const PEOPLE_COLS = {
     name: 'name', email: 'email', role: 'role', clientId: 'client_id',
     isAdmin: 'is_admin', isAccountant: 'is_accountant', active: 'active',
-    isAgent: 'is_agent',
+    isAgent: 'is_agent', isSales: 'is_sales',
     // A portal member's companies inside their organization. Empty means the
     // whole organization; the database enforces it (migration 036).
     businessIds: 'business_ids'
@@ -772,14 +777,16 @@
     if (error) throw error;
   }
 
-  async function createTeamMember(email, name, rate, isAccountant) {
-    await inviteUser('admin_create_team_member', {
+  async function createTeamMember(email, name, rate, isAccountant, isSales) {
+    const args = {
       p_email: String(email || '').trim().toLowerCase(),
       p_password: null,
       p_name: name || '',
       p_rate: Number(rate) || 20,
       p_is_accountant: !!isAccountant
-    });
+    };
+    if (isSales) args.p_is_sales = true;
+    await inviteUser('admin_create_team_member', args);
   }
 
   async function invitePortalMember(email, name, businessIds) {
