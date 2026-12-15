@@ -507,7 +507,7 @@ details.all .styles{margin-top:12px}
     const B = (t) => `<b>${esc(t)}</b>`, gap = (t) => `<em>${t}</em>`;
     const v = VIBES.find((x) => x[0] === pick.vibe), t = TYPES.find((x) => x[0] === pick.type);
     const name = $('f-title').value.trim(), host = $('f-host').value.trim(), place = $('f-address').value.trim();
-    let s = `Make ${v && /^[ae]/i.test(v[0]) ? 'an' : 'a'} ${v ? B(v[1].toLowerCase()) : gap('[vibe]')} poster for ${t ? B(t[1].toLowerCase()) : gap('[event type]')} called ${name ? B(name) : gap('[event name]')}`;
+    let s = `Make ${v && /^[ae]/i.test(v[0]) ? 'an' : 'a'} ${v ? B(v[1].toLowerCase()) : gap('[vibe]')} poster for ${t ? (/^[aeiou]/i.test(t[1]) ? 'an ' : 'a ') + B(t[1].toLowerCase()) : gap('[event type]')} called ${name ? B(name) : gap('[event name]')}`;
     if (host) s += ` by ${B(host)}`;
     const when = [DAYFMT(), timeLabel($('f-time').value)].filter(Boolean);
     if (when.length) s += `, ${B(when.join(' at '))}`;
@@ -548,7 +548,10 @@ details.all .styles{margin-top:12px}
     const set = (id, v) => { if (v) $(id).value = v; };
     if (j) {
       if (j.title && j.title.toLowerCase().replace(/\W/g, '') === brief.name.toLowerCase().replace(/\W/g, '')) set('f-title', j.title);
-      if (!$('f-kicker').dataset.own) set('f-kicker', j.kicker);
+      // our own label for the type reads better than the model's; it only names "Something else"
+      if (!$('f-kicker').dataset.own) set('f-kicker', pick.type === 'other' ? j.kicker : typeOf().kick);
+      const trim = (t) => String(t || '').replace(/[.\s]+$/, '');
+      j.note = trim(j.note); j.extra = (j.extra || []).map(trim);
       set('f-note', j.note);
       if (wantSched && j.sched && j.sched.length) $('f-sched').value = j.sched.join('\n');
       if (wantExtra && j.extra && j.extra.length) $('f-extra').value = j.extra.join('\n');
