@@ -148,6 +148,13 @@
   // because that is what the existing UI compares against.
   const fromRow = r => Object.assign({ id: r.id, clientId: r.client_id || '', ts: Number(r.ts) }, r.data || {});
 
+  // Commission rows carry the rep they belong to in a real column, so RLS can
+  // scope them without reading the jsonb.
+  const commFromRow = r => Object.assign({ id: r.id, repId: r.rep_id || '', ts: Number(r.ts) }, r.data || {});
+  const commToRow = item => {
+    const { id, repId, ts, ...rest } = item;
+    return { id, rep_id: repId, ts: Number(ts) || Date.now(), data: rest };
+  };
   const toRow = item => {
     const { id, clientId, ts, ...rest } = item;
     return {
@@ -322,6 +329,14 @@
       data.site_leads = sl.error ? [] : sl.data.map(fromRow);
     } catch (e) { data.site_leads = []; }
 
+    // Sales commission history. RLS decides scope: an admin gets every row, a
+    // sales person only their own, everyone else none. Allowed to fail so a
+    // missing table never takes the dashboard down.
+    try {
+      const cm = await db.from('commissions').select('*').order('ts', { ascending: false });
+      data.commissions = cm.error ? [] : cm.data.map(commFromRow);
+    } catch (e) { data.commissions = []; }
+
     // Every client needs a report block so the portal's Reports tab can render.
     for (const c of data.clients) {
       if (!data.reports[c.id]) data.reports[c.id] = { stats: [], note: '' };
@@ -411,6 +426,13 @@
       if (upserts.length) {
         ops.push(db.from('team_rates').upsert(upserts.map(rateToRow), { onConflict: 'profile_id' }));
       }
+    }
+
+    // commission history (admin-only writes; RLS rejects anyone else)
+    {
+      const { upserts, deletes } = diffList(prev.commissions, next.commissions);
+      if (upserts.length) ops.push(db.from('commissions').upsert(upserts.map(commToRow)));
+      if (deletes.length) ops.push(db.from('commissions').delete().in('id', deletes));
     }
 
     // jsonb-bodied collections

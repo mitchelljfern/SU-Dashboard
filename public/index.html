@@ -235,6 +235,21 @@
     .su-side nav{scrollbar-width:none}
     .su-side nav::-webkit-scrollbar{display:none}
     .su-grid2>*,.su-grid3>*,.su-half>*,.su-bill>*,.su-cols>*{min-width:0}
+    .su-cxtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .su-cxcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .su-cxrow{display:grid;grid-template-columns:104px minmax(0,1.3fr) minmax(0,1.5fr) 92px 104px 150px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-hairline)}
+    .su-cxrow:has(.su-cx-rep){grid-template-columns:100px 84px minmax(0,1.2fr) minmax(0,1.4fr) 80px 96px 132px 150px}
+    .su-cxex{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--border-hairline)}
+    @media (max-width:980px){
+      .su-cxtiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .su-cxcards{grid-template-columns:minmax(0,1fr)}
+      .su-cxhead{display:none !important}
+      .su-cxrow,.su-cxrow:has(.su-cx-rep){display:flex;flex-wrap:wrap;gap:3px 12px}
+      .su-cx-client{order:1;flex-basis:100%} .su-cx-what{order:2;flex-basis:100%} .su-cx-rep{order:3} .su-cx-date{order:4} .su-cx-sale{display:none}
+      .su-cx-amt{order:5;margin-left:auto} .su-cx-status{order:6} .su-cx-acts{order:7;margin-left:auto}
+      .su-cxex{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+      .su-cxex>:first-child{grid-column:1 / -1}
+    }
     /* The cards are width:100% with padding on top, and nothing in the app set
        box-sizing, so every one of them was its padding and border wider than
        the column holding it — which is what put the Queued cards on top of the
@@ -4118,6 +4133,201 @@
         </div>
       </sc-if>
 
+      <sc-if value="{{ secCommission }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:18px">
+
+          <div class="su-cxtiles">
+            <sc-for list="{{ cxTiles }}" as="t" hint-placeholder-count="4">
+              <div style="background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px">
+                <div style="font-size:10.5px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">{{ t.label }}</div>
+                <div style="font-family:var(--font-display);font-weight:800;font-size:24px;color:var(--navy)">{{ t.val }}</div>
+                <div style="font-size:12px;color:var(--text-muted)">{{ t.sub }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- Commission history -->
+          <div style="background:var(--surface-card);border:1px solid var(--border-card);padding:24px;display:flex;flex-direction:column;gap:12px;border-radius:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <h3 style="font-family:var(--font-display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--navy);margin:0">Commission history</h3>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <sc-if value="{{ cxShowPick }}" hint-placeholder-val="{{ false }}">
+                  <select value="{{ dCxRep }}" onChange="{{ onCxRep }}" aria-label="Sales person" style="border:1px solid var(--gray-200);border-radius:12px;padding:8px 9px;font-size:13px;background:var(--surface-card)">
+                    <sc-for list="{{ cxRepPickOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+                  </select>
+                </sc-if>
+                <sc-if value="{{ cxCanAdd }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ toggleCxAdd }}" style="background:var(--cta-bg);color:#fff;border:none;padding:9px 18px;font-family:var(--font-display);font-weight:600;font-size:13px;cursor:pointer" style-hover="background:#000">Add commission</button>
+                </sc-if>
+              </div>
+            </div>
+
+            <sc-if value="{{ cxAddOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="border:1px solid var(--border-hairline);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
+                <sc-if value="{{ cxNoReps }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size:12.5px;color:var(--text-muted)">No one has the Sales view yet. Turn it on for a member under Team, People.</div>
+                </sc-if>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+                  <div style="display:flex;flex-direction:column;gap:5px">
+                    <label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Sales person</label>
+                    <select value="{{ dCxNewRep }}" onChange="{{ onCxNewRep }}" style="border:1px solid var(--gray-200);border-radius:12px;padding:9px;font-size:13px;background:var(--surface-card)">
+                      <sc-for list="{{ cxAddRepOpts }}" as="o" hint-placeholder-count="1"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+                    </select>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:5px">
+                    <label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Payment cleared</label>
+                    <input value="{{ dCxDate }}" onChange="{{ onCxDate }}" type="date" style="border:1px solid var(--gray-200);border-radius:12px;padding:9px 12px;font-size:13px">
+                  </div>
+                  <div style="flex:1;min-width:170px;display:flex;flex-direction:column;gap:5px">
+                    <label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Client</label>
+                    <input value="{{ dCxClient }}" onChange="{{ onCxClient }}" placeholder="Client name" style="border:1px solid var(--gray-200);border-radius:12px;padding:9px 12px;font-size:13px">
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:5px">
+                    <label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Type</label>
+                    <select value="{{ dCxKind }}" onChange="{{ onCxKind }}" style="border:1px solid var(--gray-200);border-radius:12px;padding:9px;font-size:13px;background:var(--surface-card)">
+                      <sc-for list="{{ cxKindOpts }}" as="o" hint-placeholder-count="7"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+                    </select>
+                  </div>
+                  <div style="flex:1;min-width:170px;display:flex;flex-direction:column;gap:5px">
+                    <label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Plan or project</label>
+                    <input value="{{ dCxWhat }}" onChange="{{ onCxWhat }}" placeholder="Website Starter, $299/mo" style="border:1px solid var(--gray-200);border-radius:12px;padding:9px 12px;font-size:13px">
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:5px">
+                    <label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Payment</label>
+                    <input value="{{ dCxSale }}" onChange="{{ onCxSale }}" type="number" step="0.01" placeholder="0.00" style="width:110px;border:1px solid var(--gray-200);border-radius:12px;padding:9px 12px;font-size:13px">
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:5px">
+                    <label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Commission</label>
+                    <input value="{{ dCxAmount }}" onChange="{{ onCxAmount }}" type="number" step="0.01" placeholder="0.00" style="width:110px;border:1px solid var(--gray-200);border-radius:12px;padding:9px 12px;font-size:13px">
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:5px">
+                    <label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Status</label>
+                    <select value="{{ dCxStatus }}" onChange="{{ onCxStatus }}" style="border:1px solid var(--gray-200);border-radius:12px;padding:9px;font-size:13px;background:var(--surface-card)">
+                      <option value="pending">Pending</option>
+                      <option value="paid">Paid</option>
+                    </select>
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px">
+                  <button onClick="{{ addComm }}" style="background:var(--cta-bg);color:#fff;border:none;padding:10px 22px;font-family:var(--font-display);font-weight:600;font-size:13px;cursor:pointer" style-hover="background:#000">Save</button>
+                  <button onClick="{{ toggleCxAdd }}" style="background:transparent;border:1px solid var(--ink-40);color:var(--navy);padding:9px 18px;font-size:13px;font-weight:500;cursor:pointer" style-hover="background:rgba(15,22,51,.06)">Cancel</button>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ cxHasRows }}" hint-placeholder-val="{{ true }}">
+              <div>
+                <div class="su-cxrow su-cxhead" style="padding:0 0 8px;font-size:10.5px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">
+                  <div>Cleared</div>
+                  <sc-if value="{{ cxIsAdmin }}" hint-placeholder-val="{{ false }}"><div class="su-cx-rep">Rep</div></sc-if>
+                  <div>Client</div><div>For</div><div>Payment</div><div>Commission</div><div>Status</div>
+                  <sc-if value="{{ cxIsAdmin }}" hint-placeholder-val="{{ false }}"><div></div></sc-if>
+                </div>
+                <sc-for list="{{ cxRows }}" as="r" hint-placeholder-count="2">
+                  <div class="su-cxrow" style="{{ r.rowStyle }}">
+                    <div class="su-cx-date" style="font-size:12.5px;color:var(--text-muted)">{{ r.date }}</div>
+                    <sc-if value="{{ cxIsAdmin }}" hint-placeholder-val="{{ false }}"><div class="su-cx-rep" style="font-size:12.5px;color:var(--text-body)">{{ r.rep }}</div></sc-if>
+                    <div class="su-cx-client" style="font-size:13.5px;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap">{{ r.client }}<sc-if value="{{ r.isSample }}" hint-placeholder-val="{{ false }}"><span style="{{ r.samplePill }}">Sample</span></sc-if></div>
+                    <div class="su-cx-what" style="font-size:13px;color:var(--text-body)">{{ r.what }}</div>
+                    <div class="su-cx-sale" style="font-size:13px;color:var(--text-muted)">{{ r.sale }}</div>
+                    <div class="su-cx-amt" style="{{ r.amountStyle }}">{{ r.amount }}</div>
+                    <div class="su-cx-status" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="{{ r.pillStyle }}">{{ r.pill }}</span><sc-if value="{{ r.hasPaidNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:var(--text-muted)">{{ r.paidNote }}</span></sc-if></div>
+                    <sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}">
+                      <div class="su-cx-acts" style="display:flex;gap:12px;justify-content:flex-end"><button onClick="{{ r.togglePaid }}" style="{{ r.actStyle }}">{{ r.payLabel }}</button><button onClick="{{ r.askDel }}" style="{{ r.actMuted }}">Remove</button></div>
+                    </sc-if>
+                    <sc-if value="{{ r.confirmDel }}" hint-placeholder-val="{{ false }}">
+                      <div class="su-cx-acts" style="display:flex;gap:12px;justify-content:flex-end"><button onClick="{{ r.del }}" style="{{ r.actDanger }}">Remove it</button><button onClick="{{ r.cancelDel }}" style="{{ r.actMuted }}">Keep</button></div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ cxEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:13px;color:var(--text-muted)">{{ cxEmptyText }}</div>
+            </sc-if>
+            <sc-if value="{{ cxHasSample }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:12px;color:var(--text-muted)">The sample row shows how a commission will look. It is not counted in the totals.</div>
+            </sc-if>
+          </div>
+
+          <!-- How you get paid -->
+          <div class="su-cxcards">
+            <sc-for list="{{ cxPlan }}" as="p" hint-placeholder-count="4">
+              <div style="background:var(--surface-card);border:1px solid var(--border-card);padding:22px 24px;display:flex;flex-direction:column;gap:6px;border-radius:12px">
+                <h3 style="font-family:var(--font-display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--navy);margin:0 0 4px">{{ p.title }}</h3>
+                <sc-for list="{{ p.rows }}" as="w" hint-placeholder-count="3">
+                  <div style="display:flex;align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid var(--border-hairline)">
+                    <div style="flex:1;font-size:13.5px;color:var(--text-body)">{{ w.k }}</div>
+                    <div style="font-size:12px;color:var(--text-muted);text-align:right">{{ w.n }}</div>
+                    <div style="font-family:var(--font-display);font-weight:800;font-size:20px;color:var(--green);min-width:58px;text-align:right">{{ w.v }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- What a sale pays -->
+          <div style="background:var(--surface-card);border:1px solid var(--border-card);padding:24px;display:flex;flex-direction:column;border-radius:12px">
+            <h3 style="font-family:var(--font-display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--navy);margin:0 0 4px">What one sale pays in year one</h3>
+            <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px">A client you bring in who stays 12 months.</div>
+            <div class="su-cxex su-cxhead" style="padding:0 0 8px;font-size:10.5px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">
+              <div>Sale</div><div>Upfront</div><div>Month 3</div><div>Months 4 to 12</div><div>Year one</div>
+            </div>
+            <sc-for list="{{ cxExamples }}" as="x" hint-placeholder-count="4">
+              <div class="su-cxex">
+                <div style="font-size:13.5px;font-weight:600;color:var(--navy)">{{ x.sale }} <span style="font-weight:400;color:var(--text-muted)">{{ x.price }}</span></div>
+                <div style="font-size:13.5px;color:var(--text-body)">{{ x.up }}</div>
+                <div style="font-size:13.5px;color:var(--text-body)">{{ x.m3 }}</div>
+                <div style="font-size:13.5px;color:var(--text-body)">{{ x.res }}</div>
+                <div style="font-family:var(--font-display);font-weight:800;font-size:16px;color:var(--green)">{{ x.total }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div class="su-cxcards">
+            <div style="background:var(--surface-card);border:1px solid var(--border-card);padding:22px 24px;display:flex;flex-direction:column;gap:6px;border-radius:12px">
+              <h3 style="font-family:var(--font-display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--navy);margin:0">Bonuses</h3>
+              <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:4px">Through March 31, 2027.</div>
+              <sc-for list="{{ cxBonuses }}" as="b" hint-placeholder-count="5">
+                <div style="display:flex;align-items:baseline;gap:14px;padding:9px 0;border-top:1px solid var(--border-hairline)">
+                  <div style="font-family:var(--font-display);font-weight:800;font-size:17px;color:var(--green);min-width:64px">{{ b.amt }}</div>
+                  <div style="flex:1;font-size:13.5px;line-height:1.45;color:var(--text-body)">{{ b.text }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="background:var(--surface-card);border:1px solid var(--border-card);padding:22px 24px;display:flex;flex-direction:column;gap:6px;border-radius:12px">
+              <h3 style="font-family:var(--font-display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--navy);margin:0 0 4px">Rules that matter</h3>
+              <sc-for list="{{ cxKeyRules }}" as="k" hint-placeholder-count="6">
+                <div style="display:flex;align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid var(--border-hairline)">
+                  <div style="font-family:var(--font-display);font-weight:800;font-size:14px;color:var(--text-muted);min-width:16px">{{ k.n }}</div>
+                  <div style="flex:1;font-size:13.5px;line-height:1.5;color:var(--text-body)">{{ k.text }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- The full rules -->
+          <div style="background:var(--surface-card);border:1px solid var(--border-card);padding:24px;display:flex;flex-direction:column;border-radius:12px">
+            <h3 style="font-family:var(--font-display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--navy);margin:0 0 8px">Full rules</h3>
+            <sc-for list="{{ cxFull }}" as="f" hint-placeholder-count="9">
+              <div style="border-top:1px solid var(--border-hairline)">
+                <button onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}" style="width:100%;display:flex;align-items:center;gap:12px;background:none;border:none;padding:13px 0;cursor:pointer;text-align:left">
+                  <span style="font-family:var(--font-display);font-weight:800;font-size:13px;color:var(--text-muted);min-width:16px">{{ f.n }}</span>
+                  <span style="flex:1;font-size:14px;font-weight:600;color:var(--navy)">{{ f.title }}</span>
+                  <span style="font-size:18px;color:var(--text-muted);line-height:1">{{ f.chev }}</span>
+                </button>
+                <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+                  <ul style="margin:0 0 14px;padding:0 0 0 46px;display:flex;flex-direction:column;gap:7px">
+                    <sc-for list="{{ f.items }}" as="it" hint-placeholder-count="4"><li style="font-size:13.5px;line-height:1.5;color:var(--text-body)">{{ it.text }}</li></sc-for>
+                  </ul>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+
+        </div>
+      </sc-if>
+
       <sc-if value="{{ secPayments }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:18px">
 
@@ -6720,7 +6930,7 @@ class Component extends DCLogic {
     };
   }
   emptyData(){
-    return {clients:[],todos:[],work:[],requests:[],updates:[],messages:[],files:[],invoices:[],log:[],strategy:[],report_docs:[],chatbot_intake:[],leads:[],lead_notes:[],lead_emails:[],mailing_contacts:[],site_leads:[],reports:{},team:[],payments:[],time:[],rates:[],people:[],reads:[],team_chats:[],chatsReady:false};
+    return {clients:[],todos:[],work:[],requests:[],updates:[],messages:[],files:[],invoices:[],log:[],strategy:[],report_docs:[],chatbot_intake:[],leads:[],lead_notes:[],lead_emails:[],mailing_contacts:[],site_leads:[],commissions:[],reports:{},team:[],payments:[],time:[],rates:[],people:[],reads:[],team_chats:[],chatsReady:false};
   }
   componentDidMount(){
     window.SUBoot.ready.then(({profile,data})=>{
@@ -7152,6 +7362,189 @@ class Component extends DCLogic {
   // clock is the point of this page: once the details form is in, the draft is
   // due 24 hours later (1 business day for musicians and creators), and the
   // team marks it delivered here.
+  // Sales commission: the pay plan and each rep's history of commission.
+  // Rows live in public.commissions as
+  //   {id, repId, ts, date:'YYYY-MM-DD' (day the payment cleared), client, what,
+  //    kind, sale, amount, status:'pending'|'paid', paidOn, sample}
+  // An admin writes them; a sales person only ever reads their own. A row with
+  // sample:true is there to show the layout and is left out of every total.
+  commissionVals(ctx){
+    const {isTeam, sectionNow, isAdmin, isSales, me, D0} = ctx;
+    if(!isTeam || sectionNow!=='commission') return {secCommission:false};
+    const S=this.state, d=S.d||{};
+    const usd = n=>{ const v=Math.round((Number(n)||0)*100)/100; const cents=Math.abs(v*100)%100!==0;
+      return (v<0?'-$':'$')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:cents?2:0,maximumFractionDigits:2}); };
+    const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const day = v=>{ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||'')); return m ? MON[Number(m[2])-1]+' '+Number(m[3])+', '+m[1] : ''; };
+    const KIND={upfront:'Upfront',stick:'Stick bonus',residual:'Residual',custom:'Custom project',addon:'Add-on',bonus:'Bonus',clawback:'Clawback'};
+    const reps=(D0.team||[]).filter(t=>t.isSales && !t.isAgent && t.active!==false);
+    const repName=id=>{ const t=(D0.team||[]).find(x=>x.id===id); return t ? (t.name||t.email||'Unnamed') : 'Removed member'; };
+    const mineOnly = !isAdmin;
+    const pick = isAdmin ? (S.cxRep||'') : (me.id||'');
+    const all=(D0.commissions||[]).filter(c=> mineOnly ? c.repId===me.id : (!pick || c.repId===pick))
+      .slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')) || (b.ts||0)-(a.ts||0));
+    const real=all.filter(c=>!c.sample);
+    const sum=l=>l.reduce((n,c)=>n+(Number(c.amount)||0),0);
+    const now=new Date(); const ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+    const tile=(label,val,sub)=>({label,val,sub});
+    const cxTiles=[
+      tile('Earned', usd(sum(real)), 'All time'),
+      tile('This month', usd(sum(real.filter(c=>String(c.date||'').slice(0,7)===ym))), MON[now.getMonth()]+' '+now.getFullYear()),
+      tile('Pending', usd(sum(real.filter(c=>c.status!=='paid'))), 'Pays next Friday'),
+      tile('Paid out', usd(sum(real.filter(c=>c.status==='paid'))), 'All time')
+    ];
+    const setRow=(id,fn)=>this.set(x=>{ const r=(x.commissions||[]).find(c=>c.id===id); if(r) fn(r); return x; });
+    const today=()=>{ const t=new Date(); return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'); };
+    const act={background:'none',border:'none',padding:0,fontSize:12,fontWeight:600,color:'var(--blue)',cursor:'pointer'};
+    const cxRows=all.map(c=>{
+      const amt=Number(c.amount)||0, paid=c.status==='paid', del=S.cxDel===c.id;
+      return { date:day(c.date), rep:repName(c.repId), client:c.client||'', what:[KIND[c.kind]||'', c.what||''].filter(Boolean).join(' · '),
+        sale: c.sale ? usd(c.sale) : '', amount:usd(amt),
+        amountStyle:{fontFamily:'var(--font-display)',fontWeight:700,fontSize:14,color:amt<0?'var(--danger-fg)':'var(--navy)'},
+        pill: paid?'Paid':'Pending', pillStyle:this.badge(paid?'green':'amber'),
+        paidNote: paid&&c.paidOn ? day(c.paidOn) : '', hasPaidNote: !!(paid&&c.paidOn),
+        isSample:!!c.sample, samplePill:this.badge('blue'),
+        rowStyle:{opacity:c.sample?.78:1},
+        canEdit:isAdmin&&!del, confirmDel:isAdmin&&del, actStyle:act, actDanger:Object.assign({},act,{color:'var(--danger-fg)'}), actMuted:Object.assign({},act,{color:'var(--text-muted)'}),
+        payLabel: paid?'Mark pending':'Mark paid',
+        togglePaid:()=>setRow(c.id,r=>{ if(r.status==='paid'){ r.status='pending'; delete r.paidOn; } else { r.status='paid'; r.paidOn=today(); } }),
+        askDel:()=>this.setState({cxDel:c.id}), cancelDel:()=>this.setState({cxDel:null}),
+        del:()=>{ this.set(x=>{ x.commissions=(x.commissions||[]).filter(r=>r.id!==c.id); return x; }); this.setState({cxDel:null}); } };
+    });
+    const hasSample=all.some(c=>c.sample);
+    const repPickOpts=[{value:'',label:'Everyone'}].concat(reps.map(r=>({value:r.id,label:r.name||r.email||'Unnamed'})));
+    const addRep = d.cxNewRep || (reps[0]&&reps[0].id) || '';
+    const addComm=()=>{
+      const client=(d.cxClient||'').trim(), kind=d.cxKind||'upfront';
+      let amount=Math.round((Number(d.cxAmount)||0)*100)/100;
+      if(!addRep) return this.setState({syncError:'Add a sales person under Team > People first.'});
+      if(!client) return this.setState({syncError:'Enter the client this commission is for.'});
+      if(!amount) return this.setState({syncError:'Enter the commission amount.'});
+      // A clawback always comes out, however the number was typed.
+      if(kind==='clawback') amount=-Math.abs(amount);
+      const status=d.cxStatus==='paid'?'paid':'pending';
+      this.setState({syncError:null});
+      this.set(x=>{ (x.commissions=x.commissions||[]).unshift(Object.assign({ id:this.uid(), repId:addRep, ts:Date.now(), date:d.cxDate||today(),
+        client, what:(d.cxWhat||'').trim(), kind, sale:Math.round((Number(d.cxSale)||0)*100)/100, amount, status }, status==='paid'?{paidOn:today()}:{})); return x; });
+      this.setState(s=>({cxAdd:false,d:{...s.d,cxClient:'',cxWhat:'',cxSale:'',cxAmount:''}}));
+    };
+
+    // ----- the plan itself -----
+    const cxPlan=[
+      {title:'Monthly plans you bring in', rows:[
+        {k:'First full payment clears', v:'100%', n:'of the monthly price'},
+        {k:'Third payment clears', v:'25%', n:'stick bonus'},
+        {k:'Months 4 to 12', v:'10%', n:'of every payment'}]},
+      {title:'Leads we hand you', rows:[
+        {k:'First full payment clears', v:'50%', n:'of the monthly price'},
+        {k:'Third payment clears', v:'25%', n:'stick bonus'},
+        {k:'Months 4 to 12', v:'5%', n:'of every payment'}]},
+      {title:'Custom and flat-rate projects', rows:[
+        {k:'First $10,000 collected', v:'20%', n:'paid as each payment clears'},
+        {k:'Everything above $10,000', v:'10%', n:'deposits count too'}]},
+      {title:'Extras', rows:[
+        {k:'One-time add-ons', v:'20%', n:'of the amount collected'},
+        {k:'Plan upgrades in year one', v:'50%', n:'of the monthly increase'},
+        {k:'Website buyouts', v:'10%', n:'of the buyout fee'}]}
+    ];
+    const cxExamples=[
+      {sale:'Website Starter', price:'$299/mo', up:'$299', m3:'$75', res:'$269', total:'$643'},
+      {sale:'E-commerce Growth', price:'$999/mo', up:'$999', m3:'$250', res:'$899', total:'$2,148'},
+      {sale:'Marketing Startup', price:'$1,400/mo', up:'$1,400', m3:'$350', res:'$1,260', total:'$3,010'},
+      {sale:'Custom site build', price:'$6,000', up:'$1,200', m3:'', res:'', total:'$1,200'}
+    ];
+    const cxBonuses=[
+      {amt:'$300', text:'Fast start: 3 paying clients in your first 30 days'},
+      {amt:'$500', text:'5 new clients in a calendar month'},
+      {amt:'$1,500', text:'10 or more new clients in a calendar month, instead of the $500'},
+      {amt:'$250', text:'Any marketing plan at $1,000 a month or more'},
+      {amt:'$200', text:'Client prepays a full year, and months 4 to 12 are paid to you upfront'}
+    ];
+    const cxKeyRules=[
+      'You earn when the payment clears. A free trial counts once the first paid charge goes through.',
+      'If a client cancels, pauses or is refunded before their second payment clears, half of the upfront comes out of your next payouts. Refunds and chargebacks take back the full amount. You never write us a check.',
+      'Log every lead and every touch in the dashboard. If it is not logged, it is not yours.',
+      'A lead is yours for 60 days after your last logged touch. Leads we assign go back in the pool after 14 days with no activity.',
+      'Sell at published prices. Only use discount codes Mitchell gives you. Custom quotes come from Mitchell.',
+      'Payouts go out every Friday for everything that cleared the week before.'
+    ].map((text,i)=>({n:String(i+1),text}));
+    const FULL=[
+      ['What counts as a sale',[
+        'A new client is a business that has not paid Social Upgrades in the last 6 months.',
+        'Commission is on cash collected after any discount. Taxes, processing fees and pass-through costs are left out: ad spend, domains, third-party software, SSL, stock assets, printing and travel.',
+        'Ads management pays on the management fee only, never on the ad spend.',
+        'A free trial pays nothing until the first paid charge clears.']],
+      ['Monthly plans',[
+        'Plans start at $299 a month for websites, $499 for e-commerce, $99 for AI chatbots and $500 for marketing.',
+        'Clients you bring in: 100% upfront, 25% stick bonus, 10% for months 4 to 12. Leads we hand you: 50% upfront, 25% stick bonus, 5% for months 4 to 12. Nothing after month 12.',
+        'Discounted first month: you get 100% of what was collected, and the rest of the upfront when the first full-price payment clears.',
+        'Annual prepay: the upfront, the stick bonus and months 4 to 12 are all paid at once, plus $200. The clawback window still applies.',
+        'One-time add-ons pay 20% of the amount collected: ads launch setup, CRM setup, analytics dashboard, content shoots, extra pages, listings cleanup and email automations.',
+        'Upgrades in the first 12 months pay 50% of the monthly increase upfront, then your residual rate on the higher amount for the rest of the 12 months.',
+        'Website buyouts pay 10% of the buyout fee, and residuals end.']],
+      ['Custom and flat-rate projects',[
+        '20% of the first $10,000 collected and 10% of everything above it, paid as each payment clears.',
+        'Example: a $15,000 project with a 50% deposit pays $1,500 on the deposit and $1,000 on the balance.',
+        'Mitchell writes every custom quote and scope.']],
+      ['When you get paid',[
+        'Commission is earned when the payment succeeds in Stripe. Cards count on success, bank payments once they settle.',
+        'Payouts go out every Friday for Monday through Sunday of the week before, with a short statement.',
+        'This is 100% commission. There is no draw and no base.']],
+      ['Clawbacks',[
+        'Cancel or pause before the second payment clears: 50% of the upfront comes back.',
+        'Refund or chargeback within 90 days of a payment: 100% of the commission on that payment comes back.',
+        'Cancel after the second payment: nothing comes back, and residuals stop.',
+        'Clawbacks only ever come out of future payouts. You are never billed.',
+        'A pause after the second payment stops residuals while paused. They restart if the client comes back within 12 months, and the 12-month window does not extend.']],
+      ['Bonuses',[
+        'Bonuses run through March 31, 2027. Mitchell can add, change or end them with 2 weeks notice, and any you already earned are still paid.',
+        'Fast start $300. Monthly volume $500 for 5 new clients or $1,500 for 10 or more. Big plan $250. Annual prepay $200.',
+        'Bonuses pay when the qualifying first payments clear, with the same clawback rules.']],
+      ['Lead rules',[
+        'Self-sourced: a lead you found and logged first.',
+        'House or assigned: any lead already in the dashboard lead list, including the overnight list, leads assigned to you, inbound forms, ad leads, calls to the Social Upgrades line and client referrals.',
+        'Not commissionable: current clients, past clients who paid in the last 6 months, and people who sign up on their own with no logged contact from you.',
+        'Log a lead to claim it. The earliest timestamp wins.',
+        'A lead stays yours for 60 days after your last logged touch. Assigned leads go back in the pool after 14 days with no activity.',
+        'If a lead you own signs up on the website within those 60 days, it still counts.',
+        'Mitchell settles any dispute, and that call is final.']],
+      ['How to sell',[
+        'Use the published prices on socialupgrades.com and only the discount codes Mitchell gives you.',
+        'Do not promise work outside the plan, delivery dates or results.',
+        'Lead with the free 15-minute consult or the 7-day website trial.',
+        'Bring Mitchell in for custom work and anything over $1,500 a month.',
+        'Clients check out through the plan\'s Stripe link or the plan builder. Make sure your name is on the lead.']],
+      ['If you leave',[
+        'Either side can end this at any time with written notice.',
+        'Upfront commission and stick bonuses you already earned are paid.',
+        'Residuals continue for 60 days after your last day.',
+        'Clawbacks come out of remaining payouts only.']]
+    ];
+    const openAt = S.cxOpen;
+    const cxFull=FULL.map(([title,items],i)=>{ const open=openAt===i;
+      return {n:String(i+1), title, open, items:items.map(text=>({text})), chev:open?'−':'+',
+        toggle:()=>this.setState({cxOpen:open?null:i}) }; });
+    return {
+      secCommission:true, cxTiles, cxRows, cxEmpty:all.length===0, cxHasRows:all.length>0, cxHasSample:hasSample,
+      cxIsAdmin:isAdmin, cxRowClass: isAdmin?'su-cxrow su-cxadmin':'su-cxrow',
+      cxEmptyText: isAdmin ? 'No commission logged yet.' : 'No commission yet. Your first one shows here when a client\'s payment clears.',
+      cxShowPick: isAdmin && reps.length>1, cxRepPickOpts:repPickOpts, dCxRep:pick, onCxRep:e=>this.setState({cxRep:e.target.value,cxDel:null}),
+      cxAddOpen: isAdmin && !!S.cxAdd, cxCanAdd: isAdmin && !S.cxAdd, toggleCxAdd:()=>this.setState(s=>({cxAdd:!s.cxAdd,syncError:null})),
+      cxAddRepOpts:reps.map(r=>({value:r.id,label:r.name||r.email||'Unnamed'})), cxNoReps: isAdmin && reps.length===0,
+      dCxNewRep:addRep, onCxNewRep:this.draft('cxNewRep'),
+      dCxDate:d.cxDate||today(), onCxDate:this.draft('cxDate'),
+      dCxClient:d.cxClient||'', onCxClient:this.draft('cxClient'),
+      dCxWhat:d.cxWhat||'', onCxWhat:this.draft('cxWhat'),
+      dCxKind:d.cxKind||'upfront', onCxKind:this.draft('cxKind'),
+      cxKindOpts:Object.keys(KIND).map(k=>({value:k,label:KIND[k]})),
+      dCxSale:d.cxSale||'', onCxSale:this.draft('cxSale'),
+      dCxAmount:d.cxAmount||'', onCxAmount:this.draft('cxAmount'),
+      dCxStatus:d.cxStatus||'pending', onCxStatus:this.draft('cxStatus'),
+      addComm,
+      cxPlan, cxExamples, cxBonuses, cxKeyRules, cxFull
+    };
+  }
+
   trialsVals(ctx){
     const {isTeam, sectionNow, D, copyText, me, isSales, ownPill, whoAmI, leadTeamOpts} = ctx;
     const S=this.state;
@@ -9074,6 +9467,7 @@ class Component extends DCLogic {
       invoices: pvBilling ? (S.data.invoices||[]) : [],
       payments: pvBilling ? (S.data.payments||[]) : (S.data.payments||[]).filter(p=>p.profileId===pvRow.id),
       rates: pvRow.isAdmin ? (S.data.rates||[]) : (S.data.rates||[]).filter(r=>r.profileId===pvRow.id),
+      commissions: pvRow.isAdmin ? (S.data.commissions||[]) : (S.data.commissions||[]).filter(c=>c.repId===pvRow.id),
       // Read markers are private per person, so the member's own are not
       // loaded here. The admin's stand in so the unread badges stay sane.
       reads: (S.data.reads||[]).map(r=>r.profileId===realMe.id ? Object.assign({}, r, {id:pvRow.id+':'+r.clientId, profileId:pvRow.id}) : r)
@@ -9581,7 +9975,8 @@ class Component extends DCLogic {
       ['overview','Overview'],
       ['g-growth','Growth',[['leads','Leads'],['trials','Free Trials']]],
       ['messages','Messages'],
-      ['clients','Clients']
+      ['clients','Clients'],
+      ['commission','Commission']
     ] : [
       ['overview','Overview'],
       // Requests live on the Workboard (their own column, with approve and
@@ -9590,8 +9985,8 @@ class Component extends DCLogic {
       ['messages','Messages'],
       ['g-clients','Clients',[['clients','All Clients'],['brand','Brand Kits'],['chatbot','AI Chatbots'],['reports','Reports'],['siteleads','Website Leads'],['shows','Shows'],['invoicing','Invoicing']]],
       ['g-growth','Growth',[['growth','Overview'],['channels','Channel Details'],['leads','Leads'],['trials','Free Trials'],['emaillists','Email Lists'],['content','Content Map']]],
-      ['g-team','Team',[['activity','Activity Log'],['team','People'],['payments','Team Pay']]]
-    ]).map(([id,label,kids])=> kids ? [id,label,kids.filter(([k])=>k!=='invoicing'||canBilling)] : [id,label]);
+      ['g-team','Team',[['activity','Activity Log'],['team','People'],['payments','Team Pay'],['commission','Commission']]]
+    ]).map(([id,label,kids])=> kids ? [id,label,kids.filter(([k])=>(k!=='invoicing'||canBilling)&&(k!=='commission'||isAdmin))] : [id,label]);
     const teamGroupOf = sid => TEAM_TREE.find(([,,kids])=>kids&&kids.some(([k])=>k===sid)) || null;
     // The client portal mirrors it: Work is the queue and approvals, Growth is
     // the plan next to its results, Brand is the client's own material, Account
@@ -9793,7 +10188,7 @@ class Component extends DCLogic {
     const ICON_FOR = isTeam
       ? {overview:'home','g-work':'work',board:'board',todos:'check',time:'clock',workreports:'chart',messages:'msg',
          'g-clients':'building',clients:'users',brand:'drop',chatbot:'bot',reports:'chart',siteleads:'inbox',shows:'play',invoicing:'card',
-         'g-growth':'trend',growth:'chart',channels:'pulse',leads:'target',trials:'zap',emaillists:'users',content:'cal','g-team':'users',activity:'pulse',team:'user',payments:'dollar'}
+         'g-growth':'trend',growth:'chart',channels:'pulse',leads:'target',trials:'zap',emaillists:'users',content:'cal','g-team':'users',activity:'pulse',team:'user',payments:'dollar',commission:'dollar'}
       : {home:'home',shows:'play',siteleads:'target','g-work':'work',updates:'bell',requests:'inbox',todos:'check',messages:'msg',
          'g-growth':'trend',strategy:'cal',reports:'chart',chatbot:'bot','g-brand':'drop',brand:'drop',files:'folder',
          'g-account':'user',team:'users',billing:'card'};
@@ -9845,6 +10240,7 @@ class Component extends DCLogic {
     headings.brand = isTeam ? ['Clients','Brand Kits'] : ['Logos · Colors · Rules','Brand Kit'];
     headings.siteleads = isTeam ? ['Clients','Website Leads'] : [client.name,'Leads'];
     headings.chatbot = isTeam ? ['Clients','AI Chatbots'] : [client.name,'AI Chatbot'];
+    if(isTeam) headings.commission=[isSales?'Sales Dashboard':'Team','Commission'];
     if(isTeam && isSales){ headings.overview=['Sales Dashboard','Overview']; headings.clients=['Sales Dashboard','Clients']; if(headings.messages) headings.messages=['Sales Dashboard','Messages']; }
     if(headings.strategy) headings.strategy=[client.name, cmOverview? 'Content Map' : 'Content Map · '+chan.label];
     // Inside a company, the kicker says which one; the organization overview
@@ -14114,6 +14510,7 @@ class Component extends DCLogic {
     const alv = this.activityVals({isTeam, sectionNow, D, cname, clientDot, openSection, ico});
     const cbv = this.chatbotVals({isTeam, client, sectionNow, D0, portalBizs, curBiz, bizList, me,
       saveCsv, copyFallback, downloadFile, startUploads, takeFiles, clientColor});
+    const cmv = this.commissionVals({isTeam, sectionNow, isAdmin, isSales, me, D0});
     const trv = this.trialsVals({isTeam, sectionNow, D, copyText, me, isSales, ownPill, whoAmI, leadTeamOpts});
     const mlv = this.mailVals({isTeam, sectionNow, D, saveCsv, me});
     const grv = this.growthVals({isTeam, sectionNow, D, ico, openSection});
@@ -14125,6 +14522,7 @@ class Component extends DCLogic {
       openActivityLog:openSection('activity'),
       ...cbv,
       ...trv,
+      ...cmv,
       ...mlv,
       ...grv,
       isTeam, isClient:!isTeam, clients:D.clients, viewClient:S.viewClient, portalName:curBiz? curBiz.name : client.name,
