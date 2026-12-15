@@ -24,6 +24,20 @@
   status = 200
   force = true
 
+# Satiated Productions (ViewSlipstream) billing page. Static page in public/satiated-billing/, encrypted in the page
+# itself (AES-GCM, key from the client's password), so invoice details are unreadable without it. Must stay above the SPA catch-all.
+[[redirects]]
+  from = "/satiated-billing"
+  to = "/satiated-billing/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/satiated-billing/*"
+  to = "/satiated-billing/index.html"
+  status = 200
+  force = true
+
 # AGMB website launch proposal. Static page in public/agmb/, encrypted in the page itself
 # (AES-GCM, key from the client's password), so the content is unreadable without it. Must stay above the SPA catch-all.
 [[redirects]]
