@@ -236,6 +236,8 @@
     .su-side nav::-webkit-scrollbar{display:none}
     .su-grid2>*,.su-grid3>*,.su-half>*,.su-bill>*,.su-cols>*{min-width:0}
     .su-cxtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .su-cxcalc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+    @media (max-width:980px){ .su-cxcalc{grid-template-columns:minmax(0,1fr)} }
     .su-cxcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     .su-cxrow{display:grid;grid-template-columns:104px minmax(0,1.3fr) minmax(0,1.5fr) 92px 104px 150px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-hairline)}
     .su-cxrow:has(.su-cx-rep){grid-template-columns:100px 84px minmax(0,1.2fr) minmax(0,1.4fr) 80px 96px 132px 150px}
@@ -4134,6 +4136,90 @@
       </sc-if>
 
       <sc-if value="{{ secCommission }}" hint-placeholder-val="{{ false }}">
+        <div role="tablist" aria-label="Commission" style="display:flex;gap:6px;flex-wrap:wrap">
+          <sc-for list="{{ cxTabs }}" as="t" hint-placeholder-count="2"><button role="tab" onClick="{{ t.select }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+        </div>
+        <sc-if value="{{ cxCalc }}" hint-placeholder-val="{{ false }}">
+        <div class="su-cxcalc">
+          <!-- The sale -->
+          <div style="background:var(--surface-card);border:1px solid var(--border-card);padding:24px;display:flex;flex-direction:column;gap:18px;border-radius:12px">
+            <h3 style="font-family:var(--font-display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--navy);margin:0">The sale</h3>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">What you sold</label>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <sc-for list="{{ cxcTypes }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.select }}" style="{{ o.style }}">{{ o.label }}</button></sc-for>
+              </div>
+            </div>
+            <sc-if value="{{ cxcIsPlan }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Where the lead came from</label>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <sc-for list="{{ cxcSources }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.select }}" style="{{ o.style }}">{{ o.label }}</button></sc-for>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Monthly price</label>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                  <input value="{{ dCxcPrice }}" onChange="{{ onCxcPrice }}" type="number" min="0" step="1" aria-label="Monthly price" style="width:120px;border:1px solid var(--gray-200);border-radius:12px;padding:9px 12px;font-size:14px;font-weight:600">
+                  <sc-for list="{{ cxcPresets }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.select }}" style="{{ o.style }}">{{ o.label }}</button></sc-for>
+                </div>
+              </div>
+              <div style="display:flex;gap:14px;flex-wrap:wrap">
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Payments that clear</label>
+                  <select value="{{ dCxcMonths }}" onChange="{{ onCxcMonths }}" style="border:1px solid var(--gray-200);border-radius:12px;padding:9px;font-size:13px;background:var(--surface-card)">
+                    <sc-for list="{{ cxcMonthOpts }}" as="o" hint-placeholder-count="12"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+                  </select>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Sales like this in the month</label>
+                  <input value="{{ dCxcCount }}" onChange="{{ onCxcCount }}" type="number" min="1" max="50" step="1" style="width:120px;border:1px solid var(--gray-200);border-radius:12px;padding:9px 12px;font-size:13px">
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--text-body);cursor:pointer"><input type="checkbox" checked="{{ dCxcMkt }}" onChange="{{ onCxcMkt }}"> It is a marketing plan</label>
+                <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--text-body);cursor:pointer"><input type="checkbox" checked="{{ dCxcAnnual }}" onChange="{{ onCxcAnnual }}"> Client prepays a full year</label>
+                <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--text-body);cursor:pointer"><input type="checkbox" checked="{{ dCxcFast }}" onChange="{{ onCxcFast }}"> These land in my first 30 days</label>
+              </div>
+            </sc-if>
+            <sc-if value="{{ cxcIsCustom }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Project total</label>
+                <input value="{{ dCxcTotal }}" onChange="{{ onCxcTotal }}" type="number" min="0" step="100" aria-label="Project total" style="width:160px;border:1px solid var(--gray-200);border-radius:12px;padding:9px 12px;font-size:14px;font-weight:600">
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Deposit</label>
+                <select value="{{ dCxcDeposit }}" onChange="{{ onCxcDeposit }}" style="width:160px;border:1px solid var(--gray-200);border-radius:12px;padding:9px;font-size:13px;background:var(--surface-card)">
+                  <option value="100">Paid in full</option>
+                  <option value="50">50% deposit</option>
+                  <option value="25">25% deposit</option>
+                </select>
+              </div>
+            </sc-if>
+          </div>
+
+          <!-- What it pays -->
+          <div style="background:var(--surface-card);border:1px solid var(--border-card);padding:24px;display:flex;flex-direction:column;gap:4px;border-radius:12px">
+            <div style="font-size:10.5px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">{{ cxcTotalLabel }}</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:40px;line-height:1.1;color:var(--green)">{{ cxcTotal }}</div>
+            <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px">{{ cxcTotalSub }}</div>
+            <sc-for list="{{ cxcLines }}" as="l" hint-placeholder-count="4">
+              <div style="display:flex;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--border-hairline)">
+                <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+                  <div style="font-size:13.5px;font-weight:600;color:var(--navy)">{{ l.label }}</div>
+                  <div style="font-size:12px;color:var(--text-muted)">{{ l.note }}</div>
+                </div>
+                <div style="{{ l.amtStyle }}">{{ l.amt }}</div>
+              </div>
+            </sc-for>
+            <sc-if value="{{ cxcHasWarn }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:10px;font-size:12.5px;line-height:1.5;color:var(--danger-fg)">{{ cxcWarn }}</div>
+            </sc-if>
+            <div style="margin-top:12px;font-size:12px;line-height:1.5;color:var(--text-muted)">An estimate from the plan on the Commission tab. Actual pay follows what clears in Stripe.</div>
+          </div>
+        </div>
+        </sc-if>
+        <sc-if value="{{ cxMain }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;flex-direction:column;gap:18px">
 
           <div class="su-cxtiles">
@@ -4255,6 +4341,7 @@
             <sc-for list="{{ cxPlan }}" as="p" hint-placeholder-count="4">
               <div style="background:var(--surface-card);border:1px solid var(--border-card);padding:22px 24px;display:flex;flex-direction:column;gap:6px;border-radius:12px">
                 <h3 style="font-family:var(--font-display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--navy);margin:0 0 4px">{{ p.title }}</h3>
+                <sc-if value="{{ p.sub }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;line-height:1.45;color:var(--text-muted);margin-bottom:6px">{{ p.sub }}</div></sc-if>
                 <sc-for list="{{ p.rows }}" as="w" hint-placeholder-count="3">
                   <div style="display:flex;align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid var(--border-hairline)">
                     <div style="flex:1;font-size:13.5px;color:var(--text-body)">{{ w.k }}</div>
@@ -4269,7 +4356,7 @@
           <!-- What a sale pays -->
           <div style="background:var(--surface-card);border:1px solid var(--border-card);padding:24px;display:flex;flex-direction:column;border-radius:12px">
             <h3 style="font-family:var(--font-display);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--navy);margin:0 0 4px">What one sale pays in year one</h3>
-            <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px">A client you bring in who stays 12 months.</div>
+            <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px">A lead you found or claimed who stays 12 months.</div>
             <div class="su-cxex su-cxhead" style="padding:0 0 8px;font-size:10.5px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">
               <div>Sale</div><div>Upfront</div><div>Month 3</div><div>Months 4 to 12</div><div>Year one</div>
             </div>
@@ -4326,6 +4413,7 @@
           </div>
 
         </div>
+        </sc-if>
       </sc-if>
 
       <sc-if value="{{ secPayments }}" hint-placeholder-val="{{ false }}">
@@ -7431,18 +7519,18 @@ class Component extends DCLogic {
 
     // ----- the plan itself -----
     const cxPlan=[
-      {title:'Monthly plans you bring in', rows:[
+      {title:'Leads you find or claim', sub:'Monthly plans from leads you find yourself, and cold leads on the dashboard list that you claim and close.', rows:[
         {k:'First full payment clears', v:'100%', n:'of the monthly price'},
         {k:'Third payment clears', v:'25%', n:'stick bonus'},
         {k:'Months 4 to 12', v:'10%', n:'of every payment'}]},
-      {title:'Leads we hand you', rows:[
+      {title:'Leads we hand you', sub:'Monthly plans from warm leads: inbound forms, ad leads, calls, referrals and leads Mitchell assigns to you.', rows:[
         {k:'First full payment clears', v:'50%', n:'of the monthly price'},
         {k:'Third payment clears', v:'25%', n:'stick bonus'},
         {k:'Months 4 to 12', v:'5%', n:'of every payment'}]},
-      {title:'Custom and flat-rate projects', rows:[
-        {k:'First $10,000 collected', v:'20%', n:'paid as each payment clears'},
-        {k:'Everything above $10,000', v:'10%', n:'deposits count too'}]},
-      {title:'Extras', rows:[
+      {title:'Custom and flat-rate projects', sub:'', rows:[
+        {k:'First $10,000 collected', v:'30%', n:'paid as each payment clears'},
+        {k:'Everything above $10,000', v:'15%', n:'deposits count too'}]},
+      {title:'Extras', sub:'', rows:[
         {k:'One-time add-ons', v:'20%', n:'of the amount collected'},
         {k:'Plan upgrades in year one', v:'50%', n:'of the monthly increase'},
         {k:'Website buyouts', v:'10%', n:'of the buyout fee'}]}
@@ -7451,7 +7539,8 @@ class Component extends DCLogic {
       {sale:'Website Starter', price:'$299/mo', up:'$299', m3:'$75', res:'$269', total:'$643'},
       {sale:'E-commerce Growth', price:'$999/mo', up:'$999', m3:'$250', res:'$899', total:'$2,148'},
       {sale:'Marketing Startup', price:'$1,400/mo', up:'$1,400', m3:'$350', res:'$1,260', total:'$3,010'},
-      {sale:'Custom site build', price:'$6,000', up:'$1,200', m3:'', res:'', total:'$1,200'}
+      {sale:'Custom site build', price:'$6,000', up:'$1,800', m3:'', res:'', total:'$1,800'},
+      {sale:'Custom site build', price:'$15,000', up:'$3,750', m3:'', res:'', total:'$3,750'}
     ];
     const cxBonuses=[
       {amt:'$300', text:'Fast start: 3 paying clients in your first 30 days'},
@@ -7476,15 +7565,15 @@ class Component extends DCLogic {
         'A free trial pays nothing until the first paid charge clears.']],
       ['Monthly plans',[
         'Plans start at $299 a month for websites, $499 for e-commerce, $99 for AI chatbots and $500 for marketing.',
-        'Clients you bring in: 100% upfront, 25% stick bonus, 10% for months 4 to 12. Leads we hand you: 50% upfront, 25% stick bonus, 5% for months 4 to 12. Nothing after month 12.',
+        'Leads you find or claim: 100% upfront, 25% stick bonus, 10% for months 4 to 12. Leads we hand you: 50% upfront, 25% stick bonus, 5% for months 4 to 12. Nothing after month 12.',
         'Discounted first month: you get 100% of what was collected, and the rest of the upfront when the first full-price payment clears.',
         'Annual prepay: the upfront, the stick bonus and months 4 to 12 are all paid at once, plus $200. The clawback window still applies.',
         'One-time add-ons pay 20% of the amount collected: ads launch setup, CRM setup, analytics dashboard, content shoots, extra pages, listings cleanup and email automations.',
         'Upgrades in the first 12 months pay 50% of the monthly increase upfront, then your residual rate on the higher amount for the rest of the 12 months.',
         'Website buyouts pay 10% of the buyout fee, and residuals end.']],
       ['Custom and flat-rate projects',[
-        '20% of the first $10,000 collected and 10% of everything above it, paid as each payment clears.',
-        'Example: a $15,000 project with a 50% deposit pays $1,500 on the deposit and $1,000 on the balance.',
+        '30% of the first $10,000 collected and 15% of everything above it, paid as each payment clears.',
+        'Example: a $15,000 project with a 50% deposit pays $2,250 on the deposit and $1,500 on the balance.',
         'Mitchell writes every custom quote and scope.']],
       ['When you get paid',[
         'Commission is earned when the payment succeeds in Stripe. Cards count on success, bank payments once they settle.',
@@ -7501,10 +7590,10 @@ class Component extends DCLogic {
         'Fast start $300. Monthly volume $500 for 5 new clients or $1,500 for 10 or more. Big plan $250. Annual prepay $200.',
         'Bonuses pay when the qualifying first payments clear, with the same clawback rules.']],
       ['Lead rules',[
-        'Self-sourced: a lead you found and logged first.',
-        'House or assigned: any lead already in the dashboard lead list, including the overnight list, leads assigned to you, inbound forms, ad leads, calls to the Social Upgrades line and client referrals.',
+        'Yours at the full rate: a lead you found and logged first, or a cold lead on the dashboard list, found and researched by our agents, that you claim and work.',
+        'Handed to you at the house rate: warm leads. Inbound forms, ad leads, calls to the Social Upgrades line, client referrals and leads Mitchell assigns to you.',
         'Not commissionable: current clients, past clients who paid in the last 6 months, and people who sign up on their own with no logged contact from you.',
-        'Log a lead to claim it. The earliest timestamp wins.',
+        'Log or claim a lead to make it yours. The earliest timestamp wins.',
         'A lead stays yours for 60 days after your last logged touch. Assigned leads go back in the pool after 14 days with no activity.',
         'If a lead you own signs up on the website within those 60 days, it still counts.',
         'Mitchell settles any dispute, and that call is final.']],
@@ -7520,12 +7609,75 @@ class Component extends DCLogic {
         'Residuals continue for 60 days after your last day.',
         'Clawbacks come out of remaining payouts only.']]
     ];
+    // ----- calculator -----
+    // Plays a sale through the plan above. Each piece is rounded to the dollar
+    // the same way the plan's examples are, so the two always agree.
+    const cxTab = S.cxTab==='calc' ? 'calc' : 'main';
+    const seg=on=>({border:'1px solid '+(on?'var(--navy)':'var(--gray-200)'),background:on?'var(--navy)':'var(--surface-card)',color:on?'#fff':'var(--navy)',borderRadius:999,padding:'8px 16px',fontSize:13,fontWeight:600,cursor:'pointer'});
+    const setD=(k,v)=>()=>this.setState(s=>({d:{...s.d,[k]:v}}));
+    const cType = d.cxcType==='custom' ? 'custom' : 'plan';
+    const cSrc = d.cxcSrc==='house' ? 'house' : 'self';
+    const num=(v,def)=>{ const n=Number(v); return v===''||v===undefined||!isFinite(n)||n<0 ? def : n; };
+    const cPrice = num(d.cxcPrice, 299);
+    const cMonths = Math.min(12, Math.max(1, Math.round(num(d.cxcMonths, 12))));
+    const cCount = Math.min(50, Math.max(1, Math.round(num(d.cxcCount, 1))));
+    const cAnnual = !!d.cxcAnnual, cMkt = !!d.cxcMkt, cFast = !!d.cxcFast;
+    const R=Math.round;
+    const lines=[]; let warn='';
+    const line=(label,note,amt)=>lines.push({label,note,amt:usd(amt),raw:amt,
+      amtStyle:{fontFamily:'var(--font-display)',fontWeight:800,fontSize:17,color:amt<0?'var(--danger-fg)':'var(--navy)',whiteSpace:'nowrap'}});
+    const each = cCount>1 ? ', per sale' : '';
+    if(cType==='plan'){
+      const upRate = cSrc==='self'?1:.5, resRate = cSrc==='self'?.10:.05;
+      const kept = cAnnual ? 12 : cMonths;
+      const up = R(cPrice*upRate), stick = kept>=3 ? R(cPrice*.25) : 0, resMonths = Math.max(0,kept-3), res = R(cPrice*resRate*resMonths);
+      line('Upfront', (upRate*100)+'% of '+usd(cPrice)+', when the first full payment clears'+each, up*cCount);
+      if(stick) line('Stick bonus', '25% when the third payment clears'+each, stick*cCount);
+      if(res) line('Residuals', (resRate*100)+'% of '+resMonths+' payment'+(resMonths===1?'':'s')+' in months 4 to 12'+(cAnnual?', paid upfront':'')+each, res*cCount);
+      if(cAnnual) line('Annual prepay bonus', '$200 per client who pays a full year upfront', 200*cCount);
+      if(cMkt && cPrice>=1000) line('Big plan bonus', '$250 per marketing plan at $1,000 a month or more', 250*cCount);
+      if(cCount>=10) line('Monthly volume bonus', '10 or more new clients in a calendar month', 1500);
+      else if(cCount>=5) line('Monthly volume bonus', '5 new clients in a calendar month', 500);
+      if(cFast && cCount>=3) line('Fast start bonus', '3 paying clients in your first 30 days', 300);
+      if(kept<2){ const back=R(up/2); line('Clawback', 'Cancelled before the second payment clears, so half the upfront comes back'+each, -back*cCount); 
+        warn='A client who leaves before their second payment clears costs you half the upfront, and bonuses tied to that sale follow the same rule.'; }
+      else if(cMkt && cPrice<1000) warn='The big plan bonus starts at $1,000 a month.';
+      else if(cFast && cCount<3) warn='The fast start bonus needs 3 paying clients.';
+    } else {
+      const total = num(d.cxcTotal, 6000), depPct = [25,50,100].includes(Number(d.cxcDeposit)) ? Number(d.cxcDeposit) : 100;
+      const comm=x=>R(Math.min(x,10000)*.3 + Math.max(0,x-10000)*.15);
+      const all=comm(total), dep=R(total*depPct/100), onDep=comm(dep);
+      if(depPct<100){ line('On the deposit', 'When the '+depPct+'% deposit of '+usd(dep)+' clears', onDep); line('On the balance', 'When the remaining '+usd(total-dep)+' clears', all-onDep); }
+      else line('When it is paid', '30% of the first $10,000 collected, 15% above', all);
+    }
+    const cTotal = lines.reduce((n,l)=>n+l.raw,0);
+    const calcVals = {
+      cxMain: cxTab==='main', cxCalc: cxTab==='calc',
+      cxTabs:[['main', isAdmin?'Plan and history':'My commission'],['calc','Calculator']].map(([id,label])=>({label,style:seg(cxTab===id),select:()=>this.setState({cxTab:id})})),
+      cxcTypes:[['plan','Monthly plan'],['custom','Custom project']].map(([id,label])=>({label,style:seg(cType===id),select:setD('cxcType',id)})),
+      cxcSources:[['self','I found or claimed it'],['house','Handed to me']].map(([id,label])=>({label,style:seg(cSrc===id),select:setD('cxcSrc',id)})),
+      cxcPresets:[['Website Starter',299],['E-commerce Growth',999],['Marketing Startup',1400]].map(([label,p])=>({label:label+' $'+p.toLocaleString('en-US'),
+        style:Object.assign(seg(false),{fontWeight:500,fontSize:12.5,padding:'7px 12px',borderColor:cPrice===p?'var(--navy)':'var(--gray-200)'}),
+        select:()=>this.setState(s=>({d:{...s.d,cxcPrice:String(p),cxcMkt:p===1400}}))})),
+      cxcIsPlan:cType==='plan', cxcIsCustom:cType==='custom',
+      dCxcPrice:d.cxcPrice===undefined?'299':d.cxcPrice, onCxcPrice:this.draft('cxcPrice'),
+      dCxcMonths:String(cMonths), onCxcMonths:this.draft('cxcMonths'),
+      cxcMonthOpts:Array.from({length:12},(_,i)=>({value:String(i+1),label:i===11?'12 or more':(i===0?'1 (leaves before payment 2)':String(i+1))})),
+      dCxcCount:d.cxcCount===undefined?'1':d.cxcCount, onCxcCount:this.draft('cxcCount'),
+      dCxcMkt:cMkt, onCxcMkt:this.draft('cxcMkt'), dCxcAnnual:cAnnual, onCxcAnnual:this.draft('cxcAnnual'), dCxcFast:cFast, onCxcFast:this.draft('cxcFast'),
+      dCxcTotal:d.cxcTotal===undefined?'6000':d.cxcTotal, onCxcTotal:this.draft('cxcTotal'),
+      dCxcDeposit:String(d.cxcDeposit||'100'), onCxcDeposit:this.draft('cxcDeposit'),
+      cxcLines:lines, cxcTotal:usd(cTotal),
+      cxcTotalLabel: cType==='custom' ? 'You earn on this project' : (cCount>1 ? 'You earn on these '+cCount+' sales' : 'You earn on this sale'),
+      cxcTotalSub: cType==='custom' ? 'Paid as each payment clears.' : (cAnnual ? 'All paid when the annual payment clears.' : 'Over the first '+cMonths+' month'+(cMonths===1?'':'s')+', paid as payments clear.'),
+      cxcWarn:warn, cxcHasWarn:!!warn
+    };
     const openAt = S.cxOpen;
     const cxFull=FULL.map(([title,items],i)=>{ const open=openAt===i;
       return {n:String(i+1), title, open, items:items.map(text=>({text})), chev:open?'−':'+',
         toggle:()=>this.setState({cxOpen:open?null:i}) }; });
     return {
-      secCommission:true, cxTiles, cxRows, cxEmpty:all.length===0, cxHasRows:all.length>0, cxHasSample:hasSample,
+      secCommission:true, ...calcVals, cxTiles, cxRows, cxEmpty:all.length===0, cxHasRows:all.length>0, cxHasSample:hasSample,
       cxIsAdmin:isAdmin, cxRowClass: isAdmin?'su-cxrow su-cxadmin':'su-cxrow',
       cxEmptyText: isAdmin ? 'No commission logged yet.' : 'No commission yet. Your first one shows here when a client\'s payment clears.',
       cxShowPick: isAdmin && reps.length>1, cxRepPickOpts:repPickOpts, dCxRep:pick, onCxRep:e=>this.setState({cxRep:e.target.value,cxDel:null}),
