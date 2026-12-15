@@ -564,7 +564,8 @@ details.all .styles{margin-top:12px}
     if (recKeys[0]) selectStyle(recKeys[0]);
     renderAll(); paintPrompt(); $('prompt').classList.add('sent');
     btn.disabled = false; btn.classList.remove('busy'); btn.textContent = 'Generate again';
-    if (window.innerWidth < 900) $('pv').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // show the result: poster on phones, style area and poster side by side on wider screens
+    (window.innerWidth < 900 ? $('pv') : document.querySelector('main')).scrollIntoView({ behavior: 'smooth', block: window.innerWidth < 900 ? 'center' : 'start' });
   }
   $('gen').onclick = generate;
   $('f-date').addEventListener('change', paintPrompt); $('f-time').addEventListener('change', paintPrompt);
