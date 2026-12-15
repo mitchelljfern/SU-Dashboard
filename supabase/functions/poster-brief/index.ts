@@ -43,7 +43,7 @@ const VIBES: Record<string, string> = { bold: "bold and loud", clean: "clean and
 const AUDIENCE: Record<string, string> = { everyone: "everyone", families: "families", kids: "kids", teens: "teens", adults: "adults", members: "members", beginners: "beginners", pros: "experienced people" };
 
 const Out = z.object({
-  title: z.string().describe("The event name as given, tidied: fix capitals and typos only, never rename it. Max 40 characters."),
+  title: z.string().describe("The event name as given, in Title Case, with obvious typos fixed. Never rename it or add words. Max 40 characters."),
   kicker: z.string().describe("Type of event label, 1 to 3 words, max 22 characters, e.g. Belt promotion"),
   note: z.string().describe("One short line that makes people want to come, max 40 characters, no hype words, no exclamation marks. Only facts given or safe general ones."),
   extra: z.array(z.string()).describe("Practical lines for the audience, each max 44 characters, e.g. Bring water and a towel. Empty array unless asked."),
@@ -55,7 +55,7 @@ const Out = z.object({
 
 const SYSTEM = `You write the words for event posters for local businesses.
 Rules:
-- Short and plain. Sentence case except names. No hype, no exclamation marks.
+- Short and plain. Title Case for the title, sentence case for everything else except names. No hype, no exclamation marks.
 - Plain ASCII only: no em dashes, no emoji, no accented letters (write cafe).
 - Never invent names, prices, phone numbers, links or addresses.
 - Keep the event name the user gave. Only fix capitals and obvious typos.`;
