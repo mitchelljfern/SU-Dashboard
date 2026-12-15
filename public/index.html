@@ -4175,6 +4175,10 @@
                   <label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Sales like this in the month</label>
                   <input value="{{ dCxcCount }}" onChange="{{ onCxcCount }}" type="number" min="1" max="50" step="1" style="width:120px;border:1px solid var(--gray-200);border-radius:12px;padding:9px 12px;font-size:13px">
                 </div>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <label style="font-size:11px;font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--text-muted)">Free trials signed up</label>
+                  <input value="{{ dCxcTrials }}" onChange="{{ onCxcTrials }}" type="number" min="0" step="1" style="width:120px;border:1px solid var(--gray-200);border-radius:12px;padding:9px 12px;font-size:13px">
+                </div>
               </div>
               <div style="display:flex;flex-direction:column;gap:8px">
                 <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--text-body);cursor:pointer"><input type="checkbox" checked="{{ dCxcMkt }}" onChange="{{ onCxcMkt }}"> It is a marketing plan</label>
@@ -7543,6 +7547,7 @@ class Component extends DCLogic {
       {sale:'Custom site build', price:'$15,000', up:'$3,750', m3:'', res:'', total:'$3,750'}
     ];
     const cxBonuses=[
+      {amt:'$15', text:'Every free trial you sign up, for up to 20 trials a month'},
       {amt:'$300', text:'Fast start: 3 paying clients in your first 30 days'},
       {amt:'$500', text:'5 new clients in a calendar month'},
       {amt:'$1,500', text:'10 or more new clients in a calendar month, instead of the $500'},
@@ -7562,7 +7567,7 @@ class Component extends DCLogic {
         'A new client is a business that has not paid Social Upgrades in the last 6 months.',
         'Commission is on cash collected after any discount. Taxes, processing fees and pass-through costs are left out: ad spend, domains, third-party software, SSL, stock assets, printing and travel.',
         'Ads management pays on the management fee only, never on the ad spend.',
-        'A free trial pays nothing until the first paid charge clears.']],
+        'A free trial pays no commission until the first paid charge clears. The $15 free trial bonus is separate.']],
       ['Monthly plans',[
         'Plans start at $299 a month for websites, $499 for e-commerce, $99 for AI chatbots and $500 for marketing.',
         'Leads you find or claim: 100% upfront, 25% stick bonus, 10% for months 4 to 12. Leads we hand you: 50% upfront, 25% stick bonus, 5% for months 4 to 12. Nothing after month 12.',
@@ -7587,6 +7592,7 @@ class Component extends DCLogic {
         'A pause after the second payment stops residuals while paused. They restart if the client comes back within 12 months, and the 12-month window does not extend.']],
       ['Bonuses',[
         'Bonuses run through March 31, 2027. Mitchell can add, change or end them with 2 weeks notice, and any you already earned are still paid.',
+        'Free trials pay $15 each for up to 20 trials a calendar month, so $300 at most. The trial has to be a real business with your name on the lead. When a trial becomes a paying client, your normal commission is the reward.',
         'Fast start $300. Monthly volume $500 for 5 new clients or $1,500 for 10 or more. Big plan $250. Annual prepay $200.',
         'Bonuses pay when the qualifying first payments clear, with the same clawback rules.']],
       ['Lead rules',[
@@ -7621,6 +7627,7 @@ class Component extends DCLogic {
     const cPrice = num(d.cxcPrice, 299);
     const cMonths = Math.min(12, Math.max(1, Math.round(num(d.cxcMonths, 12))));
     const cCount = Math.min(50, Math.max(1, Math.round(num(d.cxcCount, 1))));
+    const cTrials = Math.min(999, Math.round(num(d.cxcTrials, 0)));
     const cAnnual = !!d.cxcAnnual, cMkt = !!d.cxcMkt, cFast = !!d.cxcFast;
     const R=Math.round;
     const lines=[]; let warn='';
@@ -7639,6 +7646,7 @@ class Component extends DCLogic {
       if(cCount>=10) line('Monthly volume bonus', '10 or more new clients in a calendar month', 1500);
       else if(cCount>=5) line('Monthly volume bonus', '5 new clients in a calendar month', 500);
       if(cFast && cCount>=3) line('Fast start bonus', '3 paying clients in your first 30 days', 300);
+      if(cTrials>0) line('Free trial bonus', '$15 per trial you sign up'+(cTrials>20?', capped at 20 a month':''), 15*Math.min(cTrials,20));
       if(kept<2){ const back=R(up/2); line('Clawback', 'Cancelled before the second payment clears, so half the upfront comes back'+each, -back*cCount); 
         warn='A client who leaves before their second payment clears costs you half the upfront, and bonuses tied to that sale follow the same rule.'; }
       else if(cMkt && cPrice<1000) warn='The big plan bonus starts at $1,000 a month.';
@@ -7664,6 +7672,7 @@ class Component extends DCLogic {
       dCxcMonths:String(cMonths), onCxcMonths:this.draft('cxcMonths'),
       cxcMonthOpts:Array.from({length:12},(_,i)=>({value:String(i+1),label:i===11?'12 or more':(i===0?'1 (leaves before payment 2)':String(i+1))})),
       dCxcCount:d.cxcCount===undefined?'1':d.cxcCount, onCxcCount:this.draft('cxcCount'),
+      dCxcTrials:d.cxcTrials===undefined?'0':d.cxcTrials, onCxcTrials:this.draft('cxcTrials'),
       dCxcMkt:cMkt, onCxcMkt:this.draft('cxcMkt'), dCxcAnnual:cAnnual, onCxcAnnual:this.draft('cxcAnnual'), dCxcFast:cFast, onCxcFast:this.draft('cxcFast'),
       dCxcTotal:d.cxcTotal===undefined?'6000':d.cxcTotal, onCxcTotal:this.draft('cxcTotal'),
       dCxcDeposit:String(d.cxcDeposit||'100'), onCxcDeposit:this.draft('cxcDeposit'),
