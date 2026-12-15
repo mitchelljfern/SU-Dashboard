@@ -24,6 +24,20 @@
   status = 200
   force = true
 
+# AGMB website launch proposal. Static page in public/agmb/, encrypted in the page itself
+# (AES-GCM, key from the client's password), so the content is unreadable without it. Must stay above the SPA catch-all.
+[[redirects]]
+  from = "/agmb"
+  to = "/agmb/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/agmb/*"
+  to = "/agmb/index.html"
+  status = 200
+  force = true
+
 # Single-page app: the whole hub lives in index.html and routes in-memory.
 [[redirects]]
   from = "/*"
