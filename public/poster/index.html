@@ -116,8 +116,14 @@ select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/s
 .pk button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .cost{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .cost input{width:120px;padding:7px 12px}
-.addrow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-.addrow .chip.logo i{border-style:dashed}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media(max-width:700px){.imgs{grid-template-columns:1fr}}
+.drop.up{padding:16px;font-size:13px;min-height:78px;display:flex;flex-direction:column;justify-content:center}
+.drop.up b{margin-bottom:2px}
+.upd{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:78px;font-size:13px;color:var(--muted)}
+.upd img{width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none}
+.upd img.lgt{object-fit:contain;background:repeating-conic-gradient(#e9ecf2 0 25%,#fff 0 50%) 0 0/12px 12px;padding:4px}
+.upd span{flex:1}
 .more-in{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin-top:6px}
 .more-in>div{min-width:0}
 @media(max-width:700px){.more-in{grid-template-columns:1fr}}
@@ -167,14 +173,18 @@ details.all .styles{margin-top:12px}
     <div><span class="lb">Cost</span><div class="cost"><div class="pk" id="p-cost"><button type="button" data-v="free">Free</button><button type="button" data-v="paid">Paid</button><button type="button" data-v="" class="on">Skip</button></div></div><input id="f-price" maxlength="18" placeholder="$15" hidden style="margin-top:8px;width:140px"></div>
     <div><span class="lb">Who it's for</span><div class="pk" id="p-aud"></div></div>
   </div>
+  <div class="imgs">
+    <div><span class="lb">Logo <small>(optional)</small></span>
+      <div class="drop up" id="logoDrop"><b>Upload logo</b>PNG with a clear background works best<input type="file" id="logoFile" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden></div>
+      <div class="upd" id="logoRow" hidden><img id="logoThumb" class="lgt" alt=""><span>Logo added. It replaces your business name.</span><button type="button" class="linkbtn" id="logoClear">Remove</button></div></div>
+    <div><span class="lb">Event photo <small>(optional)</small></span>
+      <div class="drop up" id="photoDrop"><b>Upload photo</b>Your space, your team or last year's event<input type="file" id="photoFile" accept="image/*" hidden></div>
+      <div class="upd" id="photoRow" hidden><img id="photoThumb" alt=""><span>Photo added. We only show styles with room for it.</span><button type="button" class="linkbtn" id="photoClear">Remove</button></div></div>
+  </div>
   <div style="margin-top:18px"><span class="lb">Add to the poster</span>
-    <div class="addrow"><div class="chips" id="chips" style="margin:0"></div><button type="button" class="chip logo" id="logoChip"><i></i>Logo</button><input type="file" id="logoFile" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden></div>
-    <div class="lg-row" id="logoRow" hidden><img id="logoThumb" alt=""><span>Logo added. It replaces your business name.</span><button type="button" class="linkbtn" id="logoClear">Remove</button></div>
+    <div class="chips" id="chips" style="margin:0"></div>
   </div>
   <div class="more-in">
-    <div data-d="photo"><label>Photo</label>
-      <div class="drop" id="photoDrop" style="padding:12px"><b>Add a photo</b><input type="file" id="photoFile" accept="image/*" hidden></div>
-      <div class="thumbrow" id="photoRow" hidden><img id="photoThumb" alt=""><span>Photo added.</span><button type="button" class="linkbtn" id="photoClear">Remove</button></div></div>
     <div data-d="qr"><label for="f-link">Link for the QR code</label><input id="f-link" type="url" maxlength="200" placeholder="https://ironsidejj.com"></div>
     <div data-d="sched"><label for="f-sched">Schedule <small>(leave blank and we draft it)</small></label><textarea id="f-sched" rows="3" maxlength="600" placeholder="10:30 AM Kids belts&#10;11:30 AM Adult belts"></textarea></div>
     <div data-d="extra"><label for="f-extra">Extra notes <small>(leave blank and we draft them)</small></label><textarea id="f-extra" rows="3" maxlength="500" placeholder="Bring a dish to share&#10;Free parking behind the gym"></textarea></div>
@@ -245,8 +255,8 @@ details.all .styles{margin-top:12px}
   const ORDER = ['cards', 'riso', 'cover', 'gallery', 'studio', 'cutout', 'split', 'slices', 'ticket', 'duo', 'paperback', 'numbers', 'bauhaus', 'orbit', 'rays', 'initial', 'invite', 'diploma', 'echo', 'spine', 'deco', 'border', 'broadside', 'checker', 'deal', 'pill', 'letterboard', 'letter', 'bulletin', 'daybook', 'month', 'trail', 'varsity', 'scoreboard', 'lineup', 'menu', 'transit', 'index', 'block', 'gazette', 'receipt', 'agenda', 'bento', 'program', 'gig', 'editorial', 'night', 'community', 'ceremony', 'arena'].map((k) => [k, META[k].name]);
   // the details a visitor can tick. Styles that cannot hold a ticked detail are hidden.
   // price is set by the Cost picker, not a chip
-  const DETAILS = [['photo', 'Photo'], ['note', 'Short line'], ['qr', 'QR code'], ['sched', 'Schedule'], ['extra', 'Extra notes'], ['lineup', 'Lineup'], ['contact', 'Contact'], ['sponsors', 'Sponsors']];
-  const on = { photo: true, note: true, price: false, sched: false, extra: false, lineup: false, contact: false, sponsors: false, qr: false };
+  const DETAILS = [['note', 'Short line'], ['qr', 'QR code'], ['sched', 'Schedule'], ['extra', 'Extra notes'], ['lineup', 'Lineup'], ['contact', 'Contact'], ['sponsors', 'Sponsors']];
+  const on = { photo: false, note: true, price: false, sched: false, extra: false, lineup: false, contact: false, sponsors: false, qr: false };
   // the builder's pickers. Each event type lists the styles that suit it best, in order.
   const TYPES = [['belt', 'Belt promotion', 'Belt promotion', ['ceremony', 'arena', 'diploma', 'varsity', 'cards', 'border']], ['class', 'Class or workshop', 'Workshop', ['agenda', 'program', 'bento', 'daybook', 'studio', 'paperback']], ['openhouse', 'Open house', 'Open house', ['invite', 'community', 'cards', 'split', 'letter', 'gallery']], ['opening', 'Grand opening', 'Grand opening', ['rays', 'deal', 'invite', 'cover', 'numbers', 'block']], ['music', 'Live music', 'Live music', ['gig', 'lineup', 'riso', 'night', 'echo', 'spine']], ['party', 'Party or social', 'Party', ['night', 'orbit', 'duo', 'riso', 'checker', 'pill']], ['market', 'Market or pop-up', 'Pop-up market', ['community', 'bento', 'menu', 'bulletin', 'pill', 'month']], ['sale', 'Sale or promo', 'Sale', ['deal', 'receipt', 'broadside', 'checker', 'numbers', 'block']], ['fundraiser', 'Fundraiser', 'Fundraiser', ['community', 'letter', 'invite', 'paperback', 'gallery', 'bulletin']], ['tournament', 'Tournament', 'Tournament', ['arena', 'scoreboard', 'varsity', 'slices', 'trail', 'cutout']], ['talk', 'Talk or meetup', 'Meetup', ['editorial', 'program', 'lineup', 'gazette', 'index', 'transit']], ['community', 'Community event', 'Community event', ['community', 'bulletin', 'letterboard', 'cards', 'gallery', 'trail']], ['other', 'Something else', 'Event', []]];
   const VIBES = [['bold', 'Bold'], ['clean', 'Clean'], ['elegant', 'Elegant'], ['playful', 'Playful'], ['edgy', 'Edgy'], ['classic', 'Classic']];
@@ -517,6 +527,7 @@ details.all .styles{margin-top:12px}
     if (pick.cost === 'free') s += ` ${B('Free')}.`;
     if (pick.cost === 'paid') s += ` Cost ${$('f-price').value.trim() ? B($('f-price').value.trim()) : gap('[price]')}.`;
     const adds = DETAILS.filter(([k]) => on[k] && k !== 'note').map(([, n]) => n.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()));
+    if (state.photo) adds.unshift('my event photo');
     if (state.logo) adds.unshift('my logo');
     if (adds.length) s += ` Add ${listJoin(adds.map(B))}.`;
     $('prompt').innerHTML = s; $('prompt').classList.remove('sent');
@@ -590,7 +601,7 @@ details.all .styles{margin-top:12px}
     zone.ondrop = (e) => { e.preventDefault(); zone.classList.remove('over'); e.dataTransfer.files[0] && onFile(e.dataTransfer.files[0]); };
   }
   dropZone($('photoDrop'), $('photoFile'), async (f) => {
-    try { state.photo = await readImage(f, 1600); $('photoThumb').src = state.photo; $('photoRow').hidden = false; $('photoDrop').hidden = true; renderAll(); } catch (e) { alert('That file could not be read. Try a JPG or PNG.'); }
+    try { state.photo = await readImage(f, 1600); on.photo = true; $('photoThumb').src = state.photo; $('photoRow').hidden = false; $('photoDrop').hidden = true; paintPrompt(); renderAll(); } catch (e) { alert('That file could not be read. Try a JPG or PNG.'); }
   });
   // logo: keep PNG transparency, note how light it is so posters can back it with a chip when needed
   function readLogo(file) {
@@ -608,12 +619,11 @@ details.all .styles{margin-top:12px}
       img.onerror = rej; img.src = url;
     });
   }
-  $('logoChip').onclick = () => { if (state.logo) $('logoClear').click(); else $('logoFile').click(); };
-  $('logoFile').onchange = async () => { const f = $('logoFile').files[0]; if (!f) return;
-    try { const r = await readLogo(f); state.logo = r.src; state.logoLum = r.lum; state.logoAlpha = r.alpha; $('logoThumb').src = r.src; $('logoRow').hidden = false; $('logoChip').classList.add('on'); paintPrompt(); renderAll(); } catch (e) { alert('That file could not be read. Try a PNG or JPG.'); }
-  };
-  $('logoClear').onclick = () => { state.logo = null; $('logoRow').hidden = true; $('logoChip').classList.remove('on'); $('logoFile').value = ''; paintPrompt(); renderAll(); };
-  $('photoClear').onclick = () => { state.photo = null; $('photoRow').hidden = true; $('photoDrop').hidden = false; $('photoFile').value = ''; renderAll(); };
+  dropZone($('logoDrop'), $('logoFile'), async (f) => {
+    try { const r = await readLogo(f); state.logo = r.src; state.logoLum = r.lum; state.logoAlpha = r.alpha; $('logoThumb').src = r.src; $('logoRow').hidden = false; $('logoDrop').hidden = true; paintPrompt(); renderAll(); } catch (e) { alert('That file could not be read. Try a PNG or JPG.'); }
+  });
+  $('logoClear').onclick = () => { state.logo = null; $('logoRow').hidden = true; $('logoDrop').hidden = false; $('logoFile').value = ''; paintPrompt(); renderAll(); };
+  $('photoClear').onclick = () => { state.photo = null; on.photo = false; $('photoRow').hidden = true; $('photoDrop').hidden = false; $('photoFile').value = ''; paintPrompt(); renderAll(); };
   // Redesign: send the old poster (downsized on the device) to the poster reader and fill the form
   const READER = 'https://tiefkbutqnrttpdcsmiy.supabase.co/functions/v1/poster-extract';
   const say = (t) => { $('oldNote').textContent = t; };
