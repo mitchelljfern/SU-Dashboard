@@ -140,6 +140,20 @@ select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/s
 .shake{animation:sh .35s}
 @keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .need{border-color:#E5341D!important;box-shadow:0 0 0 3px rgba(229,52,29,.15)!important}
+.q1{display:grid;grid-template-columns:2fr 1.2fr 1.1fr;gap:12px}
+.q2{display:grid;grid-template-columns:1fr .8fr 2fr;gap:12px;margin-top:2px}
+.q1 label,.q2 label{margin-top:0}
+.q2{margin-top:14px}
+.q1 .nm input{font-size:17px;font-weight:500}
+.q3{margin-top:16px}
+@media(max-width:700px){.q1,.q2{grid-template-columns:1fr 1fr}.q1 .nm,.q2>div:last-child{grid-column:1/-1}}
+details.moreopt{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+details.moreopt summary{cursor:pointer;list-style:none;font:600 14px Poppins,system-ui,sans-serif;color:var(--navy)}
+details.moreopt summary::-webkit-details-marker{display:none}
+details.moreopt summary:before{content:'+';display:inline-block;width:18px;font-weight:700;color:var(--green-d)}
+details.moreopt[open] summary:before{content:'\2212'}
+details.moreopt summary small{font-weight:400;color:var(--muted);margin-left:6px}
+details.moreopt .picks{margin-top:14px}
 /* style area */
 .stcard h2{font-size:19px}
 .sub-h{font:600 12px Poppins,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
@@ -160,16 +174,19 @@ details.all .styles{margin-top:12px}
 <div class="drawer" id="drawer"><a href="https://socialupgrades.com/websites">Websites</a><a href="https://socialupgrades.com/ecommerce">E-Commerce</a><a href="https://socialupgrades.com/ai-agent-website-chatbot/">AI Chatbots</a><a href="https://socialupgrades.com/marketing-strategy">Marketing</a><a href="https://socialupgrades.com/content-production">Content</a><a href="https://socialupgrades.com/contact">Book a demo</a></div>
 <div class="hero"><h1>Free event poster maker</h1></div>
 <section class="build" id="build"><div class="card">
-  <div class="facts">
-    <div class="wide"><label for="f-title">Event name</label><input id="f-title" maxlength="60" placeholder="Winter Belt Promotion"></div>
+  <div class="q1">
+    <div class="nm"><label for="f-title">Event name</label><input id="f-title" maxlength="60" placeholder="Winter Belt Promotion"></div>
     <div><label for="f-host">Hosted by</label><input id="f-host" maxlength="32" placeholder="Ironside Jiu Jitsu"></div>
+    <div><label for="p-type">Event type</label><select id="p-type"></select></div>
+  </div>
+  <div class="q2">
     <div><label for="f-date">Date</label><input id="f-date" type="date"></div>
     <div><label for="f-time">Time</label><input id="f-time" type="time" value="11:00"></div>
-    <div class="wide"><label for="f-address">Place</label><input id="f-address" maxlength="48" placeholder="880 Baker St, Costa Mesa"></div>
+    <div><label for="f-address">Place</label><input id="f-address" maxlength="48" placeholder="880 Baker St, Costa Mesa"></div>
   </div>
+  <div class="q3"><span class="lb">Vibe</span><div class="pk" id="p-vibe"></div></div>
+  <details class="moreopt" id="moreOpt"><summary>More options <small id="moreSum">cost, audience, logo, photo, schedule, QR code</small></summary>
   <div class="picks">
-    <div><label for="p-type" class="lb">Event type</label><select id="p-type"></select></div>
-    <div><span class="lb">Vibe</span><div class="pk" id="p-vibe"></div></div>
     <div><span class="lb">Cost</span><div class="cost"><div class="pk" id="p-cost"><button type="button" data-v="free">Free</button><button type="button" data-v="paid">Paid</button><button type="button" data-v="" class="on">Skip</button></div></div><input id="f-price" maxlength="18" placeholder="$15" hidden style="margin-top:8px;width:140px"></div>
     <div><span class="lb">Who it's for</span><div class="pk" id="p-aud"></div></div>
   </div>
@@ -192,6 +209,7 @@ details.all .styles{margin-top:12px}
     <div data-d="contact"><label for="f-contact">Contact <small>(phone or email)</small></label><input id="f-contact" maxlength="40" placeholder="(949) 555-0142"></div>
     <div data-d="sponsors"><label for="f-sponsors">Sponsors <small>(separate with commas)</small></label><input id="f-sponsors" maxlength="120" placeholder="Baker Street Coffee, Mesa Print Co"></div>
   </div>
+  </details>
   <div class="go-row"><div class="prompt" id="prompt"></div><button class="btn gen" id="gen" type="button">Generate</button></div>
   <p class="msg" id="genMsg" hidden></p>
   <p class="fine2">Have an old poster? <button type="button" class="linkbtn" id="oldBtn">Redesign it instead</button></p>
@@ -211,14 +229,12 @@ details.all .styles{margin-top:12px}
       <div class="seg" id="modeSeg"><button type="button" class="on" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></div>
       <div class="sw" id="swatches"></div>
     </div>
-    <details class="all" id="allSt"><summary id="allSum">All styles</summary><div class="styles" id="styles"></div></details>
-  </section>
-  <section class="card">
-    <h2>Words on the poster</h2>
+    <details class="all" id="wordsBox"><summary>Edit the words</summary>
     <div class="row">
       <div><label for="f-kicker">Label</label><input id="f-kicker" maxlength="24" placeholder="Belt promotion"></div>
       <div data-d="note"><label for="f-note">Short line</label><input id="f-note" maxlength="44" placeholder="Family and friends welcome"></div>
-    </div>
+    </div></details>
+    <details class="all" id="allSt"><summary id="allSum">All styles</summary><div class="styles" id="styles"></div></details>
   </section>
 </div>
 <div class="stage">
