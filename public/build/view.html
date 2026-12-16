@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Site Preview • Social Upgrades</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1FB264;--green-d:#158a4d;--navy:#0F1633;--cloud:#F2F4F9;--muted:#5f6675;--line:#dfe3ec}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:#2a3150;color:var(--navy);font:15px/1.5 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+button,select{font:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.bar{background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 16px;min-height:64px;flex:none}
+.bar img{height:20px;display:block}
+.bar .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bar .nm small{display:block;font-weight:400;color:rgba(255,255,255,.6);font-size:12px}
+.ctl{display:flex;align-items:center;gap:10px;margin-left:auto}
+.seg{display:inline-flex;background:rgba(255,255,255,.1);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:rgba(255,255,255,.75);font-weight:600;font-size:13px;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:38px}
+.seg button.on{background:#fff;color:var(--navy)}
+select.dsg{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:600;font-size:13px;min-height:40px;cursor:pointer}
+select.dsg option{color:var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:600;font-size:15px;cursor:pointer;background:var(--green);color:#fff;white-space:nowrap;text-decoration:none}
+.btn:hover{background:var(--green-d)}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.18)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:stretch}
+.stage iframe{border:0;background:#fff;width:100%;height:100%;display:block}
+.stage.phone{align-items:center;padding:20px}
+.stage.phone .fr{width:410px;height:min(844px,100%);border-radius:36px;overflow:hidden;border:10px solid #0a0e22;box-shadow:0 30px 80px rgba(0,0,0,.45);flex:none}
+.stage .fr{width:100%;height:100%}
+.msg{margin:auto;background:#fff;border-radius:20px;padding:32px;max-width:440px;text-align:center}
+.msg h1{font:800 30px Outfit,sans-serif;margin:0 0 10px}
+.msg p{color:var(--muted);margin:0 0 20px}
+.sheet{position:fixed;inset:0;background:rgba(10,14,34,.6);display:grid;place-items:center;z-index:20;padding:16px}
+.sheet .box{background:#fff;border-radius:22px;padding:28px;max-width:460px;width:100%}
+.sheet h2{font:800 28px/1.1 Outfit,sans-serif;margin:0 0 6px}
+.sheet .price{font:800 40px Outfit,sans-serif;margin:14px 0 2px}.sheet .price small{font:500 16px Poppins,sans-serif;color:var(--muted)}
+.sheet ul{margin:14px 0 22px;padding:0;list-style:none;display:grid;gap:8px}
+.sheet li:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:10px;vertical-align:2px}
+.sheet .row{display:flex;gap:10px}.sheet .row .btn{flex:1}
+.sheet .btn.light{background:var(--cloud);color:var(--navy)}
+.toast{position:fixed;left:50%;top:80px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-weight:500;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.sub{display:none}
+@media(max-width:900px){
+  .bar{flex-wrap:wrap;gap:10px}.bar img{display:none}.ctl .view{display:none}
+  .ctl{order:3;width:100%;margin:0}.ctl .grow{flex:1}
+  .bar .launch{margin-left:auto}
+}
+</style></head>
+<body>
+<header class="bar">
+  <a href="https://socialupgrades.com"><img src="/assets/lockup-on-dark.png" alt="Social Upgrades"></a>
+  <div class="nm" id="nm">Loading preview<small>&nbsp;</small></div>
+  <div class="ctl" id="ctl" hidden>
+    <select class="dsg" id="dsg" aria-label="Design"></select>
+    <div class="seg" id="theme"><button data-t="light">Light</button><button data-t="dark">Dark</button></div>
+    <div class="seg view" id="view"><button data-v="desktop" class="on">Desktop</button><button data-v="phone">Phone</button></div>
+    <span class="grow"></span>
+    <button class="btn ghost" id="rewrite" hidden>New Words</button>
+  </div>
+  <button class="btn launch" id="launch" hidden>Launch This Site</button>
+</header>
+<div class="stage" id="stage"><div class="msg" id="loading"><p>Loading your preview</p></div></div>
+
+<div class="sheet" id="sheet" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="sh">
+  <h2 id="sh">Launch your site</h2>
+  <div class="price">$299<small> / month</small></div>
+  <ul><li>This site live within 24 hours</li><li>Ongoing edits, one request at a time</li><li>Month to month, pause or cancel anytime</li></ul>
+  <div class="row"><button class="btn light" id="shClose">Not Yet</button><a class="btn" id="shGo" href="#">Launch My Site</a></div>
+</div></div>
+
+<script src="/build/gp.js"></script>
+<script>
+(function(){
+'use strict';
+var API = 'https://tiefkbutqnrttpdcsmiy.supabase.co/functions/v1/gym-preview';
+var $ = function(id){ return document.getElementById(id); };
+var DESIGNS = [['dojo','Dojo'],['foundry','Foundry'],['stillwater','Stillwater'],['pulse','Pulse'],['eastside','Eastside']];
+var m = /\/build\/p\/([0-9a-f-]{36})/.exec(location.pathname) || /[?&]id=([0-9a-f-]{36})/.exec(location.search);
+var id = m && m[1];
+var key = null; try { key = JSON.parse(localStorage.getItem('gpb-key-' + id) || 'null'); } catch(e){}
+var P = null, view = 'desktop';
+
+function fail(title, text){
+  $('stage').innerHTML = '<div class="msg"><h1>' + title + '</h1><p>' + text + '</p><a class="btn" href="/build">Build A Preview</a></div>';
+  $('nm').innerHTML = 'Preview<small>&nbsp;</small>';
+}
+function toast(t){ var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2600); }
+if (!id) return fail('Preview not found', 'Check the link in your email.');
+
+// The watermark and the "forms work once live" note are added inside the preview page.
+var WM = '<div aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:2147483646;background-image:url(&quot;data:image/svg+xml,' +
+  encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="420" height="260"><text x="40" y="170" transform="rotate(-24 210 130)" font-family="Arial" font-weight="700" font-size="30" letter-spacing="6" fill="rgba(128,128,128,0.14)">PREVIEW</text></svg>') +
+  '&quot;)"></div>' +
+  '<script>document.addEventListener("submit",function(e){e.preventDefault();parent.postMessage("gp-form","*")},true);<\/script>';
+addEventListener('message', function(e){ if (e.data === 'gp-form') toast('Forms start working once your site is live.'); });
+
+function render(){
+  var out = GP.build(P.input, P.copy, { design: P.design, theme: P.theme });
+  var html = out.html.replace('</body>', WM + '</body>');
+  var st = $('stage');
+  st.className = 'stage' + (view === 'phone' ? ' phone' : '');
+  st.innerHTML = '<div class="fr"><iframe title="Your site preview" id="fr"></iframe></div>';
+  $('fr').srcdoc = html;
+  $('dsg').value = out.d.design;
+  [].forEach.call($('theme').children, function(b){ b.classList.toggle('on', b.dataset.t === P.theme); });
+  [].forEach.call($('view').children, function(b){ b.classList.toggle('on', b.dataset.v === view); });
+}
+function persist(){ if (key) fetch(API, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ action:'save', id:id, key:key, design:P.design, theme:P.theme }) }).catch(function(){}); }
+
+fetch(API + '?id=' + id).then(function(r){ return r.json().then(function(j){ j._s = r.status; return j; }); }).then(function(j){
+  if (j._s === 410) return fail('This preview has expired', 'Previews last 14 days. Reply to your preview email and we will bring it back.');
+  if (!j.copy) return fail('Preview not found', 'Check the link in your email.');
+  P = j;
+  if (!P.design) P.design = GP.normalize.DESIGN_FOR[P.input.type] || 'eastside';
+  var days = Math.max(0, Math.ceil((new Date(j.expiresAt) - Date.now()) / 864e5));
+  $('nm').innerHTML = '';
+  $('nm').appendChild(document.createTextNode(P.input.name));
+  var sm = document.createElement('small'); sm.textContent = 'Preview, ' + days + (days === 1 ? ' day' : ' days') + ' left'; $('nm').appendChild(sm);
+  document.title = P.input.name + ' Preview • Social Upgrades';
+  $('dsg').innerHTML = DESIGNS.map(function(d){ return '<option value="' + d[0] + '">' + d[1] + '</option>'; }).join('');
+  $('ctl').hidden = false; $('launch').hidden = false;
+  if (key && j.rewritesLeft > 0) $('rewrite').hidden = false;
+  render();
+}).catch(function(){ fail('Could not load the preview', 'Check your connection and refresh the page.'); });
+
+$('dsg').onchange = function(){ P.design = this.value; render(); persist(); };
+[].forEach.call($('theme').children, function(b){ b.onclick = function(){ P.theme = b.dataset.t; render(); persist(); }; });
+[].forEach.call($('view').children, function(b){ b.onclick = function(){ view = b.dataset.v; render(); }; });
+$('rewrite').onclick = function(){
+  var b = this; b.disabled = true; b.textContent = 'Writing';
+  fetch(API, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ action:'rewrite', id:id, key:key }) })
+    .then(function(r){ return r.json(); }).then(function(j){
+      b.disabled = false; b.textContent = 'New Words';
+      if (j.copy) { P.copy = j.copy; render(); b.hidden = true; toast('Fresh words are in. That was your one rewrite.'); }
+      else toast(j.error || 'Try again in a minute.');
+    }).catch(function(){ b.disabled = false; b.textContent = 'New Words'; toast('Network problem. Try again.'); });
+};
+// Phase 4 swaps this for Stripe Checkout (Starter, with the preview id attached).
+$('launch').onclick = function(){
+  $('shGo').href = 'mailto:mitchell@socialupgrades.com?subject=' + encodeURIComponent('Launch my site: ' + P.input.name) + '&body=' + encodeURIComponent('Preview: ' + location.href);
+  $('sheet').hidden = false; $('shGo').focus();
+};
+$('shClose').onclick = function(){ $('sheet').hidden = true; };
+$('sheet').onclick = function(e){ if (e.target === this) this.hidden = true; };
+addEventListener('keydown', function(e){ if (e.key === 'Escape') $('sheet').hidden = true; });
+})();
+</script>
+</body></html>

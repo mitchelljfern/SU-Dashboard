@@ -24,6 +24,25 @@
   status = 200
   force = true
 
+# Instant gym website preview (public, email code first). Builder in public/build/index.html,
+# previews at /build/p/<id> served by public/build/view.html. Backend: the gym-preview edge function.
+[[redirects]]
+  from = "/build"
+  to = "/build/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/build/p/*"
+  to = "/build/view.html"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/build/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 # Satiated Productions (ViewSlipstream) billing page. Static page in public/satiated-billing/, encrypted in the page
 # itself (AES-GCM, key from the client's password), so invoice details are unreadable without it. Must stay above the SPA catch-all.
 [[redirects]]
