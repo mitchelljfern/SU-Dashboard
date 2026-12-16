@@ -25,7 +25,7 @@ body{background:var(--cloud);color:var(--navy);font:15px/1.55 Poppins,system-ui,
 .drawer{display:none;background:var(--navy);padding:0 18px 14px}
 .drawer a{display:block;color:#fff;text-decoration:none;font:500 15px Poppins,system-ui,sans-serif;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
 @media(max-width:900px){.nav{display:none}.menu{display:inline-block}.top .cta{display:none}.drawer.open{display:block}}
-.hero{background:var(--navy);color:#fff;padding:34px 18px 50px;text-align:center}
+.hero{background:var(--navy);color:#fff;padding:34px 18px 62px;text-align:center}
 h1{font:800 40px/1.1 Outfit,sans-serif;margin:0;letter-spacing:.04em;text-transform:uppercase}
 @media(max-width:560px){h1{font-size:28px}.top .brand img{height:19px}}
 .more{max-width:1180px;margin:0 auto;padding:10px 18px 70px}
@@ -46,7 +46,7 @@ h1{font:800 40px/1.1 Outfit,sans-serif;margin:0;letter-spacing:.04em;text-transf
 .sizes button.on{border-color:var(--green);background:#effaf4}
 .lg-row{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--muted)}
 .lg-row img{height:40px;max-width:120px;object-fit:contain;background:repeating-conic-gradient(#e9ecf2 0 25%,#fff 0 50%) 0 0/12px 12px;border-radius:6px;padding:4px}
-main{max-width:1180px;margin:-18px auto 0;padding:0 18px 60px;display:grid;grid-template-columns:400px 1fr;gap:22px;align-items:start}
+main{max-width:1180px;margin:0 auto;padding:0 18px 60px;display:grid;grid-template-columns:440px 1fr;gap:22px;align-items:start}
 @media(max-width:900px){main{grid-template-columns:1fr}}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
 .card+.card{margin-top:16px}
@@ -58,9 +58,6 @@ input,textarea,select{width:100%;font:inherit;color:var(--navy);background:#fff;
 textarea{resize:vertical;min-height:58px}
 input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(31,178,100,.18)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--cloud);padding:5px;border-radius:12px;margin:6px 0 4px}
-.tabs button{border:0;background:transparent;font:600 13.5px Poppins,system-ui,sans-serif;padding:9px;border-radius:9px;cursor:pointer;color:var(--muted)}
-.tabs button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(15,22,51,.12)}
 .drop{border:1.5px dashed #b9c1d3;border-radius:12px;padding:18px;text-align:center;color:var(--muted);cursor:pointer;font-size:14px;background:#fafbfd}
 .drop.busy{opacity:.55;pointer-events:none}
 .drop.over{border-color:var(--green);background:#effaf4}
@@ -103,6 +100,72 @@ input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(3
 .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);flex:none}
 .btn[disabled]{opacity:.55;cursor:wait}
 .fine{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+/* the builder: picks at the top that turn into a prompt */
+.build{max-width:1180px;margin:-30px auto 22px;padding:0 18px;position:relative}
+.build .card{padding:20px 22px 22px}
+.facts{display:grid;grid-template-columns:1.6fr 1.1fr .9fr .7fr 1.4fr;gap:10px}
+.facts label,.picks label,.picks .lb{margin-top:0}
+@media(max-width:900px){.facts{grid-template-columns:1fr 1fr}.facts .wide{grid-column:1/-1}}
+.picks{display:grid;grid-template-columns:200px 1fr;gap:16px 22px;margin-top:18px;align-items:start}
+@media(max-width:700px){.picks{grid-template-columns:1fr}}
+.lb{display:block;font-weight:600;font-size:13.5px;margin:0 0 6px}
+.picks .chips{margin:0}
+select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230F1633' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:32px;cursor:pointer}
+.pk{display:flex;flex-wrap:wrap;gap:7px}
+.pk button{border:1.5px solid var(--line);background:#fff;color:var(--navy);font:600 13px Poppins,system-ui,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}
+.pk button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cost{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cost input{width:120px;padding:7px 12px}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media(max-width:700px){.imgs{grid-template-columns:1fr}}
+.drop.up{padding:16px;font-size:13px;min-height:78px;display:flex;flex-direction:column;justify-content:center}
+.drop.up b{margin-bottom:2px}
+.upd{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:78px;font-size:13px;color:var(--muted)}
+.upd img{width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none}
+.upd img.lgt{object-fit:contain;background:repeating-conic-gradient(#e9ecf2 0 25%,#fff 0 50%) 0 0/12px 12px;padding:4px}
+.upd span{flex:1}
+.more-in{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin-top:6px}
+.more-in>div{min-width:0}
+@media(max-width:700px){.more-in{grid-template-columns:1fr}}
+.go-row{display:flex;gap:12px;align-items:stretch;margin-top:20px}
+@media(max-width:700px){.go-row{flex-direction:column}}
+.prompt{flex:1;min-width:0;background:var(--cloud);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.75;color:var(--navy);min-height:48px}
+.prompt b{font-weight:600;background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.prompt em{font-style:normal;color:#9aa1b0}
+.prompt.sent{border-color:var(--green);background:#effaf4}
+.gen{flex:none;min-width:190px;font-size:16px}
+.gen.busy{background:var(--navy)}
+.fine2{font-size:13px;color:var(--muted);margin:10px 0 0}
+.fine2 .linkbtn{font-size:13px}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.need{border-color:#E5341D!important;box-shadow:0 0 0 3px rgba(229,52,29,.15)!important}
+.q1{display:grid;grid-template-columns:2fr 1.2fr 1.1fr;gap:12px}
+.q2{display:grid;grid-template-columns:1fr .8fr 2fr;gap:12px;margin-top:2px}
+.q1 label,.q2 label{margin-top:0}
+.q2{margin-top:14px}
+.q1 .nm input{font-size:17px;font-weight:500}
+.q3{margin-top:16px}
+@media(max-width:700px){.q1,.q2{grid-template-columns:1fr 1fr}.q1 .nm,.q2>div:last-child{grid-column:1/-1}}
+details.moreopt{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+details.moreopt summary{cursor:pointer;list-style:none;font:600 14px Poppins,system-ui,sans-serif;color:var(--navy)}
+details.moreopt summary::-webkit-details-marker{display:none}
+details.moreopt summary:before{content:'+';display:inline-block;width:18px;font-weight:700;color:var(--green-d)}
+details.moreopt[open] summary:before{content:'\2212'}
+details.moreopt summary small{font-weight:400;color:var(--muted);margin-left:6px}
+details.moreopt .picks{margin-top:14px}
+/* style area */
+.stcard h2{font-size:19px}
+.sub-h{font:600 12px Poppins,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
+.styles.rec{grid-template-columns:repeat(3,1fr)}
+.styles.rec .sty{font-size:13px}
+details.all{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+details.all summary{cursor:pointer;font:600 14px Poppins,system-ui,sans-serif;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.all summary::-webkit-details-marker{display:none}
+details.all summary:after{content:'Show';font-size:13px;color:var(--blue);text-decoration:underline}
+details.all[open] summary:after{content:'Hide'}
+details.all .styles{margin-top:12px}
+.msg{font-size:13px;color:var(--muted);margin:8px 0 0;min-height:0}
 </style></head>
 <body>
 <header class="top"><div class="in"><a class="brand" href="https://socialupgrades.com"><img src="/assets/lockup-on-dark.png" alt="Social Upgrades"></a>
@@ -110,60 +173,68 @@ input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(3
 <a class="cta" href="https://socialupgrades.com/contact">Book a demo</a><button class="menu" id="menuBtn" type="button">Menu</button></div></header>
 <div class="drawer" id="drawer"><a href="https://socialupgrades.com/websites">Websites</a><a href="https://socialupgrades.com/ecommerce">E-Commerce</a><a href="https://socialupgrades.com/ai-agent-website-chatbot/">AI Chatbots</a><a href="https://socialupgrades.com/marketing-strategy">Marketing</a><a href="https://socialupgrades.com/content-production">Content</a><a href="https://socialupgrades.com/contact">Book a demo</a></div>
 <div class="hero"><h1>Free event poster maker</h1></div>
+<section class="build" id="build"><div class="card">
+  <div class="q1">
+    <div class="nm"><label for="f-title">Event name</label><input id="f-title" maxlength="60" placeholder="Winter Belt Promotion"></div>
+    <div><label for="f-host">Hosted by</label><input id="f-host" maxlength="32" placeholder="Ironside Jiu Jitsu"></div>
+    <div><label for="p-type">Event type</label><select id="p-type"></select></div>
+  </div>
+  <div class="q2">
+    <div><label for="f-date">Date</label><input id="f-date" type="date"></div>
+    <div><label for="f-time">Time</label><input id="f-time" type="time" value="11:00"></div>
+    <div><label for="f-address">Place</label><input id="f-address" maxlength="48" placeholder="880 Baker St, Costa Mesa"></div>
+  </div>
+  <div class="q3"><span class="lb">Vibe</span><div class="pk" id="p-vibe"></div></div>
+  <details class="moreopt" id="moreOpt"><summary>More options <small id="moreSum">cost, audience, logo, photo, schedule, QR code</small></summary>
+  <div class="picks">
+    <div><span class="lb">Cost</span><div class="cost"><div class="pk" id="p-cost"><button type="button" data-v="free">Free</button><button type="button" data-v="paid">Paid</button><button type="button" data-v="" class="on">Skip</button></div></div><input id="f-price" maxlength="18" placeholder="$15" hidden style="margin-top:8px;width:140px"></div>
+    <div><span class="lb">Who it's for</span><div class="pk" id="p-aud"></div></div>
+  </div>
+  <div class="imgs">
+    <div><span class="lb">Logo <small>(optional)</small></span>
+      <div class="drop up" id="logoDrop"><b>Upload logo</b>PNG with a clear background works best<input type="file" id="logoFile" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden></div>
+      <div class="upd" id="logoRow" hidden><img id="logoThumb" class="lgt" alt=""><span>Logo added. It replaces your business name.</span><button type="button" class="linkbtn" id="logoClear">Remove</button></div></div>
+    <div><span class="lb">Event photo <small>(optional)</small></span>
+      <div class="drop up" id="photoDrop"><b>Upload photo</b>Your space, your team or last year's event<input type="file" id="photoFile" accept="image/*" hidden></div>
+      <div class="upd" id="photoRow" hidden><img id="photoThumb" alt=""><span>Photo added. We only show styles with room for it.</span><button type="button" class="linkbtn" id="photoClear">Remove</button></div></div>
+  </div>
+  <div style="margin-top:18px"><span class="lb">Add to the poster</span>
+    <div class="chips" id="chips" style="margin:0"></div>
+  </div>
+  <div class="more-in">
+    <div data-d="qr"><label for="f-link">Link for the QR code</label><input id="f-link" type="url" maxlength="200" placeholder="https://ironsidejj.com"></div>
+    <div data-d="sched"><label for="f-sched">Schedule <small>(leave blank and we draft it)</small></label><textarea id="f-sched" rows="3" maxlength="600" placeholder="10:30 AM Kids belts&#10;11:30 AM Adult belts"></textarea></div>
+    <div data-d="extra"><label for="f-extra">Extra notes <small>(leave blank and we draft them)</small></label><textarea id="f-extra" rows="3" maxlength="500" placeholder="Bring a dish to share&#10;Free parking behind the gym"></textarea></div>
+    <div data-d="lineup"><label for="f-lineup">Lineup <small>(one per line, role after a comma)</small></label><textarea id="f-lineup" rows="3" maxlength="500" placeholder="Coach Dana Ruiz, Head instructor&#10;Marcus Lee, Kids program"></textarea></div>
+    <div data-d="contact"><label for="f-contact">Contact <small>(phone or email)</small></label><input id="f-contact" maxlength="40" placeholder="(949) 555-0142"></div>
+    <div data-d="sponsors"><label for="f-sponsors">Sponsors <small>(separate with commas)</small></label><input id="f-sponsors" maxlength="120" placeholder="Baker Street Coffee, Mesa Print Co"></div>
+  </div>
+  </details>
+  <div class="go-row"><div class="prompt" id="prompt"></div><button class="btn gen" id="gen" type="button">Generate</button></div>
+  <p class="msg" id="genMsg" hidden></p>
+  <p class="fine2">Have an old poster? <button type="button" class="linkbtn" id="oldBtn">Redesign it instead</button></p>
+  <div id="uploadBox" hidden style="margin-top:8px">
+    <div class="drop" id="oldDrop"><b>Drop your current poster</b>We read the details and redesign it.<input type="file" id="oldFile" accept="image/*" hidden></div>
+    <div class="note" id="oldNote">We pull the details from your old poster. Check them, then download the new one.</div>
+  </div>
+</div></section>
 <main>
 <div>
-  <section class="card">
-    <h2>Your event</h2>
-    <div class="tabs"><button type="button" class="on" data-mode="ask">Answer a few questions</button><button type="button" data-mode="upload">Redesign my poster</button></div>
-    <div id="uploadBox" hidden>
-      <div class="drop" id="oldDrop"><b>Drop your current poster</b>We read the details and redesign it.<input type="file" id="oldFile" accept="image/*" hidden></div>
-      <div class="note" id="oldNote">We pull the details from your old poster. Check them, then download the new one.</div>
-    </div>
-    <label for="f-title">Event name</label>
-    <textarea id="f-title" rows="2" maxlength="60" placeholder="Winter Belt Promotion">Winter Belt Promotion</textarea>
-    <div class="row">
-      <div><label for="f-kicker">Type of event</label><input id="f-kicker" maxlength="24" value="Belt promotion" placeholder="Live music"></div>
-      <div><label for="f-host">Hosted by</label><input id="f-host" maxlength="32" value="Ironside Jiu Jitsu" placeholder="Your business"></div>
-    </div>
-    <label>Logo <small>(optional, a PNG with a clear background looks best)</small></label>
-    <div class="drop" id="logoDrop" style="padding:12px"><b>Add your logo</b><input type="file" id="logoFile" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden></div>
-    <div class="lg-row" id="logoRow" hidden><img id="logoThumb" alt=""><span>Logo added. It replaces your business name.</span><button type="button" class="linkbtn" id="logoClear">Remove</button></div>
-    <div class="row">
-      <div><label for="f-date">Date</label><input id="f-date" type="date"></div>
-      <div><label for="f-time">Time</label><input id="f-time" type="time" value="11:00"></div>
-    </div>
-    <label for="f-address">Address</label><input id="f-address" maxlength="48" value="880 Baker St, Costa Mesa">
-    <h2 style="margin-top:20px">What goes on your poster?</h2>
-    <p class="ch">Tick what you need. We only show styles that fit all of it.</p>
-    <div class="chips" id="chips"></div>
-    <p class="always">Name, date, time and place are always on the poster.</p>
-    <div data-d="photo"><label>Photo</label>
-    <div class="drop" id="photoDrop"><b>Add a photo</b>Your space, your team, last year's event<input type="file" id="photoFile" accept="image/*" hidden></div>
-    <div class="thumbrow" id="photoRow" hidden><img id="photoThumb" alt=""><span>Photo added.</span><button type="button" class="linkbtn" id="photoClear">Remove</button></div></div>
-    <div data-d="note"><label for="f-note">Short note</label><input id="f-note" maxlength="44" value="Family and friends welcome"></div>
-    <div data-d="price"><label for="f-price">Price or offer <small>(Free, $10, 50% off)</small></label><input id="f-price" maxlength="18" value="Free"></div>
-    <div data-d="sched"><label for="f-sched">Schedule <small>(one per line, start each line with a time)</small></label><textarea id="f-sched" rows="4" maxlength="600" placeholder="10:30 AM Kids belts&#10;11:30 AM Adult belts">10:00 AM Doors open and check-in
-10:30 AM Kids belt promotions
-11:30 AM Adult belt promotions
-12:30 PM Group photo and potluck</textarea></div>
-    <div data-d="extra"><label for="f-extra">Extra notes <small>(one per line)</small></label><textarea id="f-extra" rows="3" maxlength="500" placeholder="Bring a dish to share">Bring a dish to share
-Free parking behind the gym
-Kids welcome on the mats after</textarea></div>
-    <div data-d="lineup"><label for="f-lineup">Lineup <small>(one per line. Add a role after a comma)</small></label><textarea id="f-lineup" rows="3" maxlength="500" placeholder="Coach Dana Ruiz, Head instructor">Coach Dana Ruiz, Head instructor
-Marcus Lee, Kids program
-Priya Shah, Guest black belt</textarea></div>
-    <div data-d="contact"><label for="f-contact">Contact <small>(phone or email)</small></label><input id="f-contact" maxlength="40" value="(949) 555-0142"></div>
-    <div data-d="sponsors"><label for="f-sponsors">Sponsors <small>(separate with commas)</small></label><input id="f-sponsors" maxlength="120" value="Baker Street Coffee, Mesa Print Co"></div>
-    <div data-d="qr"><label for="f-link">Link for the QR code</label><input id="f-link" type="url" maxlength="200" value="https://ironsidejj.com" placeholder="https://"></div>
-  </section>
-  <section class="card">
-    <h2>Style</h2>
+  <section class="card stcard">
+    <h2>Design style</h2>
     <p class="count" id="count"></p>
-    <div class="styles" id="styles"></div>
+    <div class="sub-h" id="recH">Best for your event</div>
+    <div class="styles rec" id="rec"></div>
     <div class="opts">
       <div class="seg" id="modeSeg"><button type="button" class="on" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></div>
       <div class="sw" id="swatches"></div>
     </div>
+    <details class="all" id="wordsBox"><summary>Edit the words</summary>
+    <div class="row">
+      <div><label for="f-kicker">Label</label><input id="f-kicker" maxlength="24" placeholder="Belt promotion"></div>
+      <div data-d="note"><label for="f-note">Short line</label><input id="f-note" maxlength="44" placeholder="Family and friends welcome"></div>
+    </div></details>
+    <details class="all" id="allSt"><summary id="allSum">All styles</summary><div class="styles" id="styles"></div></details>
   </section>
 </div>
 <div class="stage">
@@ -199,12 +270,21 @@ Priya Shah, Guest black belt</textarea></div>
   const LEGACY = ['cards', 'agenda', 'bento', 'program', 'gig', 'editorial', 'night', 'community', 'ceremony', 'arena'];
   const ORDER = ['cards', 'riso', 'cover', 'gallery', 'studio', 'cutout', 'split', 'slices', 'ticket', 'duo', 'paperback', 'numbers', 'bauhaus', 'orbit', 'rays', 'initial', 'invite', 'diploma', 'echo', 'spine', 'deco', 'border', 'broadside', 'checker', 'deal', 'pill', 'letterboard', 'letter', 'bulletin', 'daybook', 'month', 'trail', 'varsity', 'scoreboard', 'lineup', 'menu', 'transit', 'index', 'block', 'gazette', 'receipt', 'agenda', 'bento', 'program', 'gig', 'editorial', 'night', 'community', 'ceremony', 'arena'].map((k) => [k, META[k].name]);
   // the details a visitor can tick. Styles that cannot hold a ticked detail are hidden.
-  const DETAILS = [['photo', 'Photo'], ['note', 'Short note'], ['price', 'Price or offer'], ['sched', 'Schedule'], ['extra', 'Extra notes'], ['lineup', 'Lineup'], ['contact', 'Contact'], ['sponsors', 'Sponsors'], ['qr', 'QR code']];
-  const on = { photo: true, note: true, price: false, sched: false, extra: false, lineup: false, contact: false, sponsors: false, qr: true };
+  // price is set by the Cost picker, not a chip
+  const DETAILS = [['note', 'Short line'], ['qr', 'QR code'], ['sched', 'Schedule'], ['extra', 'Extra notes'], ['lineup', 'Lineup'], ['contact', 'Contact'], ['sponsors', 'Sponsors']];
+  const on = { photo: false, note: true, price: false, sched: false, extra: false, lineup: false, contact: false, sponsors: false, qr: false };
+  // the builder's pickers. Each event type lists the styles that suit it best, in order.
+  const TYPES = [['belt', 'Belt promotion', 'Belt promotion', ['ceremony', 'arena', 'diploma', 'varsity', 'cards', 'border']], ['class', 'Class or workshop', 'Workshop', ['agenda', 'program', 'bento', 'daybook', 'studio', 'paperback']], ['openhouse', 'Open house', 'Open house', ['invite', 'community', 'cards', 'split', 'letter', 'gallery']], ['opening', 'Grand opening', 'Grand opening', ['rays', 'deal', 'invite', 'cover', 'numbers', 'block']], ['music', 'Live music', 'Live music', ['gig', 'lineup', 'riso', 'night', 'echo', 'spine']], ['party', 'Party or social', 'Party', ['night', 'orbit', 'duo', 'riso', 'checker', 'pill']], ['market', 'Market or pop-up', 'Pop-up market', ['community', 'bento', 'menu', 'bulletin', 'pill', 'month']], ['sale', 'Sale or promo', 'Sale', ['deal', 'receipt', 'broadside', 'checker', 'numbers', 'block']], ['fundraiser', 'Fundraiser', 'Fundraiser', ['community', 'letter', 'invite', 'paperback', 'gallery', 'bulletin']], ['tournament', 'Tournament', 'Tournament', ['arena', 'scoreboard', 'varsity', 'slices', 'trail', 'cutout']], ['talk', 'Talk or meetup', 'Meetup', ['editorial', 'program', 'lineup', 'gazette', 'index', 'transit']], ['community', 'Community event', 'Community event', ['community', 'bulletin', 'letterboard', 'cards', 'gallery', 'trail']], ['other', 'Something else', 'Event', []]];
+  const VIBES = [['bold', 'Bold'], ['clean', 'Clean'], ['elegant', 'Elegant'], ['playful', 'Playful'], ['edgy', 'Edgy'], ['classic', 'Classic']];
+  const AUD = [['everyone', 'Everyone'], ['families', 'Families'], ['kids', 'Kids'], ['teens', 'Teens'], ['adults', 'Adults'], ['members', 'Members'], ['beginners', 'Beginners'], ['pros', 'Pros']];
+  // which vibes each style carries (b bold, c clean, e elegant, p playful, x edgy, r classic)
+  const TAGS = { agenda: 'c', arena: 'xb', bauhaus: 'pc', bento: 'c', block: 'cb', border: 'bx', broadside: 'rb', bulletin: 'c', cards: 'cp', ceremony: 'er', checker: 'rbp', community: 'p', cover: 'eb', cutout: 'xb', daybook: 'c', deal: 'bp', deco: 'er', diploma: 'e', duo: 'bp', echo: 'xb', editorial: 'e', gallery: 'ec', gazette: 'r', gig: 'bx', index: 'c', initial: 'eb', invite: 'e', letter: 'ec', letterboard: 'rp', lineup: 'bx', menu: 'er', month: 'c', night: 'pb', numbers: 'cb', orbit: 'pb', paperback: 'rc', pill: 'cp', program: 'e', rays: 'rb', receipt: 'rp', riso: 'xp', scoreboard: 'xb', slices: 'bx', spine: 'b', split: 'pc', studio: 'e', ticket: 'cb', trail: 'bx', transit: 'cb', varsity: 'rbp' };
+  const VIBE_TAG = { bold: 'b', clean: 'c', elegant: 'e', playful: 'p', edgy: 'x', classic: 'r' };
+  const pick = { type: '', vibe: '', aud: [], cost: '' };
   // swatch: [accent, deep ink partner]
   const SWATCHES = [['#E5341D', '#1A1414'], ['#FF5A1F', '#0E2A47'], ['#F2C230', '#3A0F4F'], ['#1FB264', '#0F2A1E'], ['#1F6F6B', '#10201F'], ['#1F4BFF', '#0B1033'], ['#5B3DF5', '#160F33'], ['#FF3D8B', '#22102A']];
   const DEFAULT_SW = { agenda: 5, bento: 3, program: 0, cards: 6, gig: 2, editorial: 0, night: 7, community: 1, ceremony: 0, arena: 0, paperback: 4, echo: 0, invite: 4, rays: 1, bauhaus: 5, deal: 2, menu: 0, cover: 0, split: 6, studio: 1, broadside: 0, ticket: 5, deco: 2, lineup: 7, varsity: 5, trail: 3, daybook: 0, transit: 5, gazette: 0, receipt: 3, letterboard: 0, riso: 7, gallery: 4, orbit: 1, numbers: 5, pill: 6, block: 2, cutout: 0, index: 1, diploma: 2, bulletin: 3, scoreboard: 2, initial: 0, checker: 0, letter: 4, border: 1, month: 5, duo: 6, spine: 3, slices: 5 };
-  const state = { style: 'cards', dark: false, sw: null, photo: null, logo: null, logoLum: 0, logoAlpha: false, size: 'post', edges: null };
+  const state = { made: false, style: 'cards', dark: false, sw: null, photo: null, logo: null, logoLum: 0, logoAlpha: false, size: 'post', edges: null };
   const HOST = '\u0001HOST\u0001';
 
   // ---------- colour helpers
@@ -225,6 +305,8 @@ Priya Shah, Guest black belt</textarea></div>
 
   // ---------- event data from the form
   const $ = (id) => document.getElementById(id);
+  // a field's value; until the first Generate an empty field shows its sample so the preview is never blank
+  const val = (id) => { const el = $(id); const v = el.value.trim(); return v || (state.made ? '' : (el.placeholder || '').trim()); };
   const DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -252,12 +334,12 @@ Priya Shah, Guest black belt</textarea></div>
   // details: lines that start with a time become schedule rows, the rest are notes
   const TIME_RE = /^((?:\d{1,2}:\d{2}\s*(?:[ap]\.?m\.?)?|\d{1,2}\s*[ap]\.?m\.?)(?:\s*(?:-|to|\u2013)\s*(?:\d{1,2}(?::\d{2})?\s*(?:[ap]\.?m\.?)?))?|noon|midnight)\s*(?:[-|:.\u2013]\s*)?(.+)$/i;
   const fixWhen = (w) => w.replace(/\s*([ap])\.?m\.?/gi, (m, x) => ' ' + x.toUpperCase() + 'M').replace(/\s*(?:-|to|\u2013)\s*/i, '-').replace(/^noon$/i, 'Noon').replace(/^midnight$/i, 'Midnight').trim();
-  const rowsOf = (id, max) => $(id).value.split('\n').map((l) => l.trim().replace(/^[-*\u2022]\s*/, '')).filter(Boolean).slice(0, max);
+  const rowsOf = (id, max) => val(id).split('\n').map((l) => l.trim().replace(/^[-*\u2022]\s*/, '')).filter(Boolean).slice(0, max);
   function details() {
     const sched = on.sched ? rowsOf('f-sched', 10).map((l) => { const m = TIME_RE.exec(l); return m && m[2] ? { when: esc(fixWhen(m[1])), what: esc(m[2].slice(0, 70)) } : { when: '', what: esc(l.slice(0, 70)) }; }) : [];
     const extra = on.extra ? rowsOf('f-extra', 8).map((l) => esc(l.slice(0, 80))) : [];
     const lineup = on.lineup ? rowsOf('f-lineup', 14).map((l) => { const i = l.indexOf(','); return { name: esc((i < 0 ? l : l.slice(0, i)).trim().slice(0, 40)), role: esc(i < 0 ? '' : l.slice(i + 1).trim().slice(0, 40)) }; }) : [];
-    const sponsors = on.sponsors ? $('f-sponsors').value.split(',').map((x) => esc(x.trim().slice(0, 40))).filter(Boolean).slice(0, 6) : [];
+    const sponsors = on.sponsors ? val('f-sponsors').split(',').map((x) => esc(x.trim().slice(0, 40))).filter(Boolean).slice(0, 6) : [];
     return { sched, extra, lineup, sponsors };
   }
   // what the picker asks of a style: ticked details, with row counts for the lists
@@ -266,20 +348,20 @@ Priya Shah, Guest black belt</textarea></div>
     return { photo: on.photo, note: on.note, price: on.price, contact: on.contact, sponsors: on.sponsors, qr: on.qr, sched: on.sched ? Math.max(1, d.sched.length) : 0, extra: on.extra ? Math.max(1, d.extra.length) : 0, lineup: on.lineup ? Math.max(1, d.lineup.length) : 0 };
   }
   function eventData(swIdx, styleKey) {
-    const title = splitTitle($('f-title').value, (META[styleKey] || {}).lines || 3).map(esc);
+    const title = splitTitle(val('f-title'), (META[styleKey] || {}).lines || 3).map(esc);
     const d = $('f-date').value ? new Date($('f-date').value + 'T12:00:00') : new Date();
-    const link = on.qr ? $('f-link').value.trim() : '';
-    const price = on.price ? esc($('f-price').value.trim()) : '';
-    let note = on.note ? esc($('f-note').value) : '';
+    const link = on.qr ? val('f-link') : '';
+    const price = pick.cost === 'free' ? 'Free' : pick.cost === 'paid' ? esc(val('f-price')) : '';
+    let note = on.note ? esc(val('f-note')) : '';
     if (price && LEGACY.includes(styleKey)) note = [note, price].filter(Boolean).join(' \u00b7 ');
     let url = '';
     try { if (link) url = new URL(/^https?:/.test(link) ? link : 'https://' + link).hostname.replace(/^www\./, ''); } catch (e) { url = ''; }
     const c = palette(swIdx);
     return {
-      kicker: esc($('f-kicker').value) || 'Event', host: HOST, hostName: esc($('f-host').value) || 'Your business',
+      kicker: esc(val('f-kicker') || typeOf().kick) || 'Event', host: HOST, hostName: esc(val('f-host')) || 'Your business',
       title, titleEm: title.length > 1 ? 1 : 0,
       dow: DOW[d.getDay()], dowS: DOW[d.getDay()].slice(0, 3), mon: MON[d.getMonth()], monS: MON[d.getMonth()].slice(0, 3), monN: String(d.getMonth() + 1).padStart(2, '0'), year: String(d.getFullYear()), day: String(d.getDate()),
-      time: timeLabel($('f-time').value), address: esc($('f-address').value), note, price, contact: on.contact ? esc($('f-contact').value.trim()) : '',
+      time: timeLabel($('f-time').value), address: esc(val('f-address')), note, price, contact: on.contact ? esc(val('f-contact')) : '',
       url: esc(url), link: url ? (/^https?:/.test(link) ? link : 'https://' + link) : '',
       photo: (on.photo && state.photo) || placeholderPhoto(SWATCHES[swIdx][0]), hasPhoto: !!(on.photo && state.photo), pos: state.pos || '50% 45%', c, ...details(),
     };
@@ -288,7 +370,7 @@ Priya Shah, Guest black belt</textarea></div>
   // ---------- rendering into isolated iframes
   async function docFor(styleKey, swIdx, withExporter) {
     let body = await STYLES[styleKey](eventData(swIdx, styleKey), state.dark);
-    const name = esc($('f-host').value) || 'Your business';
+    const name = esc(val('f-host')) || 'Your business';
     if (state.logo) {
       // the logo takes the first place the business name shows; any later mentions stay as text
       body = body.replace(HOST, `<img class="lg" src="${state.logo}" alt="${name}" data-l="${state.logoLum.toFixed(3)}" data-a="${state.logoAlpha ? 1 : 0}">`);
@@ -344,15 +426,41 @@ Priya Shah, Guest black belt</textarea></div>
   }
   const swFor = (k) => (state.sw == null ? DEFAULT_SW[k] : state.sw);
 
-  // style picker
-  const stylesEl = $('styles');
-  ORDER.forEach(([k, n]) => {
+  // ---------- design style: "best for your event" on top, every style below
+  const typeOf = () => (TYPES.find((t) => t[0] === pick.type) || TYPES[TYPES.length - 1]).reduce((o, v, i) => Object.assign(o, { [['k', 'name', 'kick', 'best'][i]]: v }), {});
+  const recEl = $('rec'), stylesEl = $('styles'), allEl = $('allSt');
+  function selectStyle(k) {
+    state.style = k;
+    document.querySelectorAll('.sty').forEach((x) => x.classList.toggle('on', x.dataset.k === k));
+    paintSwatches(); renderBig();
+  }
+  function styleBtn(k) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'sty' + (k === state.style ? ' on' : ''); b.dataset.k = k;
-    b.innerHTML = `<div class="fr"></div>${n}`;
-    b.onclick = () => { state.style = k; [...stylesEl.children].forEach((x) => x.classList.toggle('on', x === b)); paintSwatches(); renderBig(); };
-    stylesEl.appendChild(b);
-  });
+    b.innerHTML = `<div class="fr"></div>${META[k].name}`;
+    b.onclick = () => selectStyle(k);
+    return b;
+  }
+  ORDER.forEach(([k]) => stylesEl.appendChild(styleBtn(k)));
+  // rank the styles that fit: the event type's own picks first, then styles that carry the vibe
+  function ranked() {
+    const w = want(), best = typeOf().best, tag = VIBE_TAG[pick.vibe];
+    return ORDER.map(([k], i) => {
+      if (!fitsStyle(k, w)) return null;
+      const bi = best.indexOf(k);
+      const score = (bi >= 0 ? 10 - bi : 0) + (tag && TAGS[k] && TAGS[k].includes(tag) ? (bi >= 0 ? 6 : 4) : 0);
+      return { k, score, i };
+    }).filter(Boolean).sort((a, b) => b.score - a.score || a.i - b.i).map((x) => x.k);
+  }
+  let recKeys = [];
+  function paintRec() {
+    const keys = ranked().slice(0, 6);
+    if (keys.join() === recKeys.join()) return false;
+    recKeys = keys; recEl.innerHTML = '';
+    keys.forEach((k) => recEl.appendChild(styleBtn(k)));
+    $('recH').textContent = pick.type || pick.vibe ? 'Best for your event' : 'Popular styles';
+    return true;
+  }
   const swEl = $('swatches');
   function paintSwatches() {
     swEl.innerHTML = '';
@@ -369,25 +477,128 @@ Priya Shah, Guest black belt</textarea></div>
   async function renderBig() { const my = ++gen; const f = await render($('bigFrame'), state.style, swFor(state.style), true); if (my === gen) { bigFrame = f; paintBands(); } }
   $('sizes').onclick = (ev) => { const b = ev.target.closest('button'); if (!b) return; state.size = b.dataset.s; [...$('sizes').children].forEach((x) => x.classList.toggle('on', x === b)); $('dl').textContent = 'Download ' + SIZES[state.size].label.replace('Print', 'print file'); paintBands(); };
   $('menuBtn').onclick = () => $('drawer').classList.toggle('open');
+  // thumbnails: the top picks always, the full list only while it is open
   let tgen = 0;
-  async function renderThumbs() { const my = ++tgen; for (const b of stylesEl.children) { if (my !== tgen) return; if (!b.hidden) await render(b.querySelector('.fr'), b.dataset.k, swFor(b.dataset.k), false); } }
+  async function renderThumbs() {
+    const my = ++tgen;
+    const list = [...recEl.children, ...(allEl.open ? stylesEl.children : [])];
+    for (const b of list) { if (my !== tgen) return; if (!b.hidden) await render(b.querySelector('.fr'), b.dataset.k, swFor(b.dataset.k), false); }
+  }
+  allEl.addEventListener('toggle', () => { if (allEl.open) renderThumbs(); });
   // hide styles that cannot hold the ticked details, and move off a style that just got hidden
   function applyFilter() {
-    const w = want(); let shown = 0, first = null;
-    for (const b of stylesEl.children) { const ok = fitsStyle(b.dataset.k, w); b.hidden = !ok; if (ok) { shown++; first = first || b; } }
-    $('count').innerHTML = shown ? `<b>${shown} of ${ORDER.length} styles</b> fit what you ticked.` : '<b>No style holds all of that.</b> Untick a detail or shorten a list.';
-    const cur = [...stylesEl.children].find((x) => x.dataset.k === state.style);
-    if (cur && cur.hidden && first) { state.style = first.dataset.k; [...stylesEl.children].forEach((x) => x.classList.toggle('on', x === first)); paintSwatches(); }
+    const w = want(); let shown = 0;
+    for (const b of stylesEl.children) { const ok = fitsStyle(b.dataset.k, w); b.hidden = !ok; if (ok) shown++; }
+    $('allSum').textContent = `All styles (${shown})`;
+    $('count').innerHTML = shown ? `<b>${shown} of ${ORDER.length} styles</b> fit what you picked.` : '<b>No style holds all of that.</b> Untick something or shorten a list.';
+    paintRec();
+    if (!fitsStyle(state.style, w) && recKeys[0]) selectStyle(recKeys[0]);
   }
   const chipsEl = $('chips');
   function paintDetails() { [...chipsEl.children].forEach((b) => b.classList.toggle('on', on[b.dataset.d])); document.querySelectorAll('[data-d]:not(.chip)').forEach((el) => { el.hidden = !on[el.dataset.d]; }); }
-  DETAILS.forEach(([k, n]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.d = k; b.innerHTML = `<i></i>${n}`; b.onclick = () => { on[k] = !on[k]; paintDetails(); renderAll(); }; chipsEl.appendChild(b); });
+  DETAILS.forEach(([k, n]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.d = k; b.innerHTML = `<i></i>${n}`; b.onclick = () => { on[k] = !on[k]; paintDetails(); renderAll(); paintPrompt(); }; chipsEl.appendChild(b); });
   function renderAll() { applyFilter(); renderBig(); renderThumbs(); }
-  let deb; document.querySelectorAll('main input:not([type=file]), main textarea').forEach((el) => el.addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(renderAll, 450); }));
+  let deb; document.querySelectorAll('#build input:not([type=file]), #build textarea, main input').forEach((el) => el.addEventListener('input', () => { el.classList.remove('need'); paintPrompt(); clearTimeout(deb); deb = setTimeout(renderAll, 450); }));
   window.addEventListener('resize', () => document.querySelectorAll('.fr iframe').forEach((f) => fit(f, f.parentElement)));
 
-  // tabs
-  document.querySelector('.tabs').onclick = (ev) => { const m = ev.target.dataset.mode; if (!m) return; [...ev.currentTarget.children].forEach((x) => x.classList.toggle('on', x.dataset.mode === m)); $('uploadBox').hidden = m !== 'upload'; };
+  // ---------- the builder's pickers
+  const typeSel = $('p-type');
+  typeSel.innerHTML = '<option value="">Pick one</option>' + TYPES.map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+  typeSel.onchange = () => { pick.type = typeSel.value; typeSel.classList.remove('need'); if (!$('f-kicker').dataset.own) $('f-kicker').value = pick.type ? typeOf().kick : ''; paintPrompt(); renderAll(); };
+  $('f-kicker').addEventListener('input', () => { $('f-kicker').dataset.own = $('f-kicker').value ? '1' : ''; });
+  function pills(el, list, multi, key) {
+    el.innerHTML = list.map(([k, n]) => `<button type="button" data-v="${k}">${n}</button>`).join('');
+    el.onclick = (ev) => {
+      const v = ev.target.dataset.v; if (v == null) return;
+      if (multi) { const a = pick[key]; const i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); }
+      else pick[key] = pick[key] === v ? '' : v;
+      [...el.children].forEach((x) => x.classList.toggle('on', multi ? pick[key].includes(x.dataset.v) : pick[key] === x.dataset.v));
+      el.classList.remove('need'); paintPrompt(); if (key === 'vibe') renderAll();
+    };
+  }
+  pills($('p-vibe'), VIBES, false, 'vibe');
+  pills($('p-aud'), AUD, true, 'aud');
+  $('p-cost').onclick = (ev) => {
+    const v = ev.target.dataset.v; if (v == null) return;
+    pick.cost = v; on.price = !!v; $('f-price').hidden = v !== 'paid';
+    [...ev.currentTarget.children].forEach((x) => x.classList.toggle('on', x.dataset.v === v));
+    if (v === 'paid') $('f-price').focus();
+    paintPrompt(); renderAll();
+  };
+
+  // ---------- the prompt: the picks read back as one sentence, sent on Generate
+  const DAYFMT = () => { const d = $('f-date').value ? new Date($('f-date').value + 'T12:00:00') : null; return d ? `${DOW[d.getDay()].slice(0, 3)}, ${MON[d.getMonth()].slice(0, 3)} ${d.getDate()}` : ''; };
+  const listJoin = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  function paintPrompt() {
+    const B = (t) => `<b>${esc(t)}</b>`, gap = (t) => `<em>${t}</em>`;
+    const v = VIBES.find((x) => x[0] === pick.vibe), t = TYPES.find((x) => x[0] === pick.type);
+    const name = $('f-title').value.trim(), host = $('f-host').value.trim(), place = $('f-address').value.trim();
+    let s = `Make ${v && /^[ae]/i.test(v[0]) ? 'an' : 'a'} ${v ? B(v[1].toLowerCase()) : gap('[vibe]')} poster for ${t ? (/^[aeiou]/i.test(t[1]) ? 'an ' : 'a ') + B(t[1].toLowerCase()) : gap('[event type]')} called ${name ? B(name) : gap('[event name]')}`;
+    if (host) s += ` by ${B(host)}`;
+    const when = [DAYFMT(), timeLabel($('f-time').value)].filter(Boolean);
+    if (when.length) s += `, ${B(when.join(' at '))}`;
+    if (place) s += ` at ${B(place)}`;
+    s += '.';
+    if (pick.aud.length) s += ` For ${listJoin(pick.aud.map((a) => B(AUD.find((x) => x[0] === a)[1].toLowerCase())))}.`;
+    if (pick.cost === 'free') s += ` ${B('Free')}.`;
+    if (pick.cost === 'paid') s += ` Cost ${$('f-price').value.trim() ? B($('f-price').value.trim()) : gap('[price]')}.`;
+    const adds = DETAILS.filter(([k]) => on[k] && k !== 'note').map(([, n]) => n.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase()));
+    if (state.photo) adds.unshift('my event photo');
+    if (state.logo) adds.unshift('my logo');
+    if (adds.length) s += ` Add ${listJoin(adds.map(B))}.`;
+    $('prompt').innerHTML = s; $('prompt').classList.remove('sent');
+  }
+
+  // ---------- Generate: send the picks, fill the words, pick the best style
+  const WRITER = 'https://tiefkbutqnrttpdcsmiy.supabase.co/functions/v1/poster-brief';
+  const genMsg = (t) => { $('genMsg').hidden = !t; $('genMsg').textContent = t || ''; };
+  const FALLBACK_NOTE = { families: 'Bring the whole family', kids: 'Kids welcome', everyone: 'Everyone welcome', members: 'Members and guests welcome', beginners: 'Beginners welcome', teens: 'Teens welcome', adults: 'Adults only', pros: 'For experienced players' };
+  async function generate() {
+    const missing = [];
+    if (!$('f-title').value.trim()) missing.push($('f-title'));
+    if (!pick.type) missing.push(typeSel);
+    if (!pick.vibe) missing.push($('p-vibe'));
+    if (missing.length) { missing.forEach((el) => { el.classList.add('need', 'shake'); setTimeout(() => el.classList.remove('shake'), 400); }); genMsg('Add the event name, type and vibe first.'); missing[0].focus && missing[0].focus(); return; }
+    genMsg('');
+    const btn = $('gen'); btn.disabled = true; btn.classList.add('busy'); btn.textContent = 'Generating...';
+    $('prompt').classList.add('sent');
+    const wantSched = on.sched && !$('f-sched').value.trim(), wantExtra = on.extra && !$('f-extra').value.trim();
+    const brief = { type: pick.type, vibe: pick.vibe, audience: pick.aud, cost: pick.cost, price: $('f-price').value.trim(), name: $('f-title').value.trim(), host: $('f-host').value.trim(), day: DAYFMT(), time: $('f-time').value, place: $('f-address').value.trim(), sched: wantSched, extra: wantExtra };
+    let j = null;
+    try {
+      const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 15000);
+      const r = await fetch(WRITER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ brief }), signal: ac.signal });
+      clearTimeout(to);
+      j = await r.json().catch(() => null);
+      if (!r.ok) { if (r.status === 429) genMsg("You've used today's free writes, so we filled in the basics. Edit the words below."); j = null; }
+    } catch (e) { j = null; }
+    const set = (id, v) => { if (v) $(id).value = v; };
+    if (j) {
+      if (j.title && j.title.toLowerCase().replace(/\W/g, '') === brief.name.toLowerCase().replace(/\W/g, '')) set('f-title', j.title);
+      // our own label for the type reads better than the model's; it only names "Something else"
+      if (!$('f-kicker').dataset.own) set('f-kicker', pick.type === 'other' ? j.kicker : typeOf().kick);
+      const trim = (t) => String(t || '').replace(/[.\s]+$/, '');
+      j.note = trim(j.note); j.extra = (j.extra || []).map(trim);
+      set('f-note', j.note);
+      if (wantSched && j.sched && j.sched.length) $('f-sched').value = j.sched.join('\n');
+      if (wantExtra && j.extra && j.extra.length) $('f-extra').value = j.extra.join('\n');
+    } else {
+      if (!$('f-kicker').dataset.own) $('f-kicker').value = typeOf().kick;
+      if (!$('f-note').value.trim()) $('f-note').value = FALLBACK_NOTE[pick.aud[0]] || '';
+    }
+    state.made = true;
+    recKeys = []; applyFilter();
+    if (recKeys[0]) selectStyle(recKeys[0]);
+    renderAll(); paintPrompt(); $('prompt').classList.add('sent');
+    btn.disabled = false; btn.classList.remove('busy'); btn.textContent = 'Generate again';
+    // show the result: poster on phones, style area and poster side by side on wider screens
+    (window.innerWidth < 900 ? $('pv') : document.querySelector('main')).scrollIntoView({ behavior: 'smooth', block: window.innerWidth < 900 ? 'center' : 'start' });
+  }
+  $('gen').onclick = generate;
+  $('f-date').addEventListener('change', paintPrompt); $('f-time').addEventListener('change', paintPrompt);
+
+  // redesign an old poster instead
+  $('oldBtn').onclick = () => { $('uploadBox').hidden = !$('uploadBox').hidden; };
 
   // images: downscale on the device before use
   function readImage(file, max) {
@@ -406,7 +617,7 @@ Priya Shah, Guest black belt</textarea></div>
     zone.ondrop = (e) => { e.preventDefault(); zone.classList.remove('over'); e.dataTransfer.files[0] && onFile(e.dataTransfer.files[0]); };
   }
   dropZone($('photoDrop'), $('photoFile'), async (f) => {
-    try { state.photo = await readImage(f, 1600); $('photoThumb').src = state.photo; $('photoRow').hidden = false; $('photoDrop').hidden = true; renderAll(); } catch (e) { alert('That file could not be read. Try a JPG or PNG.'); }
+    try { state.photo = await readImage(f, 1600); on.photo = true; $('photoThumb').src = state.photo; $('photoRow').hidden = false; $('photoDrop').hidden = true; paintPrompt(); renderAll(); } catch (e) { alert('That file could not be read. Try a JPG or PNG.'); }
   });
   // logo: keep PNG transparency, note how light it is so posters can back it with a chip when needed
   function readLogo(file) {
@@ -425,10 +636,10 @@ Priya Shah, Guest black belt</textarea></div>
     });
   }
   dropZone($('logoDrop'), $('logoFile'), async (f) => {
-    try { const r = await readLogo(f); state.logo = r.src; state.logoLum = r.lum; state.logoAlpha = r.alpha; $('logoThumb').src = r.src; $('logoRow').hidden = false; $('logoDrop').hidden = true; renderAll(); } catch (e) { alert('That file could not be read. Try a PNG or JPG.'); }
+    try { const r = await readLogo(f); state.logo = r.src; state.logoLum = r.lum; state.logoAlpha = r.alpha; $('logoThumb').src = r.src; $('logoRow').hidden = false; $('logoDrop').hidden = true; paintPrompt(); renderAll(); } catch (e) { alert('That file could not be read. Try a PNG or JPG.'); }
   });
-  $('logoClear').onclick = () => { state.logo = null; $('logoRow').hidden = true; $('logoDrop').hidden = false; $('logoFile').value = ''; renderAll(); };
-  $('photoClear').onclick = () => { state.photo = null; $('photoRow').hidden = true; $('photoDrop').hidden = false; $('photoFile').value = ''; renderAll(); };
+  $('logoClear').onclick = () => { state.logo = null; $('logoRow').hidden = true; $('logoDrop').hidden = false; $('logoFile').value = ''; paintPrompt(); renderAll(); };
+  $('photoClear').onclick = () => { state.photo = null; on.photo = false; $('photoRow').hidden = true; $('photoDrop').hidden = false; $('photoFile').value = ''; paintPrompt(); renderAll(); };
   // Redesign: send the old poster (downsized on the device) to the poster reader and fill the form
   const READER = 'https://tiefkbutqnrttpdcsmiy.supabase.co/functions/v1/poster-extract';
   const say = (t) => { $('oldNote').textContent = t; };
@@ -445,11 +656,12 @@ Priya Shah, Guest black belt</textarea></div>
       const dl = Array.isArray(F.details) ? F.details.map((x) => String(x).trim()).filter(Boolean) : [];
       $('f-sched').value = dl.filter((l) => TIME_RE.test(l)).join('\n'); $('f-extra').value = dl.filter((l) => !TIME_RE.test(l)).join('\n');
       Object.assign(on, { note: !!F.note, qr: !!F.link, sched: !!$('f-sched').value, extra: !!$('f-extra').value, price: false, lineup: false, contact: false, sponsors: false });
+      state.made = true; $('f-kicker').dataset.own = F.kicker ? '1' : '';
       paintDetails(); applyFilter();
       const btn = j.style && [...stylesEl.children].find((x) => x.dataset.k === j.style && !x.hidden);
       if (btn) btn.click();
       renderAll();
-      say('Done. Check the details below, then pick a style and color.');
+      paintPrompt(); say('Done. Check the details, then pick a style and color.');
     } catch (e) { say('Could not reach the poster reader. Fill in the details below.'); }
     finally { $('oldDrop').classList.remove('busy'); }
   });
@@ -503,12 +715,12 @@ Priya Shah, Guest black belt</textarea></div>
     } catch (e) { alert('Something went wrong making the file. Please try again.'); console.error(e); }
     btn.disabled = false; btn.textContent = label;
   }
-    if (/[?&]debug=1/.test(location.search)) window.__poster = { exportPng: (sc) => exportPng(bigFrame, sc), docFor, state, on, paintDetails, renderAll, swFor, download };
+    if (/[?&]debug=1/.test(location.search)) window.__poster = { exportPng: (sc) => exportPng(bigFrame, sc), docFor, state, on, pick, paintDetails, renderAll, swFor, download, generate };
   $('dl').onclick = () => download();
 
   // start: default date two weeks out
   const d = new Date(Date.now() + 14 * 864e5); $('f-date').value = d.toISOString().slice(0, 10);
-  paintDetails(); paintSwatches(); renderAll();
+  paintDetails(); paintSwatches(); paintPrompt(); renderAll();
 })();
 </script>
 </body></html>
