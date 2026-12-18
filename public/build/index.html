@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>See Your New Gym Website • Social Upgrades</title>
+<meta name="description" content="Answer a few questions about your gym and get a live preview of your new website in minutes. Like it? Launch it the same day.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="See your new gym website in minutes">
+<meta property="og:description" content="Answer a few questions. Get a live preview of your new site. Launch it the same day.">
+<meta property="og:image" content="https://dashboard.socialupgrades.com/build/shots/desk-hammerbell.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1FB264;--green-d:#158a4d;--navy:#0F1633;--navy-2:#18204a;--cloud:#F2F4F9;--muted:#5f6675;--line:#dfe3ec;--err:#c4352b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+@media(min-width:1900px){html{zoom:1.3}}@media(min-width:2300px){html{zoom:1.45}}
+html,body{margin:0}
+body{background:var(--cloud);color:var(--navy);font:15px/1.55 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.top{background:var(--navy);padding:16px 24px}
+.top .in{max-width:1280px;margin:0 auto;display:flex;align-items:center}
+.top img{height:24px;display:block}
+.top .step-name{margin-left:auto;color:rgba(255,255,255,.7);font-size:14px}
+
+/* Landing */
+.hero{background:var(--navy);color:#fff;padding:clamp(28px,5vw,72px) 24px clamp(48px,6vw,96px);overflow:hidden}
+.hero .in{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:center}
+h1{font:800 clamp(38px,4.4vw,64px)/1.04 Outfit,sans-serif;margin:0 0 18px;letter-spacing:-.01em;text-wrap:balance}
+.hero p.lead{font-size:clamp(16px,1.3vw,19px);color:rgba(255,255,255,.78);margin:0 0 28px;max-width:34em}
+.gate{background:#fff;color:var(--navy);border-radius:18px;padding:22px;max-width:460px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.gate label{display:block;font-weight:600;font-size:14px;margin:0 0 8px}
+.gate .row{display:flex;gap:10px}
+.gate input{flex:1;min-width:0}
+.gate .fine{font-size:13px;color:var(--muted);margin:12px 0 0}
+.gate .err{margin-top:10px}
+.gate .code{letter-spacing:.4em;font-weight:600;font-size:20px;text-align:center}
+.linkbtn{background:none;border:0;padding:0;color:var(--green-d);font-weight:600;cursor:pointer;text-decoration:underline;font-size:13px}
+.show{position:relative;aspect-ratio:16/11}
+.show .desk{position:absolute;left:0;top:4%;width:88%;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12)}
+.show .ph{position:absolute;width:25%;border-radius:22px;border:5px solid #0a0e22;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.show .p1{right:0;top:22%}.show .p2{right:18%;top:40%}
+@media(max-width:900px){.hero .in{grid-template-columns:1fr}.gate{max-width:none}.show{margin-top:12px}}
+@media(max-width:560px){.top img{height:19px}.gate .row{flex-direction:column}}
+.how{max-width:1280px;margin:0 auto;padding:clamp(40px,5vw,80px) 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.how div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.how b{display:block;font:700 20px Outfit,sans-serif;margin-bottom:6px}
+.how span{color:var(--muted)}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
+
+/* Inputs */
+input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;min-height:48px}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(31,178,100,.18)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 22px;min-height:48px;font-weight:600;font-size:15px;cursor:pointer;background:var(--green);color:#fff;white-space:nowrap;text-decoration:none}
+.btn:hover{background:var(--green-d)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--navy)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.err{color:var(--err);font-size:14px;font-weight:500;margin:10px 0 0}
+
+/* Builder */
+.builder{max-width:820px;margin:0 auto;padding:28px 20px 140px}
+.prog{display:flex;gap:6px;margin:0 0 22px}
+.prog i{flex:1;height:6px;border-radius:9px;background:#d9deea}
+.prog i.on{background:var(--green)}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,34px)}
+.card h2{font:800 clamp(26px,3vw,34px)/1.1 Outfit,sans-serif;margin:0 0 22px}
+.f{margin:0 0 16px}
+.f>label,.lbl{display:block;font-weight:600;font-size:14px;margin:0 0 7px}
+.f small,.lbl small{font-weight:400;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.tile{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px;text-align:left;cursor:pointer;min-height:64px;font-weight:600;line-height:1.3}
+.tile small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+.tile.on{border-color:var(--green);background:#effaf4}
+.list .it{display:grid;gap:10px;align-items:center;margin-bottom:10px}
+.list.prog-l .it{grid-template-columns:1fr 1fr 44px}
+.list.sched .it{grid-template-columns:110px 160px 1fr 44px}
+.list.hrs .it{grid-template-columns:1fr 1fr 44px}
+.list.plans .it{grid-template-columns:1.4fr 1fr 1fr 44px}
+.list.coach .it{grid-template-columns:64px 1fr 1fr 44px}
+@media(max-width:600px){
+  .list.sched .it{grid-template-columns:1fr 1fr 44px}.list.sched .it select.cls{grid-column:1/3;grid-row:2}
+  .list.plans .it{grid-template-columns:1fr 1fr 44px}.list.plans .it select{grid-column:1/3;grid-row:2}
+  .list.coach .it{grid-template-columns:56px 1fr 44px}.list.coach .it .role{grid-column:2/3;grid-row:2}
+}
+.x{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--muted);font-size:20px;line-height:1}
+.x:hover{color:var(--err);border-color:var(--err)}
+.add{background:none;border:1.5px dashed #b9c1d3;border-radius:12px;padding:12px;width:100%;cursor:pointer;font-weight:600;color:var(--navy);min-height:48px}
+.add:hover{border-color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:500;font-size:14px;min-height:44px}
+.chip.on{border-color:var(--green);background:#effaf4;font-weight:600}
+.drop{border:1.5px dashed #b9c1d3;border-radius:14px;padding:22px;text-align:center;color:var(--muted);cursor:pointer;background:#fafbfd}
+.drop b{display:block;color:var(--navy)}
+.drop.over{border-color:var(--green);background:#effaf4}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+@media(max-width:600px){.thumbs{grid-template-columns:1fr 1fr}}
+.thumbs div{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--cloud)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(15,22,51,.8);color:#fff;cursor:pointer}
+.thumbs span{position:absolute;left:6px;bottom:6px;background:rgba(15,22,51,.8);color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px}
+.cph{width:56px;height:56px;border-radius:12px;border:1.5px dashed #b9c1d3;background:var(--cloud) center/cover;cursor:pointer;display:grid;place-items:center;color:var(--muted);font-size:22px}
+.designs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.dz{border:2px solid var(--line);border-radius:16px;padding:8px;background:#fff;cursor:pointer;text-align:left}
+.dz img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block}
+.dz b{display:block;margin:10px 6px 0;font:700 17px Outfit,sans-serif}
+.dz small{display:block;margin:0 6px 6px;color:var(--muted);font-size:13px}
+.dz.on{border-color:var(--green);background:#effaf4}
+.dz .rec{display:inline-block;background:var(--navy);color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.seg{display:inline-flex;background:var(--cloud);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;font-weight:600;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer;color:var(--muted);min-height:40px}
+.seg button.on{background:var(--navy);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(242,244,249,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 20px}
+.nav .in{max-width:820px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.nav .grow{flex:1}
+.nav .cnt{color:var(--muted);font-size:14px}
+@media(max-width:560px){.nav .cnt{display:none}.nav .btn{flex:1}}
+.busy{position:fixed;inset:0;background:var(--navy);color:#fff;display:grid;place-items:center;z-index:100;padding:24px;text-align:center}
+.busy h2{font:800 clamp(28px,4vw,44px) Outfit,sans-serif;margin:0 0 18px}
+.busy ul{list-style:none;margin:0 auto;padding:0;display:inline-grid;gap:10px;text-align:left;color:rgba(255,255,255,.55)}
+.busy li.on{color:#fff}.busy li.on:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin-right:10px}
+.busy li:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);margin-right:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<header class="top"><div class="in"><a href="https://socialupgrades.com"><img src="/assets/lockup-on-dark.png" alt="Social Upgrades"></a><span class="step-name" id="stepName"></span></div></header>
+
+<div id="landing">
+  <section class="hero"><div class="in">
+    <div>
+      <h1>See your new gym website in minutes.</h1>
+      <p class="lead">Answer a few questions. We build a live preview you can click through. Like it? We launch it within 24 hours.</p>
+      <form class="gate" id="emailForm" novalidate>
+        <label for="email">Your Email</label>
+        <div class="row"><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@yourgym.com" required><button class="btn" id="sendBtn">Send My Code</button></div>
+        <div id="ts"></div>
+        <p class="err" id="emailErr" hidden></p>
+        <p class="fine">One free preview per email. No card needed.</p>
+      </form>
+      <form class="gate" id="codeForm" novalidate hidden>
+        <label for="code">Enter the code we sent to <span id="sentTo"></span></label>
+        <div class="row"><input id="code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><button class="btn" id="codeBtn">Continue</button></div>
+        <p class="err" id="codeErr" hidden></p>
+        <p class="fine">Already built one? We emailed you its link instead. <button type="button" class="linkbtn" id="changeEmail">Use A Different Email</button></p>
+      </form>
+    </div>
+    <div class="show" aria-hidden="true">
+      <img class="desk" src="/build/shots/desk-hammerbell.jpg" alt="">
+      <img class="ph p2" src="/build/shots/phone-hotroom.jpg" alt="">
+      <img class="ph p1" src="/build/shots/phone-southside.jpg" alt="">
+    </div>
+  </div></section>
+  <section class="how">
+    <div><b>Tell us about your gym</b><span>Classes, times, and prices. About three minutes.</span></div>
+    <div><b>Click through your site</b><span>Five designs, light or dark, on desktop and phone.</span></div>
+    <div><b>Launch it</b><span>Live within 24 hours. Month to month, cancel anytime.</span></div>
+  </section>
+</div>
+
+<main class="builder" id="builder" hidden>
+  <div class="prog" id="prog"></div>
+  <div id="steps"></div>
+</main>
+<div class="nav" id="nav" hidden><div class="in">
+  <button class="btn ghost" id="back">Back</button><span class="grow"></span><button class="btn" id="next">Next</button>
+</div></div>
+<div class="busy" id="busy" hidden><div><h2>Building your site</h2><ul id="busyList"><li>Writing your words</li><li>Placing your photos</li><li>Setting up your schedule</li><li>Almost there</li></ul></div></div>
+
+<script>
+(function(){
+'use strict';
+var API = 'https://tiefkbutqnrttpdcsmiy.supabase.co/functions/v1/gym-preview';
+var TURNSTILE_SITE_KEY = ''; // Cloudflare Turnstile site key; the code step adds the check once this is set
+var $ = function(id){ return document.getElementById(id); };
+var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+var store = { get: function(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }, set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+
+var TYPES = [
+  ['martial_arts','Martial Arts','Jiu jitsu, Muay Thai, boxing'],
+  ['strength','Strength','Barbell, CrossFit, coaching'],
+  ['yoga','Yoga and Pilates','Studios and barre'],
+  ['cycling_hiit','Cycling and HIIT','Rides, bootcamp, rowing'],
+  ['open_gym','Full Gym','Memberships and open floor']
+];
+var DESIGNS = [
+  ['dojo','Dojo','Bold and dark, built for mats'],
+  ['foundry','Foundry','Heavy type, strong photos'],
+  ['stillwater','Stillwater','Calm, light, and roomy'],
+  ['pulse','Pulse','Bright and high energy'],
+  ['eastside','Eastside','Clean and friendly']
+];
+var FOR = { martial_arts:'dojo', strength:'foundry', yoga:'stillwater', cycling_hiit:'pulse', open_gym:'eastside' };
+var OFFERS = [['free_class','Free Class','First class free'],['free_week','Free Week','First week free'],['free_intro','Free Intro','A free intro session'],['day_pass','Day Pass','Sell a day pass'],['free_ride','Free Ride','First ride free']];
+var PERKS = [['no_contract','No contract'],['beginners','Beginners welcome'],['loaner_gear','Loaner gear'],['kids','Kids classes'],['women_only','Women only classes'],['small_classes','Small classes'],['personal_training','Personal training'],['parking','Free parking'],['showers','Showers'],['childcare','Childcare'],['open_24','Open 24 hours']];
+var DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+var PERS = ['/ month','/ week','per class','one time','/ year'];
+var PH = { martial_arts:'Jiu jitsu', strength:'Barbell club', yoga:'Hot yoga', cycling_hiit:'Indoor cycling', open_gym:'Neighborhood gym' };
+
+var blank = { name:'', type:'', typeLabel:'', city:'', address:'', phone:'', programs:[{name:'',level:''}], schedule:[['Mon','','']], hours:[['Mon to Fri',''],['Sat','']], offer:'free_class', perks:[], plans:[], notes:'', coaches:[], design:'', theme:'light' };
+var S = Object.assign({}, blank, store.get('gpb-form', {}));
+var photos = []; // [{slot, data}] kept in memory only
+var step = 0;
+var save = function(){ var c = Object.assign({}, S, { coaches: S.coaches.map(function(c){ return { name:c.name, role:c.role }; }) }); store.set('gpb-form', c); };
+
+function post(body){
+  return fetch(API, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body) })
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j._status = r.status; return j; }); })
+    .catch(function(){ return { error:'Network problem. Check your connection and try again.', _status:0 }; });
+}
+function showErr(el, msg){ el.textContent = msg || ''; el.hidden = !msg; if (msg && el.scrollIntoView) el.scrollIntoView({ block:'center', behavior:'smooth' }); }
+
+// ---------- email gate ----------
+var auth = store.get('gpb-auth', null);
+if (auth && auth.x < Date.now()) auth = null;
+if (TURNSTILE_SITE_KEY) {
+  var s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'; s.async = true;
+  s.onload = function(){ window.turnstile && turnstile.render('#ts', { sitekey: TURNSTILE_SITE_KEY, size:'flexible' }); };
+  document.head.appendChild(s); $('ts').style.marginTop = '12px';
+}
+$('emailForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  if ($('sendBtn').disabled) return;
+  var email = $('email').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr($('emailErr'), 'Enter a valid email address.');
+  var b = $('sendBtn'); b.disabled = true; b.textContent = 'Sending';
+  post({ action:'code', email: email, turnstile: window.turnstile ? turnstile.getResponse() : '' }).then(function(r){
+    b.disabled = false; b.textContent = 'Send My Code';
+    if (r.error) { if (window.turnstile) turnstile.reset(); return showErr($('emailErr'), r.error); }
+    showErr($('emailErr'), ''); $('sentTo').textContent = email; S.email = email;
+    $('emailForm').hidden = true; $('codeForm').hidden = false; $('code').focus();
+  });
+});
+$('changeEmail').onclick = function(){ $('codeForm').hidden = true; $('emailForm').hidden = false; $('email').focus(); };
+$('code').addEventListener('input', function(){ this.value = this.value.replace(/\D/g, '').slice(0, 6); if (this.value.length === 6) $('codeForm').requestSubmit(); });
+$('codeForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var b = $('codeBtn'); if (b.disabled) return; b.disabled = true;
+  post({ action:'verify', email: S.email, code: $('code').value }).then(function(r){
+    b.disabled = false;
+    if (r.error) return showErr($('codeErr'), r.error);
+    auth = { token: r.token, x: Date.now() + 115 * 60000 }; store.set('gpb-auth', auth);
+    startBuilder();
+  });
+});
+
+// ---------- builder ----------
+var STEPS = [
+  { name:'Your Gym', title:'Tell us about your gym.', render: stepGym, check: function(){
+      if (!S.name.trim()) return 'Add your gym name.'; if (!S.type) return 'Pick what kind of gym it is.';
+      if (!S.city.trim() || !S.address.trim()) return 'Add your city and street address.'; if (!S.phone.trim()) return 'Add a phone number.'; } },
+  { name:'Classes', title:'What classes do you run?', render: stepClasses, check: function(){
+      if (!S.programs.some(function(p){ return p.name.trim(); })) return 'Add at least one class.'; } },
+  { name:'Schedule', title:'When are they?', render: stepSchedule, check: function(){
+      if (!S.schedule.some(function(r){ return r[0] && r[1] && r[2]; })) return 'Add at least one class time.';
+      if (!S.hours.some(function(h){ return h[0].trim() && h[1].trim(); })) return 'Add your opening hours.'; } },
+  { name:'Offer', title:'How do new members start?', render: stepOffer, check: function(){} },
+  { name:'Photos', title:'Add your photos.', render: stepPhotos, check: function(){} },
+  { name:'Design', title:'Pick a look.', render: stepDesign, check: function(){} }
+];
+
+function startBuilder(){
+  $('landing').hidden = true; $('builder').hidden = false; $('nav').hidden = false;
+  $('prog').innerHTML = STEPS.map(function(){ return '<i></i>'; }).join('');
+  go(0);
+}
+function go(n){
+  step = n;
+  var st = STEPS[n];
+  [].forEach.call($('prog').children, function(el, i){ el.className = i <= n ? 'on' : ''; });
+  $('stepName').textContent = 'Step ' + (n + 1) + ' of ' + STEPS.length;
+  $('steps').innerHTML = '<div class="card"><h2>' + st.title + '</h2><div id="body"></div><p class="err" id="stepErr" hidden></p></div>';
+  st.render($('body'));
+  $('back').style.visibility = n ? 'visible' : 'hidden';
+  $('next').textContent = n === STEPS.length - 1 ? 'Build My Preview' : 'Next';
+  window.scrollTo(0, 0);
+}
+$('back').onclick = function(){ if (step) go(step - 1); };
+$('next').onclick = function(){
+  if (!$('busy').hidden) return;
+  var msg = STEPS[step].check();
+  if (msg) { showErr($('stepErr'), msg); return; }
+  save();
+  if (step < STEPS.length - 1) go(step + 1); else build();
+};
+
+function field(label, key, opts){
+  opts = opts || {};
+  return '<div class="f"><label for="f_' + key + '">' + label + (opts.opt ? ' <small>(optional)</small>' : '') + '</label><input id="f_' + key + '" data-k="' + key + '" value="' + esc(S[key]) + '" placeholder="' + esc(opts.ph || '') + '"' + (opts.type ? ' type="' + opts.type + '"' : '') + (opts.ac ? ' autocomplete="' + opts.ac + '"' : '') + ' maxlength="' + (opts.max || 60) + '"></div>';
+}
+function bindFields(root){
+  root.querySelectorAll('[data-k]').forEach(function(el){ el.addEventListener('input', function(){ S[el.dataset.k] = el.value; save(); }); });
+}
+function tiles(list, cur, attr){
+  return '<div class="tiles">' + list.map(function(t){ return '<button type="button" class="tile' + (cur === t[0] ? ' on' : '') + '" data-' + attr + '="' + t[0] + '">' + esc(t[1]) + '<small>' + esc(t[2]) + '</small></button>'; }).join('') + '</div>';
+}
+
+function stepGym(el){
+  el.innerHTML = field('Gym Name', 'name', { ph:'Harbor Jiu Jitsu', max:48, ac:'organization' }) +
+    '<div class="f"><span class="lbl">What kind of gym?</span>' + tiles(TYPES, S.type, 'type') + '</div>' +
+    field('What you teach, in a few words', 'typeLabel', { ph: PH[S.type] || 'Jiu jitsu', opt:true, max:30 }) +
+    '<div class="two">' + field('City', 'city', { ph:'Costa Mesa, CA', ac:'address-level2' }) + field('Phone', 'phone', { ph:'(949) 555-0100', type:'tel', ac:'tel', max:24 }) + '</div>' +
+    field('Street Address', 'address', { ph:'1820 Newport Blvd, Costa Mesa, CA', ac:'street-address', max:100 });
+  bindFields(el);
+  el.querySelectorAll('[data-type]').forEach(function(b){ b.onclick = function(){
+    S.type = b.dataset.type; if (!S.design) S.design = ''; save();
+    el.querySelectorAll('[data-type]').forEach(function(x){ x.classList.toggle('on', x === b); });
+    $('f_typeLabel').placeholder = PH[S.type];
+  }; });
+}
+
+function listEditor(el, cfg){
+  function draw(){
+    el.innerHTML = '<div class="list ' + cfg.cls + '">' + cfg.rows().map(function(r, i){ return '<div class="it" data-i="' + i + '">' + cfg.row(r, i) + '<button type="button" class="x" aria-label="Remove" data-x="' + i + '">&times;</button></div>'; }).join('') + '</div>' +
+      (cfg.rows().length < cfg.max ? '<button type="button" class="add">' + cfg.addLabel + '</button>' : '');
+    el.querySelectorAll('[data-x]').forEach(function(b){ b.onclick = function(){ cfg.rows().splice(+b.dataset.x, 1); save(); draw(); }; });
+    var a = el.querySelector('.add'); if (a) a.onclick = function(){ cfg.rows().push(cfg.blank()); save(); draw(); var all = el.querySelectorAll('.it'); var l = all[all.length - 1]; l && l.querySelector('input,select').focus(); };
+    el.querySelectorAll('.it').forEach(function(it){ var i = +it.dataset.i;
+      it.querySelectorAll('[data-c]').forEach(function(inp){ inp.addEventListener(inp.tagName === 'SELECT' ? 'change' : 'input', function(){ cfg.set(i, inp.dataset.c, inp.value); save(); if (cfg.after) cfg.after(); }); });
+    });
+    if (cfg.drawn) cfg.drawn(el);
+  }
+  draw();
+  return draw;
+}
+
+function stepClasses(el){
+  el.innerHTML = '<p class="lbl" style="color:var(--muted);font-weight:400">Up to 4. These become your class cards.</p><div id="pl"></div>';
+  listEditor($('pl'), { cls:'prog-l', max:4, addLabel:'+ Add A Class',
+    rows: function(){ return S.programs; }, blank: function(){ return { name:'', level:'' }; },
+    row: function(p){ return '<input data-c="name" value="' + esc(p.name) + '" placeholder="Class name, like Fundamentals" maxlength="32" aria-label="Class name"><input data-c="level" value="' + esc(p.level) + '" placeholder="Who it is for, like Beginners" maxlength="32" aria-label="Who it is for">'; },
+    set: function(i, k, v){ S.programs[i][k] = v; } });
+}
+
+function to12(v){ var m = /^(\d{2}):(\d{2})$/.exec(v || ''); if (!m) return ''; var h = +m[1], ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + ':' + m[2] + ' ' + ap; }
+function to24(v){ var m = /^(\d{1,2}):(\d{2}) ([AP])M$/.exec(v || ''); if (!m) return ''; var h = +m[1] % 12 + (m[3] === 'P' ? 12 : 0); return (h < 10 ? '0' : '') + h + ':' + m[2]; }
+function stepSchedule(el){
+  var names = S.programs.map(function(p){ return p.name.trim(); }).filter(Boolean);
+  el.innerHTML = '<span class="lbl">Class times</span><div id="sl"></div><div style="height:22px"></div><span class="lbl">Opening hours</span><div id="hl"></div>';
+  listEditor($('sl'), { cls:'sched', max:40, addLabel:'+ Add A Time',
+    rows: function(){ return S.schedule; }, blank: function(){ var l = S.schedule[S.schedule.length - 1]; return l ? [DAYS[(DAYS.indexOf(l[0]) + 1) % 7], l[1], l[2]] : ['Mon','','']; },
+    row: function(r){ return '<select data-c="0" aria-label="Day">' + DAYS.map(function(d){ return '<option' + (r[0] === d ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select>' +
+      '<input type="time" data-c="1" value="' + to24(r[1]) + '" aria-label="Time" step="300">' +
+      '<select class="cls" data-c="2" aria-label="Class"><option value="">Pick a class</option>' + names.map(function(n){ return '<option' + (r[2] === n ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select>'; },
+    set: function(i, k, v){ S.schedule[i][+k] = k === '1' ? to12(v) : v; } });
+  listEditor($('hl'), { cls:'hrs', max:3, addLabel:'+ Add Hours',
+    rows: function(){ return S.hours; }, blank: function(){ return ['', '']; },
+    row: function(h){ return '<input data-c="0" value="' + esc(h[0]) + '" placeholder="Mon to Fri" maxlength="24" aria-label="Days"><input data-c="1" value="' + esc(h[1]) + '" placeholder="6 AM to 9 PM" maxlength="30" aria-label="Hours">'; },
+    set: function(i, k, v){ S.hours[i][+k] = v; } });
+}
+
+function stepOffer(el){
+  el.innerHTML = '<div class="f">' + tiles(OFFERS, S.offer, 'offer') + '</div>' +
+    '<div class="f"><span class="lbl">What is true about your gym? <small>(pick any)</small></span><div class="chips">' +
+    PERKS.map(function(p){ return '<button type="button" class="chip' + (S.perks.indexOf(p[0]) > -1 ? ' on' : '') + '" data-perk="' + p[0] + '" aria-pressed="' + (S.perks.indexOf(p[0]) > -1) + '">' + p[1] + '</button>'; }).join('') + '</div></div>' +
+    '<div class="f"><span class="lbl">Prices <small>(optional, leave empty to hide pricing)</small></span><div id="pr"></div></div>' +
+    '<div class="f"><label for="f_notes">Anything that makes your gym different? <small>(optional)</small></label><textarea id="f_notes" data-k="notes" maxlength="300" placeholder="Family owned since 2015, competition team, sauna...">' + esc(S.notes) + '</textarea></div>';
+  bindFields(el);
+  el.querySelectorAll('[data-offer]').forEach(function(b){ b.onclick = function(){ S.offer = b.dataset.offer; save(); el.querySelectorAll('[data-offer]').forEach(function(x){ x.classList.toggle('on', x === b); }); }; });
+  el.querySelectorAll('[data-perk]').forEach(function(b){ b.onclick = function(){
+    var k = b.dataset.perk, i = S.perks.indexOf(k); if (i > -1) S.perks.splice(i, 1); else S.perks.push(k);
+    b.classList.toggle('on', i < 0); b.setAttribute('aria-pressed', i < 0); save(); }; });
+  listEditor($('pr'), { cls:'plans', max:3, addLabel:'+ Add A Price',
+    rows: function(){ return S.plans; }, blank: function(){ return { name:'', price:'', per:'/ month' }; },
+    row: function(p){ return '<input data-c="name" value="' + esc(p.name) + '" placeholder="Unlimited" maxlength="28" aria-label="Plan name"><input data-c="price" value="' + esc(p.price) + '" placeholder="$159" inputmode="decimal" maxlength="9" aria-label="Price">' +
+      '<select data-c="per" aria-label="How often">' + PERS.map(function(x){ return '<option' + (p.per === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select>'; },
+    set: function(i, k, v){ S.plans[i][k] = v; } });
+}
+
+// Photos are shrunk in the browser to a 1600px JPEG before they are sent.
+function shrink(file, max){
+  return new Promise(function(res, rej){
+    var url = URL.createObjectURL(file), im = new Image();
+    im.onload = function(){
+      var s = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      var q = .82, d = c.toDataURL('image/jpeg', q);
+      while (d.length > 850000 && q > .4) { q -= .1; d = c.toDataURL('image/jpeg', q); }
+      res(d);
+    };
+    im.onerror = function(){ rej(new Error('bad image')); };
+    im.src = url;
+  });
+}
+var SLOTS = ['hero','a','b','c'], SLOT_NAME = { hero:'Top photo', a:'Photo 2', b:'Photo 3', c:'Photo 4' };
+function stepPhotos(el){
+  el.innerHTML = '<div class="f"><span class="lbl">Gym photos <small>(optional, up to 4. We use stock photos for any you skip.)</small></span>' +
+    '<label class="drop" id="drop"><input type="file" accept="image/*" multiple hidden id="pf"><b>Choose Photos</b>or drop them here. The first one goes at the top.</label><div class="thumbs" id="th"></div></div>' +
+    '<div class="f"><span class="lbl">Coaches <small>(optional, up to 3. Coaches only show with a photo.)</small></span><div id="cl"></div></div>';
+  function drawThumbs(){
+    $('th').innerHTML = photos.map(function(p, i){ return '<div><img src="' + p.data + '" alt=""><span>' + SLOT_NAME[SLOTS[i]] + '</span><button type="button" data-rm="' + i + '" aria-label="Remove photo">&times;</button></div>'; }).join('');
+    $('th').querySelectorAll('[data-rm]').forEach(function(b){ b.onclick = function(){ photos.splice(+b.dataset.rm, 1); drawThumbs(); }; });
+    $('drop').hidden = photos.length >= 4;
+  }
+  function addFiles(files){
+    [].slice.call(files, 0, 4 - photos.length).reduce(function(p, f){ return p.then(function(){ return shrink(f, 1600).then(function(d){ photos.push({ data:d }); drawThumbs(); }).catch(function(){ showErr($('stepErr'), 'One of those files is not a photo we can read.'); }); }); }, Promise.resolve());
+  }
+  $('pf').onchange = function(){ addFiles(this.files); this.value = ''; };
+  var dr = $('drop');
+  dr.addEventListener('dragover', function(e){ e.preventDefault(); dr.classList.add('over'); });
+  dr.addEventListener('dragleave', function(){ dr.classList.remove('over'); });
+  dr.addEventListener('drop', function(e){ e.preventDefault(); dr.classList.remove('over'); addFiles(e.dataTransfer.files); });
+  drawThumbs();
+  listEditor($('cl'), { cls:'coach', max:3, addLabel:'+ Add A Coach',
+    rows: function(){ return S.coaches; }, blank: function(){ return { name:'', role:'', photo:'' }; },
+    row: function(c, i){ return '<label class="cph" style="' + (c.photo ? 'background-image:url(' + c.photo + ');' : '') + '" aria-label="Coach photo">' + (c.photo ? '' : '+') + '<input type="file" accept="image/*" hidden data-cp="' + i + '"></label>' +
+      '<input data-c="name" value="' + esc(c.name) + '" placeholder="Name" maxlength="40" aria-label="Coach name"><input class="role" data-c="role" value="' + esc(c.role) + '" placeholder="Head Coach" maxlength="40" aria-label="Role">'; },
+    set: function(i, k, v){ S.coaches[i][k] = v; },
+    drawn: function(root){ root.querySelectorAll('[data-cp]').forEach(function(inp){ inp.onchange = function(){
+      var i = +inp.dataset.cp, f = inp.files[0]; if (!f) return;
+      shrink(f, 800).then(function(d){ S.coaches[i].photo = d; var l = inp.parentNode; l.style.backgroundImage = 'url(' + d + ')'; l.firstChild.nodeType === 3 && (l.firstChild.textContent = ''); });
+    }; }); } });
+}
+
+function stepDesign(el){
+  if (!S.design) S.design = FOR[S.type] || 'eastside';
+  el.innerHTML = '<div class="designs">' + DESIGNS.map(function(d){
+    return '<button type="button" class="dz' + (S.design === d[0] ? ' on' : '') + '" data-d="' + d[0] + '"><img src="/build/shots/' + d[0] + '.jpg" alt="' + d[1] + ' design" loading="lazy"><b>' + d[1] + (FOR[S.type] === d[0] ? '<span class="rec">Suggested</span>' : '') + '</b><small>' + d[2] + '</small></button>'; }).join('') + '</div>' +
+    '<div class="f" style="margin-top:20px"><span class="lbl">Light or dark?</span><div class="seg" id="th"><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button></div></div>' +
+    '<p style="color:var(--muted);font-size:14px;margin:0">You can switch designs on the preview page too.</p>';
+  el.querySelectorAll('[data-d]').forEach(function(b){ b.onclick = function(){ S.design = b.dataset.d; save(); el.querySelectorAll('[data-d]').forEach(function(x){ x.classList.toggle('on', x === b); }); }; });
+  function th(){ el.querySelectorAll('[data-t]').forEach(function(x){ x.classList.toggle('on', x.dataset.t === S.theme); }); }
+  el.querySelectorAll('[data-t]').forEach(function(b){ b.onclick = function(){ S.theme = b.dataset.t; save(); th(); }; });
+  th();
+}
+
+function build(){
+  var input = {
+    name: S.name, type: S.type, typeLabel: S.typeLabel, city: S.city, address: S.address, phone: S.phone, offer: S.offer, perks: S.perks, notes: S.notes,
+    programs: S.programs.filter(function(p){ return p.name.trim(); }),
+    schedule: S.schedule.filter(function(r){ return r[0] && r[1] && r[2]; }),
+    hours: S.hours.filter(function(h){ return h[0].trim() && h[1].trim(); }),
+    plans: S.plans.filter(function(p){ return p.name.trim() && p.price.trim(); }),
+    coaches: S.coaches.filter(function(c){ return c.name.trim() && c.photo; }),
+    photos: {}
+  };
+  photos.forEach(function(p, i){ input.photos[SLOTS[i]] = p.data; });
+  $('busy').hidden = false;
+  var li = $('busyList').children, k = 0; li[0].className = 'on';
+  var t = setInterval(function(){ if (k < li.length - 1) li[++k].className = 'on'; }, 2200);
+  post({ action:'generate', token: auth && auth.token, input: input, design: S.design, theme: S.theme }).then(function(r){
+    clearInterval(t);
+    if (r.id && r.key) { store.set('gpb-key-' + r.id, r.key); location.href = '/build/p/' + r.id; return; }
+    $('busy').hidden = true; [].forEach.call(li, function(x){ x.className = ''; });
+    if (r.restart) { store.set('gpb-auth', null); auth = null; $('builder').hidden = true; $('nav').hidden = true; $('landing').hidden = false; $('emailForm').hidden = false; $('codeForm').hidden = true; showErr($('emailErr'), r.error); return; }
+    if (r.id) { $('stepErr').innerHTML = esc(r.error) + ' <a href="/build/p/' + r.id + '">Open it</a>'; $('stepErr').hidden = false; return; }
+    showErr($('stepErr'), r.error || 'Something went wrong. Try again.');
+  });
+}
+
+if (auth) startBuilder();
+})();
+</script>
+</body></html>
