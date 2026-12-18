@@ -13615,10 +13615,10 @@ class Component extends DCLogic {
     // the log is what wakes other open dashboards, and it is how a teammate
     // hears that a lead moved without having to go and look.
     const LEAD_STAGES=[['new','New'],['researched','Researched'],['drafted','Drafted'],['sent','Sent'],
-      ['replied','Replied'],['meeting','Meeting booked'],['won','Won'],['notnow','Not now'],['skip','Skip']];
+      ['replied','Replied'],['meeting','Meeting booked'],['proposal','Proposal sent'],['won','Won'],['notnow','Not now'],['skip','Skip']];
     const LEAD_LABEL=Object.fromEntries(LEAD_STAGES);
-    const LEAD_PIPE=['researched','drafted','sent','replied','meeting','won'];
-    const LEAD_TONE={new:'gray',researched:'gray',drafted:'amber',sent:'blue',replied:'green',meeting:'green',won:'green',notnow:'gray',skip:'gray'};
+    const LEAD_PIPE=['researched','drafted','sent','replied','meeting','proposal','won'];
+    const LEAD_TONE={new:'gray',researched:'gray',drafted:'amber',sent:'blue',replied:'green',meeting:'green',proposal:'green',won:'green',notnow:'gray',skip:'gray'};
     const LEAD_CAMPAIGNS={A:'A · Free build',B:'B · Straight to checkout',C:'C · Chat assistant demo',D:'D · 7-day free trial',F:'F · Contact form',
       M:'M · Free mockup',T:'T · Short trial',N:'N · After-hours calls',Q:'Q · Plain question'};
     const LEAD_STATUS={ok:'Email found',form_only:'Contact form only',site_down:'Site is down',no_site:'No real website',bounced:'Email bounced',skip:'Not a fit',unresearched:'Not researched yet'};
@@ -13666,7 +13666,7 @@ class Component extends DCLogic {
     const leadWarm=l=>l.temp==='warm';
     const leadEnt=l=>l.tier==='enterprise';
     const leadSegOf=l=>leadWarm(l)?'warm':leadEnt(l)?'enterprise':'smb';
-    const leadDue=l=>!!l.nextTouch && l.nextTouch<=leadToday && ['sent','replied','meeting'].indexOf(l.stage)>-1;
+    const leadDue=l=>!!l.nextTouch && l.nextTouch<=leadToday && ['sent','replied','meeting','proposal'].indexOf(l.stage)>-1;
     const leadNotesFor=id=>(D.lead_notes||[]).filter(n=>n.leadId===id);
     const leadMailsFor=id=>(D.lead_emails||[]).filter(e=>e.leadId===id).sort((a,b)=>(b.ts||0)-(a.ts||0));
     const leadTeamName=id=>{ const t=(D.team||[]).find(x=>x.id===id); return t?String(t.name||t.email||''):''; };
@@ -13816,7 +13816,7 @@ class Component extends DCLogic {
     const toneCol = {red:'var(--danger-line)',amber:'#E0A12B',blue:'var(--blue)',green:'var(--green)'};
     const ovAttn = attn.slice(0,7).map(a=>Object.assign({},a,{bar:{width:4,alignSelf:'stretch',minHeight:26,borderRadius:3,background:toneCol[a.tone],flex:'none'}}));
     // The four stages of client work. Picking one shows its list underneath.
-    const SL_STAGES = {todo:['new','researched','drafted'],sent:['sent'],replied:['replied'],meeting:['meeting'],won:['won']};
+    const SL_STAGES = {todo:['new','researched','drafted'],sent:['sent'],replied:['replied'],meeting:['meeting','proposal'],won:['won']};
     const slIn = k=>myLeads.filter(l=>SL_STAGES[k].indexOf(l.stage)>-1);
     const ovTab = isSales
       ? (SL_STAGES[S.ovTab] ? S.ovTab : (['replied','todo','sent','meeting','won'].find(k=>slIn(k).length) || 'todo'))
@@ -13847,7 +13847,7 @@ class Component extends DCLogic {
       todo:   slStage('todo','To contact','To contact','No leads waiting on a first touch. Claim an open lead to get started.'),
       sent:   slStage('sent','Contacted','Contacted','Nothing sent yet.'),
       replied:slStage('replied','Replied','Replied','No replies waiting on you.'),
-      meeting:slStage('meeting','Meeting booked','Meeting','No meetings booked yet.'),
+      meeting:slStage('meeting','Meeting or proposal','Meeting','No meetings or proposals out yet.'),
       won:    slStage('won','Won','Won','No wins yet. The first one is close.')
     } : {
       req:  {label:'New requests', short:'New', list:teamReqOrder.map((r,i)=>rowOf(r,[orgLabel(r),r.category||'General',this.fmt(r.ts)].join(' · '),{open:teamReqCards[i].open})), empty:'No new requests. The queue is clear.'},
@@ -14343,7 +14343,7 @@ class Component extends DCLogic {
       if(site) acts.push(act(lr==='form'?'Open site to send the form':'Open website',site,'home',!draft&&(lr==='form'||lr==='none'||!lr)));
       if(phone) acts.push(act('Call '+phone,'tel:'+phone.replace(/[^0-9+]/g,''),'phone',!draft&&lr==='call'));
       if(mail) acts.push(act('Email',('mailto:'+mail+(LO.subject?'?subject='+encodeURIComponent(LO.subject):'')),'msg',!draft&&lr==='email'));
-      const NEXT_STAGE={new:'researched',researched:'sent',drafted:'sent',sent:'replied',replied:'meeting',meeting:'won'};
+      const NEXT_STAGE={new:'researched',researched:'sent',drafted:'sent',sent:'replied',replied:'meeting',meeting:'proposal',proposal:'won'};
       const nx=NEXT_STAGE[LO.stage];
       const tab = ['notes','mails','hist','research'].indexOf(S.leadTab)>=0 ? S.leadTab : 'notes';
       const tabBtn=on=>({background:on?'var(--surface-card)':'transparent',color:on?'var(--navy)':'var(--text-muted)',border:'none',borderRadius:10,padding:'7px 13px',fontSize:12.5,fontWeight:700,cursor:'pointer',fontFamily:'var(--font-body)',boxShadow:on?'0 1px 3px rgba(15,22,51,.14)':'none',whiteSpace:'nowrap'});
