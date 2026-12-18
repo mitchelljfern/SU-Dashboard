@@ -25,7 +25,8 @@ import { DISPOSABLE } from "./disposable.ts";
 
 const LIMIT = { codesPerIpDay: 5, codesPerEmailHour: 3, previewsPerIpDay: 2, previewsPerDay: 300, codeTries: 5, rewrites: 1 };
 const CODE_MIN = 10, TOKEN_HOURS = 2, PREVIEW_DAYS = 14;
-const TEAM = ["mitchell@socialupgrades.com", "marko@socialupgrades.com"];
+// Marko is off the alerts for now (Mitchell, Dec 18 2026); add "marko@socialupgrades.com" back before soft launch.
+const TEAM = ["mitchell@socialupgrades.com"];
 const FROM = "Social Upgrades <hello@dashboard.socialupgrades.com>";
 const DASH = "https://dashboard.socialupgrades.com";
 const BUCKET = "gym-previews";
